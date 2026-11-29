@@ -35,6 +35,8 @@ export const TERM_IDS = [
   // advanced: who works on a ship
   'captain', 'mate', 'bosun', 'seaman', 'deckboy',
   'cook', 'engineer', 'helmsman', 'pilot', 'shipowner',
+  // advanced: knots
+  'bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend',
   // advanced: safety equipment
   'lifejacket', 'lifebuoy', 'harness', 'liferaft', 'flare', 'extinguisher', 'firstaid', 'vhf',
   // signals: navigation lights (sectors)
@@ -71,6 +73,7 @@ export const TOPICS = [
   { id: 'hardware', scene: 'hardware', typing: true },
   { id: 'onboard', scene: 'onboard', typing: true },
   { id: 'crew', scene: 'crew', typing: true },
+  { id: 'knots', scene: 'knots', typing: true },
   { id: 'downwind', scene: 'downwind', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
@@ -107,6 +110,7 @@ const LESSON_LIST = [
   { id: 'onboard2', topic: 'onboard', terms: ['boathook', 'galley', 'berth', 'bilge', 'bilgepump'] },
   { id: 'crew1', topic: 'crew', terms: ['captain', 'mate', 'bosun', 'seaman', 'deckboy'] },
   { id: 'crew2', topic: 'crew', terms: ['cook', 'engineer', 'helmsman', 'pilot', 'shipowner'] },
+  { id: 'knots1', topic: 'knots', terms: ['bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend'] },
   { id: 'safety1', topic: 'safety', terms: ['lifejacket', 'lifebuoy', 'harness', 'liferaft'] },
   { id: 'safety2', topic: 'safety', terms: ['flare', 'extinguisher', 'firstaid', 'vhf'] },
   { id: 'lights1', topic: 'lights', terms: ['mastheadlight', 'sidelights', 'sternlight', 'allroundlight'] },
