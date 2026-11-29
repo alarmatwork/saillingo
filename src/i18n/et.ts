@@ -523,11 +523,11 @@ export const et: LanguagePack = {
     sheetbend: { name: 'soodisõlm', accept: ['soodsõlm'], desc: 'Ühendab kaks erineva jämedusega [otsa]: peenem seotakse ümber jämedama aasa.' },
     anchorbend: { name: 'kalurisõlm', alt: ['ankrusõlm', 'kalamehesõlm'], desc: 'Kinnitab [otsa] rõnga külge, näiteks ankru või poi rõngasse: täiskäik ümber rõnga ja poolsõlm läbi selle. Peab ka siis, kui [ots] tõmbleb.' },
 
-    rollinghitch: { name: 'stoppersõlm', accept: ['stopersõlm'], desc: 'Haarab kinni teisest [otsast], ritvast või torust ega libise tõmbe suunas. Sellega võetakse koormus vintsilt maha, kui [ots] on trumlil kinni kiilunud.' },
+    rollinghitch: { name: 'stoppersõlm', accept: ['stopersõlm'], desc: 'Haarab kinni teisest [otsast], ridvast või torust ega libise tõmbe suunas. Sellega võetakse koormus vintsilt maha, kui [ots] on trumlil kinni kiilunud.' },
     doublesheetbend: { name: 'topeltsoodisõlm', accept: ['topelt soodisõlm', 'kahekordne soodisõlm'], desc: 'Kahe käiguga soodisõlm: kindlam, kui otsad on väga erineva jämedusega, libedad või märjad.' },
     doublebowline: { name: 'topeltpaalisõlm', accept: ['topelt paalisõlm', 'topeltpaalsteek'], desc: 'Kahekordsest [otsast] seotud paalisõlm kahe aasaga. Sobib istmeks inimese tõstmisel või tugevaks aasaks [otsa] keskel.' },
     cleathitch: { name: 'knaabisõlm', accept: ['knaabi sõlm'], desc: 'Kinnitab [otsa] knaabi külge: käik ümber knaabi, kaheksad üle sarvede ja lõpuks lukustav käik. Nii kinnitatakse kinnitusotsad ja soodid.' },
-    roundturn: { name: 'kaks poolsõlme', alt: ['topeltpoolsõlm'], accept: ['täiskäik kahe poolsõlmega', 'täiskäik ja kaks poolsõlme', 'poolsõlmed'], desc: 'Kinnitab [otsa] posti, ritva või rõnga külge: käik ümber ja kaks poolsõlme ümber [otsa] enda. Kui enne teha veel üks käik (täiskäik), peab see koormuse all veel paremini ja tuleb ikka kergesti lahti.' },
+    roundturn: { name: 'kaks poolsõlme', alt: ['topeltpoolsõlm'], accept: ['täiskäik kahe poolsõlmega', 'täiskäik ja kaks poolsõlme', 'poolsõlmed'], desc: 'Kinnitab [otsa] posti, ridva või rõnga külge: käik ümber ja kaks poolsõlme ümber [otsa] enda. Kui enne teha veel üks käik (täiskäik), peab see koormuse all veel paremini ja tuleb ikka kergesti lahti.' },
 
     vhf: { name: 'raadiojaam', alt: ['raadiotelefon'], accept: ['VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
   },
