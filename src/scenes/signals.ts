@@ -1,7 +1,9 @@
 // Lights, day shapes and flags. The examples follow the Estonian Transport
 // Administration handbook "Abiks paadimehele" (pages on "Tuled ja märgid").
 import type { Scene } from './types.ts';
-import { GRID_3X3, catalog } from './catalog.ts';
+import { catalog } from './catalog.ts';
+import { boat } from './wind.ts';
+import type { TermId } from '../data/model.ts';
 
 // ---- navigation light sectors, boat seen from above, bow up -------------------
 const CX = 400, CY = 380;
@@ -197,9 +199,19 @@ function buoy(id: string): string {
     <path d="M30 250 q16 -8 32 0 t32 0 t32 0 t32 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".8"/>`;
 }
 
-export const buoys = catalog('buoys', '#dcecf6',
-  (['bnorth', 'beast', 'bsouth', 'bwest', 'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial'] as const).map((id) => [id, buoy(id)]),
-  '#ffffff', '', GRID_3X3);
+/** a fairway seen from above: coming in from the sea (bottom) the red marks are on the left, the green on the right */
+const fairway = `<rect x="-30" y="24" width="247" height="256" rx="10" fill="#5aa9dc"/>
+  <path d="M-30 24 H217 V58 Q150 74 93.5 66 Q37 74 -30 58 Z" fill="#e2c48d" stroke="#b9975a" stroke-width="2"/>
+  <path d="M34 280 Q30 170 52 70 H135 Q157 170 153 280 Z" fill="#8fd0f2"/>
+  <path d="M93.5 236 V84" stroke="#ffffff" stroke-width="3" stroke-dasharray="9 7"/><path d="M93.5 78 l-8 12 h16 Z" fill="#ffffff"/>
+  ${[250, 176, 102].map((y, i) => `<rect x="${27 + i * 7}" y="${y - 9}" width="18" height="18" fill="${RE}" stroke="${BK}" stroke-width="2"/>`).join('')}
+  ${[250, 176, 102].map((y, i) => `<path d="M${160 - i * 7} ${y - 11} L${170 - i * 7} ${y + 9} L${150 - i * 7} ${y + 9} Z" fill="${GR}" stroke="${BK}" stroke-width="2"/>`).join('')}
+  ${boat(93.5, 236, 0, 0, '', 0.8)}`;
+
+export const buoys = catalog('buoys', '#dcecf6', [
+  ...(['bnorth', 'beast', 'bsouth', 'bwest', 'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial'] as const).map((id) => [id, buoy(id)] as [TermId, string]),
+  ['fairway', fairway],
+], '#ffffff', '', { cols: 4, w: 187, h: 232, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });
 
 // ---- flags of the International Code of Signals --------------------------------
 const FX = 18, FY = 75, FW = 150, FH = 100;

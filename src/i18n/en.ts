@@ -215,6 +215,12 @@ export const en: LanguagePack = {
       forms: [],
       desc: 'A very flexible steel cable twisted from thin steel strands. On a boat, wires hold the mast up (shrouds, stays) and run along the guardrails. Ropes on board are called lines.',
     },
+    fairway: {
+      name: 'fairway',
+      alt: ['channel'],
+      forms: [],
+      desc: 'A marked safe route for vessels, e.g. into a harbour. Its edges are shown by lateral marks: coming in from the sea, red on the left and green on the right.',
+    },
     rope: {
       name: 'line',
       alt: ['lines', 'rope'],
@@ -471,6 +477,7 @@ export const en: LanguagePack = {
     lq: { name: 'quick-flashing light', accept: ['quick flashing light', 'quick light', 'Q'], desc: 'Abbreviation Q. Continuous quick flashes, about 60 a minute.' },
     lgrq: { name: 'group quick-flashing light', accept: ['group quick flashing light', 'Q(3)'], desc: 'Abbreviation e.g. Q(3). A group of quick flashes, for example three, then darkness.' },
 
+    fairway: { name: 'fairway', alt: ['channel', 'navigation channel'], desc: 'The marked safe route that vessels follow, e.g. into a harbour. Coming in from the sea, its edges are shown by red marks on the left and green on the right.' },
     bport: { name: 'port lateral mark', alt: ['port hand mark'], desc: 'Red, with a red can-shaped topmark.\nComing from seaward, keep it on your left. Light: red, e.g. Fl R 3s.' },
     bstarboard: { name: 'starboard lateral mark', alt: ['starboard hand mark'], desc: 'Green, with a green cone pointing up.\nComing from seaward, keep it on your right. Light: green, e.g. Fl G 3s.' },
     bsafewater: { name: 'safe water mark', desc: 'Red and white vertical stripes with a red ball on top.\nThere is safe water all around, e.g. the middle of a channel. Light: white LFl W 10s.' },

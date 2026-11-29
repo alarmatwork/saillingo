@@ -53,7 +53,7 @@ export const TERM_IDS = [
   // light characters of sea marks
   'lfixed', 'locc', 'liso', 'lfl', 'llfl', 'lgrfl', 'lq', 'lgrq',
   // buoys and beacons, IALA region A
-  'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial', 'bnorth', 'beast', 'bsouth', 'bwest',
+  'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial', 'fairway', 'bnorth', 'beast', 'bsouth', 'bwest',
 ] as const;
 export type TermId = (typeof TERM_IDS)[number];
 
@@ -124,7 +124,7 @@ const LESSON_LIST = [
   { id: 'combo2', topic: 'combos', terms: ['cfishing', 'ctrawling', 'cdraught'] },
   { id: 'chars1', topic: 'lightchars', terms: ['lfixed', 'locc', 'liso', 'lfl'] },
   { id: 'chars2', topic: 'lightchars', terms: ['llfl', 'lgrfl', 'lq', 'lgrq'] },
-  { id: 'buoys1', topic: 'buoys', terms: ['bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial'] },
+  { id: 'buoys1', topic: 'buoys', terms: ['fairway', 'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial'] },
   { id: 'buoys2', topic: 'buoys', terms: ['bnorth', 'beast', 'bsouth', 'bwest'] },
   { id: 'flags1', topic: 'flags', terms: ['fa', 'fl', 'fo', 'fnc'] },
   { id: 'flags2', topic: 'flags', terms: ['fb', 'fu', 'fv', 'fw'] },

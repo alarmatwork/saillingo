@@ -221,6 +221,12 @@ export const fi: LanguagePack = {
       forms: ['vaijeri', 'vaijerit', 'vaijeria', 'vaijerin', 'vaijereita', 'vaijerien', 'vaijerilla', 'vaijereilla', 'vaijeriin', 'vaijereihin', 'vaijerista', 'vaijereista', 'kaidevaijerit', 'kaidevaijereita'],
       desc: 'Ohuista teräslangoista punottu teräsköysi. Veneessä vaijerit pitävät maston pystyssä (vantit ja harukset), ja niistä tehdään myös kaiteet.',
     },
+    fairway: {
+      name: 'väylä',
+      alt: ['kulkuväylä'],
+      forms: [],
+      desc: 'Merkitty turvallinen reitti aluksille, esim. satamaan. Sen reunat näytetään lateraalimerkeillä: mereltä tultaessa punaiset vasemmalla ja vihreät oikealla.',
+    },
     rope: {
       name: 'köysi',
       alt: ['köydet'],
@@ -477,6 +483,7 @@ export const fi: LanguagePack = {
     lq: { name: 'pikavilkku', alt: ['jatkuva pikavilkku'], accept: ['Q', 'pikavilkkuvalo'], desc: 'Lyhenne Q. Jatkuvia nopeita vilkkuja, noin 60 minuutissa.' },
     lgrq: { name: 'ryhmäpikavilkku', accept: ['Q(3)', 'ryhmäpikavilkkuvalo'], desc: 'Lyhenne esim. Q(3). Ryhmä nopeita vilkkuja, esimerkiksi kolme, ja sen jälkeen pimeää.' },
 
+    fairway: { name: 'väylä', alt: ['kulkuväylä', 'laivaväylä'], accept: ['väylät'], desc: 'Merkitty turvallinen reitti, jota alukset kulkevat esim. satamaan. Mereltä tultaessa sen reunat näkyvät vasemmalla punaisina ja oikealla vihreinä merkkeinä.' },
     bport: { name: 'vasemman puolen viitta', alt: ['vasen lateraalimerkki'], accept: ['vasen viitta'], desc: 'Punainen, huippumerkkinä punainen lieriö.\nVäylän kulkusuuntaan (yleensä mereltä tultaessa) jätetään vasemmalle. Valo: punainen, esim. Fl R 3s.' },
     bstarboard: { name: 'oikean puolen viitta', alt: ['oikea lateraalimerkki'], accept: ['oikea viitta'], desc: 'Vihreä, huippumerkkinä vihreä kartio kärki ylöspäin.\nVäylän kulkusuuntaan (yleensä mereltä tultaessa) jätetään oikealle. Valo: vihreä, esim. Fl G 3s.' },
     bsafewater: { name: 'turvavesimerkki', desc: 'Punavalkoiset pystyraidat, huipussa punainen pallo.\nMerkin ympärillä on turvallista vettä, esim. väylän keskellä. Valo: valkoinen LFl W 10s.' },

@@ -15,6 +15,12 @@ export const et: LanguagePack = {
       desc: 'Ülipainduv terastross, punutud peenikestest terastraatidest. Paadil hoiavad vaierid masti püsti (vandid, staagid) ja on ka reelingutes. Köisi nimetatakse paadil hoopis otsadeks.',
     },
     // „ots" on ka lihtsalt ots (paadi eesmine ots), seega lingiks saavad ainult tekstides [nurksulgudes] kohad
+    fairway: {
+      name: 'faarvaater',
+      alt: ['laevatee'],
+      forms: ['faarvaater', 'faarvaatri', 'faarvaatrit', 'faarvaatris', 'faarvaatrist', 'faarvaatrisse', 'faarvaatrile', 'faarvaatril', 'faarvaatrid', 'faarvaatreid', 'faarvaatrite', 'faarvaatritel'],
+      desc: 'Tähistatud ohutu sõidutee laevadele, näiteks sadamasse. Selle servi näitavad külgmärgid: merelt tulles vasakul punased ja paremal rohelised.',
+    },
     rope: {
       name: 'ots',
       alt: ['otsad'],
@@ -397,7 +403,7 @@ export const et: LanguagePack = {
     rheadon: { name: 'vastu liikuvad veesõidukid annavad teed pöördega paremale', accept: ['otse teineteisele vastu liikuvad veesõidukid annavad teed pöördega paremale'], desc: 'Kui kaks mootorpaati liiguvad otse või peaaegu otse teineteisele vastu, pööravad mõlemad paremale ja möödutakse vasakute parrastega.' },
     rporttack: { name: 'vasakul halsil purjelaev annab teed paremal halsil purjelaevale', desc: 'Kui kahel purjekal tuleb tuul eri pardalt, hoiab eemale see, kellele tuul puhub vasakult pardalt.' },
     rwindward: { name: 'samal halsil pealttuule purjetav jaht annab teed alltuule purjetavale', desc: 'Kui kahel purjekal tuleb tuul samalt pardalt, hoiab eemale see, kes on tuulele lähemal.' },
-    rnarrow: { name: 'väike laev ei tohi takistada sõidurada kasutavat suurt laeva', desc: 'Kitsas laevateel või sõidurajal ei tohi alla 20 m pikkune laev ega purjekas takistada jõuajamiga laeva, mis saab ohutult liikuda ainult seal.' },
+    rnarrow: { name: 'väike laev ei tohi takistada sõidurada kasutavat suurt laeva', desc: 'Kitsas faarvaatris või sõidurajal ei tohi alla 20 m pikkune laev ega purjekas takistada jõuajamiga laeva, mis saab ohutult liikuda ainult seal.' },
 
     anchorchain: { name: 'ankrukett', accept: ['kett'], desc: 'Metall-lülidest rida, mis ühendab põhjas oleva ankru paadiga.' },
     fluke: { name: 'ankrukäpp', accept: ['käpp'], desc: 'Ankru terav laba, mis kaevub merepõhja.' },
@@ -409,7 +415,7 @@ export const et: LanguagePack = {
     bollard: { name: 'pollar', desc: 'Lühike tugev post kaldal, mille ümber pannakse kinnitusotsad.' },
     lighthouse: { name: 'tuletorn', alt: ['majakas'], desc: 'Torn võimsa lambiga, mis juhatab laevu öösel.' },
     breakwater: { name: 'lainemurdja', alt: ['kaitsemuul', 'muul'], desc: 'Merre ehitatud kivivall, mis kaitseb sadamat lainete eest.' },
-    buoy: { name: 'poi', accept: ['meremärk'], desc: 'Ujuv märk, mis on vette ankurdatud ja näitab ohutut laevateed või ohtu.' },
+    buoy: { name: 'poi', accept: ['meremärk'], desc: 'Ujuv märk, mis on vette ankurdatud ja näitab ohutut faarvaatrit või ohtu.' },
 
     spinnaker: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge õhupallikujuline puri, mida kantakse paadi ees taganttuules.' },
     spinnakerpole: { name: 'spinnakerpoom', alt: ['spinnipoom'], accept: ['spinnakeripoom', 'spinnakeri poom'], desc: 'Peel, mis hoiab õhupallikujulise purje üht alumist nurka mastist eemal.' },
@@ -475,6 +481,7 @@ export const et: LanguagePack = {
     lq: { name: 'sage plinktuli', accept: ['Q'], desc: 'Lühend Q. Pidevad sagedad sähvatused, umbes 60 minutis.' },
     lgrq: { name: 'sage koguplinktuli', accept: ['Q(3)'], desc: 'Lühend nt Q(3). Sagedate sähvatuste rühm, näiteks kolm, ja seejärel pimedus.' },
 
+    fairway: { name: 'faarvaater', alt: ['laevatee'], accept: ['faarvaatrid', 'sissesõidutee'], desc: 'Tähistatud ohutu sõidutee, mida mööda laevad liiguvad, näiteks sadamasse. Merelt tulles näitavad selle servi vasakul punased ja paremal rohelised märgid.' },
     bport: { name: 'vasaku külje märk', alt: ['vasakkülje märk'], accept: ['vasaku külje poi', 'vasakkülje poi', 'vasakkülje tooder'], desc: 'Punane, tipus punane silindrikujuline märk.\nMerelt tulles jääb see sinust vasakule. Tuli: punane, nt Fl R 3s.' },
     bstarboard: { name: 'parema külje märk', alt: ['paremkülje märk'], accept: ['parema külje poi', 'paremkülje poi', 'paremkülje tulepoi'], desc: 'Roheline, tipus roheline koonus tipuga üles.\nMerelt tulles jääb see sinust paremale. Tuli: roheline, nt Fl G 3s.' },
     bsafewater: { name: 'teljemärk', accept: ['ohutu vee märk'], desc: 'Punase-valge püsttriibuline, tipus punane kera.\nÜmberringi on ohutu vesi, nt laevatee keskel. Tuli: valge, LFl W 10s.' },
