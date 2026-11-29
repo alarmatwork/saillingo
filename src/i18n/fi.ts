@@ -290,6 +290,7 @@ export const fi: LanguagePack = {
     crew1: 'Kansimiehistö',
     crew2: 'Muita tehtäviä laivalla ja maissa',
     knots1: 'Perussolmut',
+    knots2: 'Lisää hyödyllisiä solmuja',
     safety1: 'Pinnalla pysyminen',
     safety2: 'Hätätilanteet',
     lights1: 'Neljä valoa',
@@ -522,6 +523,12 @@ export const fi: LanguagePack = {
     reefknot: { name: 'merimiessolmu', alt: ['reivisolmu', 'kypäräsolmu'], accept: ['merimiessolmut'], desc: 'Sitoo saman köyden kaksi päätä yhteen, esim. reivinyörit kootun purjeen alaosan ympäri. Ei sovi eripaksuisten köysien yhdistämiseen.' },
     sheetbend: { name: 'jalussolmu', accept: ['jalussolmut'], desc: 'Yhdistää kaksi eripaksuista köyttä: ohuempi sidotaan paksumman mutkan ympäri.' },
     anchorbend: { name: 'ankkurisolmu', alt: ['kalastajasorkka'], desc: 'Kiinnittää köyden renkaaseen, esim. ankkurin tai poijun renkaaseen: täysi kierros renkaan ympäri ja puolisolmu sen läpi. Pitää, vaikka köysi nykii.' },
+
+    rollinghitch: { name: 'kitkasolmu', desc: 'Tarttuu toiseen köyteen, salkoon tai putkeen eikä liu\'u vedon suuntaan. Sillä otetaan kuorma pois vinssiltä, kun köysi on juuttunut rumpuun.' },
+    doublesheetbend: { name: 'lippusolmu', alt: ['kaksinkertainen jalussolmu'], desc: 'Jalussolmu kahdella kierroksella: varmempi, kun köydet ovat hyvin eripaksuisia, liukkaita tai märkiä.' },
+    doublebowline: { name: 'kaksinkertainen paalusolmu', desc: 'Kaksinkertaisesta köydestä sidottu paalusolmu, jossa on kaksi silmukkaa. Käytetään istuimena ihmisen nostossa tai vahvana silmukkana köyden keskellä.' },
+    cleathitch: { name: 'knaapikiinnitys', accept: ['knaapisolmu'], desc: 'Kiinnittää köyden knaappiin: kierros knaapin ympäri, kahdeksikot sarvien yli ja lopuksi lukitseva kierros. Näin kiinnitetään kiinnitysköydet ja skuutit.' },
+    roundturn: { name: 'kierros ja kaksi puolisolmua', accept: ['kaksi puolisolmua'], desc: 'Kiinnittää köyden tolppaan, pollariin tai renkaaseen: kaksi kierrosta ympäri ja kaksi puolisolmua köyden itsensä ympäri. Hyvä veneen kiinnittämiseen: pitää kuorman alla ja aukeaa helposti.' },
 
     vhf: { name: 'VHF-radio', alt: ['VHF', 'meriradio'], accept: ['radio'], desc: 'Laite, jolla puhutaan muiden alusten ja pelastuspalvelun kanssa.' },
   },

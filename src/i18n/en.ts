@@ -284,6 +284,7 @@ export const en: LanguagePack = {
     crew1: 'The deck crew',
     crew2: 'More jobs on board and ashore',
     knots1: 'The essential knots',
+    knots2: 'More useful knots',
     safety1: 'Staying afloat',
     safety2: 'Emergencies',
     lights1: 'The four lights',
@@ -516,6 +517,12 @@ export const en: LanguagePack = {
     reefknot: { name: 'reef knot', alt: ['square knot'], desc: 'Ties together the two ends of the same line, e.g. the reef points around the bundled foot of the sail. Not for joining lines of different thickness.' },
     sheetbend: { name: 'sheet bend', alt: ['becket bend', "weaver's knot"], desc: 'Joins two lines of different thickness: the thinner one is tied around a bight of the thicker.' },
     anchorbend: { name: 'anchor bend', alt: ["fisherman's bend"], desc: 'Ties a line to a ring, e.g. of an anchor or a mooring buoy: a round turn and a half hitch through it. It holds even when the line jerks.' },
+
+    rollinghitch: { name: 'rolling hitch', desc: 'Grips another line, a pole or a rail and does not slip along the pull. Used to take the load off a winch when a line has jammed on the drum.' },
+    doublesheetbend: { name: 'double sheet bend', desc: 'A sheet bend with two turns: more secure when the lines are very different in thickness, slippery or wet.' },
+    doublebowline: { name: 'bowline on a bight', desc: 'A bowline tied in a doubled line, giving two loops. Used as a seat to lift a person, or for a strong loop in the middle of a line.' },
+    cleathitch: { name: 'cleat hitch', desc: 'Makes a line fast to a cleat: a turn round the base, figure eights over the horns and a locking hitch. How mooring lines and sheets are made fast.' },
+    roundturn: { name: 'round turn and two half hitches', accept: ['round turn & two half hitches', 'two half hitches'], desc: 'Ties a line to a post, a bollard or a ring: two turns round it and two half hitches round the line itself. Good for mooring: it holds under load and is easy to untie.' },
 
     vhf: { name: 'VHF radio', alt: ['VHF', 'marine radio', 'radio'], desc: 'The device used to talk to other vessels and to the rescue services.' },
   },

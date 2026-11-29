@@ -54,6 +54,42 @@ const anchor: P3[] = [
   [54, 172, 0], [78, 186, -1], [102, 180, 0], [106, 152, -0.4], [104, 116, -1], [102, 104, -0.6],
 ];
 
+
+// rolling hitch: turns around another rope (blue), riding towards the pull, then a hitch on the other side
+const pole: P3[] = [[2, 128, 0], [185, 128, 0]];
+const rolling: P3[] = [
+  [30, 96, 0], [44, 110, 0.4], [52, 128, 1], [58, 148, 0], [66, 146, -0.4], [70, 128, -1], [76, 108, 0], [84, 112, 0.4],
+  [90, 128, 1], [96, 148, 0], [104, 146, -0.4], [108, 128, -1], [114, 108, 0], [124, 112, 0.4], [130, 128, 1], [136, 150, 0],
+  [158, 190, 0], [184, 236, 0],
+];
+
+// double sheet bend: like the sheet bend, but the thin line goes round the bight twice
+const sheet2B: P3[] = [
+  [181, 140, 0], [150, 140, -0.8], [126, 140, -1], [112, 138, -0.5], [101, 128, 0.5], [94, 112, 1], [88, 92, 0.4], [70, 84, 0],
+  [56, 98, -0.6], [54, 112, -1], [52, 140, -1], [55, 168, -1], [62, 188, 0], [72, 186, 0.6], [76, 168, 1.2], [74, 140, 0.8],
+  [76, 112, 1.2], [70, 80, 0.4], [44, 80, 0], [34, 112, -1], [32, 140, -1], [35, 168, -1], [46, 196, 0], [80, 200, 0.5],
+  [93, 168, 1], [100, 150, 0], [108, 132, -0.6], [118, 122, -0.4],
+];
+
+// cleat hitch: round the far horn, a figure of eight over the cleat, and a locking turn
+const cleatBar: P3[] = [[18, 140, 0], [168, 140, 0]];
+const cleat: P3[] = [
+  [6, 222, 0], [50, 190, 0], [120, 168, 0], [164, 160, -0.4], [176, 140, -1], [168, 116, 0], [130, 120, 0.6], [93, 140, 1.2],
+  [56, 160, 0.6], [20, 162, 0], [9, 140, -1], [20, 118, 0], [56, 120, 0.8], [93, 140, 1.6], [130, 160, 0.8], [166, 162, 0],
+  [178, 140, -1], [166, 116, 0], [128, 112, 1.2], [96, 120, 1.6], [70, 126, 2], [50, 124, 2],
+];
+
+// round turn and two half hitches on a post
+const post2: P3[] = [[66, 30, 0], [66, 262, 0]];
+const roundturn: P3[] = [
+  [184, 226, 0], [130, 186, 0], [90, 160, 0.5], [66, 150, 1], [46, 140, 0], [66, 132, -1], [88, 126, 0], [66, 116, 1],
+  [46, 106, 0], [66, 98, -1], [92, 96, 0], [112, 118, 0.4], [118, 150, 0], [126, 168, 1], [122, 190, 0], [138, 192, -1],
+  [146, 172, 0], [150, 158, 0.4], [156, 182, 1], [154, 206, 0], [168, 208, -1], [176, 190, 0], [184, 176, 0],
+];
+
+/** the same path drawn twice side by side: a knot tied in a doubled line */
+const doubled = (pts: P3[], dx: number, dy: number): P3[] => pts.map(([x, y, z]) => [x + dx, y + dy, z]);
+
 export const knots = catalog('knots', '#f3ecdf', [
   ['bowline', ropes([{ pts: bowline, style: ROPE_STYLE, ends: true }])],
   ['figure8', ropes([{ pts: figure8, style: ROPE_STYLE, ends: true }])],
@@ -61,4 +97,9 @@ export const knots = catalog('knots', '#f3ecdf', [
   ['reefknot', ropes([{ pts: reefA, style: ROPE_STYLE, ends: true }, { pts: reefB, style: BLUE_ROPE, ends: true }])],
   ['sheetbend', ropes([{ pts: sheetA, style: ROPE_STYLE, ends: true }, { pts: sheetB, style: THIN_ROPE, ends: true }])],
   ['anchorbend', ropes([{ pts: ring, style: RING_STYLE, closed: true }, { pts: anchor, style: ROPE_STYLE, ends: true }])],
-], '#ffffff', '', { cols: 3, w: 253, h: 353, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });
+  ['rollinghitch', ropes([{ pts: pole, style: BLUE_ROPE, ends: true }, { pts: rolling, style: ROPE_STYLE, ends: true }])],
+  ['doublesheetbend', ropes([{ pts: sheetA, style: ROPE_STYLE, ends: true }, { pts: sheet2B, style: THIN_ROPE, ends: true }])],
+  ['doublebowline', ropes([{ pts: doubled(bowline, -4, 0), style: ROPE_STYLE }, { pts: doubled(bowline, 5, 2), style: ROPE_STYLE }])],
+  ['cleathitch', `<rect x="60" y="124" width="66" height="32" rx="8" fill="#6f7c88"/>` + ropes([{ pts: cleatBar, style: POST_STYLE }, { pts: cleat, style: ROPE_STYLE, ends: true }])],
+  ['roundturn', ropes([{ pts: post2, style: POST_STYLE }, { pts: roundturn, style: ROPE_STYLE, ends: true }])],
+], '#ffffff', '', { cols: 4, w: 187, h: 232, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });

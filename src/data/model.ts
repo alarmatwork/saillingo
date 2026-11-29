@@ -37,6 +37,7 @@ export const TERM_IDS = [
   'cook', 'engineer', 'helmsman', 'pilot', 'shipowner',
   // advanced: knots
   'bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend',
+  'rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn',
   // advanced: safety equipment
   'lifejacket', 'lifebuoy', 'harness', 'liferaft', 'flare', 'extinguisher', 'firstaid', 'vhf',
   // signals: navigation lights (sectors)
@@ -111,6 +112,7 @@ const LESSON_LIST = [
   { id: 'crew1', topic: 'crew', terms: ['captain', 'mate', 'bosun', 'seaman', 'deckboy'] },
   { id: 'crew2', topic: 'crew', terms: ['cook', 'engineer', 'helmsman', 'pilot', 'shipowner'] },
   { id: 'knots1', topic: 'knots', terms: ['bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend'] },
+  { id: 'knots2', topic: 'knots', terms: ['rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn'] },
   { id: 'safety1', topic: 'safety', terms: ['lifejacket', 'lifebuoy', 'harness', 'liferaft'] },
   { id: 'safety2', topic: 'safety', terms: ['flare', 'extinguisher', 'firstaid', 'vhf'] },
   { id: 'lights1', topic: 'lights', terms: ['mastheadlight', 'sidelights', 'sternlight', 'allroundlight'] },
