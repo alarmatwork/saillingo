@@ -546,11 +546,11 @@ export const fi: LanguagePack = {
     cleathitch: { name: 'knaapikiinnitys', accept: ['knaapisolmu', 'kiinnitys knaapiin'], desc: 'Kiinnittää köyden knaappiin: kierros knaapin ympäri, kahdeksikot sarvien yli ja lopuksi lukitseva kierros. Näin kiinnitetään kiinnitysköydet ja skuutit.' },
     roundturn: { name: 'ulkosorkka', alt: ['kaksi puolipolvea'], accept: ['varmistettu ulkosorkka', 'kierros ja kaksi puolipolvea', 'kaksi puolisolmua'], desc: 'Kiinnittää köyden tolppaan, salkoon tai renkaaseen: kierros ympäri ja kaksi puolipolvea köyden itsensä ympäri. Kun ensin tehdään vielä yksi kierros (varmistettu ulkosorkka), se pitää kuorman alla vielä paremmin ja aukeaa silti helposti.' },
 
-    genoa: { name: 'genoa', alt: ['genua'], desc: 'Suuri keulapurje, joka ulottuu maston taakse ja peittää osan isopurjeesta. Usein isopurjetta suurempi; kevyeen ja kohtalaiseen tuuleen.' },
-    bowspritjib: { name: 'halkaisija', accept: ['halkaisijat'], desc: 'Kolmionmuotoinen keulapurje, joka kiinnitetään keulapuuhun menevään harukseen. Suurissa purjealuksissa niitä on useita.' },
-    flyingjib: { name: 'lentohalkaisija', accept: ['lentohalkaisijat'], desc: 'Uloin ja korkeimmalle nostettava kolmionmuotoinen keulapurje, muiden keulapurjeiden yläpuolella.' },
-    drifter: { name: 'drifteri', accept: ['drifter'], desc: 'Hyvin kevyt ja suuri genoa heikoimpaan tuuleen.' },
-    gennaker: { name: 'gennakeri', alt: ['epäsymmetrinen spinaakkeri'], accept: ['gennaker', 'gennakkeri'], desc: 'Suuri epäsymmetrinen myötätuulipurje, joka kiinnitetään keulaan tai keulapuuhun ilman spinaakkeripuomia: spinaakkerin ja genoan välimuoto.' },
+    genoa: { name: 'genua', accept: ['genoa'], desc: 'Suuri keulapurje, joka ulottuu maston taakse ja peittää osan isopurjeesta. Usein isopurjetta suurempi; kevyeen ja kohtalaiseen tuuleen.' },
+    bowspritjib: { name: 'halkaisija', alt: ['klyyvari', 'tuulenhalkaisija'], accept: ['halkaisijat'], desc: 'Kolmionmuotoinen keulapurje, joka kiinnitetään keulapuuhun menevään harukseen. Suurissa purjealuksissa niitä on useita.' },
+    flyingjib: { name: 'jaakari', accept: ['jaagari', 'ajopurje'], desc: 'Uloin ja korkeimmalle nostettava kolmionmuotoinen keulapurje, muiden keulapurjeiden yläpuolella.' },
+    drifter: { name: 'drifteri', accept: ['drifter'], desc: 'Hyvin kevyt ja suuri genua heikoimpaan tuuleen.' },
+    gennaker: { name: 'gennakkeri', alt: ['epäsymmetrinen spinaakkeri'], accept: ['gennaker', 'gennakeri'], desc: 'Suuri epäsymmetrinen myötätuulipurje, joka kiinnitetään keulaan tai keulapuuhun ilman spinaakkeripuomia: spinaakkerin ja genuan välimuoto.' },
 
     vhf: { name: 'VHF-radio', alt: ['VHF', 'meriradio'], accept: ['radio'], desc: 'Laite, jolla puhutaan muiden alusten ja pelastuspalvelun kanssa.' },
   },
