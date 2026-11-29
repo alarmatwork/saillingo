@@ -497,6 +497,7 @@ export const fi: LanguagePack = {
     boathook: { name: 'venehaka', alt: ['puoshaka'], accept: ['haka'], desc: 'Pitkä varsi, jonka päässä on koukku; sillä tartutaan poijun lenkkiin tai köyteen ja työnnetään venettä irti.' },
     galley: { name: 'pentteri', alt: ['byssa', 'kabyysi'], accept: ['pentri', 'keittiö'], desc: 'Veneen tai laivan keittiö: liesi ja tiskiallas.' },
     berth: { name: 'punkka', alt: ['koija', 'pritsi'], accept: ['punkat'], desc: 'Kapea makuupaikka veneessä tai laivassa.' },
+    bilge: { name: 'pilssi', accept: ['pilssit'], desc: 'Rungon sisäpuolen alin tila lattian alla, johon veneeseen päässyt vesi kerääntyy.' },
     bilgepump: { name: 'pilssipumppu', alt: ['lenssipumppu'], accept: ['pilssipumput', 'tyhjennyspumppu'], desc: 'Pumppu, joka poistaa rungon pohjalle kertyneen veden.' },
 
     vhf: { name: 'VHF-radio', alt: ['VHF', 'meriradio'], accept: ['radio'], desc: 'Laite, jolla puhutaan muiden alusten ja pelastuspalvelun kanssa.' },

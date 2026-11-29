@@ -166,6 +166,13 @@ export const onboard = catalog('onboard', '#e3f1e6', [
     <rect x="24" y="128" width="46" height="26" rx="12" fill="#fff" stroke="#9aa6b2" stroke-width="3"/>
     <path d="M76 150 Q120 138 176 150 V186 H76 Z" fill="#f6c453" stroke="#b08a2a" stroke-width="3"/>
     <rect x="4" y="184" width="180" height="34" rx="6" fill="${WOOD}" stroke="#6d4520" stroke-width="3"/>`],
+  // the hull cut across: under the floorboards, around the keel, the lowest space where water gathers
+  ['bilge', `<g transform="translate(0 -44)"><path d="M8 70 Q10 200 80 236 L93 290 L106 236 Q176 200 178 70" fill="${HULLC}" stroke="${DARK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M40 196 Q93 214 146 196 Q132 222 106 232 L93 236 L80 232 Q54 222 40 196 Z" fill="#3f9bd6"/>
+    <path d="M60 204 q6 4 12 0 M100 208 q6 4 12 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <rect x="24" y="168" width="138" height="14" rx="3" fill="${WOOD}" stroke="#6d4520" stroke-width="3"/>
+    <path d="M70 168 V182 M116 168 V182" stroke="#6d4520" stroke-width="2"/>
+    <path d="M30 120 H156" stroke="#c9d6e2" stroke-width="3" stroke-dasharray="6 6"/></g>`],
   // a pump at the bottom of the hull, standing in water; a hose carries the water up and out
   ['bilgepump', `<path d="M10 120 Q14 250 93 262 Q172 250 176 120" fill="none" stroke="${DARK}" stroke-width="5"/>
     <path d="M24 214 Q93 226 164 214 Q150 254 93 258 Q38 254 24 214 Z" fill="${SEA}" opacity="0.8"/>
@@ -175,4 +182,4 @@ export const onboard = catalog('onboard', '#e3f1e6', [
     <path d="M150 40 q0 -14 14 -14" fill="none" stroke="#9aa6b2" stroke-width="12" stroke-linecap="round"/>
     <path d="M172 26 q8 8 4 18 M178 20 q12 10 6 26" fill="none" stroke="${SEA}" stroke-width="4" stroke-linecap="round"/>
     <path d="M80 166 H104" stroke="#d62828" stroke-width="6" stroke-linecap="round"/>`],
-], '#ffffff', '', GRID_3X3);
+], '#ffffff', '', { cols: 4, w: 187, h: 232, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });

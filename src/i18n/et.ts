@@ -495,7 +495,8 @@ export const et: LanguagePack = {
     boathook: { name: 'pootshaak', accept: ['paadihaak', 'haak', 'pootshaagid'], desc: 'Pikk konksuga ritv, millega püütakse kinni poi aas või [ots] ja tõugatakse paati eemale.' },
     galley: { name: 'kambüüs', accept: ['kambuus', 'kambüüsid'], desc: 'Paadi või laeva köök: pliit ja valamu.' },
     berth: { name: 'koi', alt: ['magamiskoi'], accept: ['koid'], desc: 'Kitsas magamisase paadis või laevas.' },
-    bilgepump: { name: 'lensipump', alt: ['pilsipump'], accept: ['nõrupump', 'lensipumbad', 'pilssipump'], desc: 'Pump, mis pumpab kere põhja kogunenud vee üle parda.' },
+    bilge: { name: 'pilss', alt: ['nõru'], accept: ['pilsid', 'pils'], desc: 'Kere kõige madalam osa põrandalaudade all, kuhu koguneb paati sattunud vesi.' },
+    bilgepump: { name: 'pilsipump', alt: ['lensipump'], accept: ['nõrupump', 'pilsipumbad', 'lensipumbad', 'pilssipump'], desc: 'Pump, mis pumpab kere põhja kogunenud vee üle parda.' },
 
     vhf: { name: 'raadiojaam', alt: ['raadiotelefon'], accept: ['VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
   },

@@ -491,6 +491,7 @@ export const en: LanguagePack = {
     boathook: { name: 'boathook', alt: ['boat hook'], desc: 'A long pole with a hook, used to catch a mooring loop or a line and to push off.' },
     galley: { name: 'galley', desc: 'The kitchen on a boat or a ship: a stove and a sink.' },
     berth: { name: 'berth', alt: ['bunk'], desc: 'A narrow bed on a boat or a ship.' },
+    bilge: { name: 'bilge', alt: ['bilges'], desc: 'The lowest space inside the hull, below the floor, where any water that gets in collects.' },
     bilgepump: { name: 'bilge pump', alt: ['bilgepump'], desc: 'The pump that removes the water that collects at the bottom of the hull.' },
 
     vhf: { name: 'VHF radio', alt: ['VHF', 'marine radio', 'radio'], desc: 'The device used to talk to other vessels and to the rescue services.' },
