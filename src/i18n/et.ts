@@ -106,7 +106,7 @@ export const et: LanguagePack = {
     rankTitle: 'Sinu koht XP järgi kõigi salvestatud tulemustega mängijate seas. Puuduta, et näha rohkem.',
     search: 'Otsi',
     searchPlaceholder: 'Otsi terminit, nt roolipinn',
-    searchHint: 'Otsi eesti või inglise keeles. Väikesed kirjavead pole probleem.',
+    searchHint: 'Otsi eesti, inglise või soome keeles. Väikesed kirjavead pole probleem.',
     searchNone: 'Terminit „{q}" veel ei ole.',
     wordExplained: 'Sõnaseletus',
     searchSuggest: 'Soovita see lisada',

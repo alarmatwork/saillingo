@@ -1,6 +1,7 @@
 import type { LanguagePack } from './types.ts';
 import { en } from './en.ts';
 import { et } from './et.ts';
+import { fi } from './fi.ts';
 
 /**
  * All available languages. To add one:
@@ -8,7 +9,7 @@ import { et } from './et.ts';
  *   2. import it here and add it to this list.
  * Every language can be used both as "I speak" and as "I learn the terms in".
  */
-export const LANGS: Record<string, LanguagePack> = Object.fromEntries([en, et].map((l) => [l.code, l]));
+export const LANGS: Record<string, LanguagePack> = Object.fromEntries([en, et, fi].map((l) => [l.code, l]));
 export const LANG_LIST: LanguagePack[] = Object.values(LANGS);
 export const FALLBACK = en;
 

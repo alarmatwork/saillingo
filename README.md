@@ -13,7 +13,7 @@ A free game for learning the language of sailing (boat parts, gear, wind and man
 style of a language-learning app. It teaches a few terms at a time on a
 picture and keeps drilling until you know them.
 
-- Languages: **Estonian** and **English** (more can be added, see below).
+- Languages: **Estonian**, **English** and **Finnish** (more can be added, see below).
   You choose the language you speak and the language whose terms you want to
   learn separately, so it works for learning the vocabulary in your own
   language as well as in a foreign one.
@@ -218,3 +218,11 @@ wording of the COLREGs as published in Riigi Teataja (RT II 2005, 19, 64,
 Estonian and English side by side); the pictures follow the Transport
 Administration handbook "Abiks paadimehele". Corrections from
 sailors are welcome.
+
+## Sources for the Finnish terms
+
+Translated from English and checked against: the Finnish text of the COLREGs
+(SopS 30/1977 on Finlex) for lights, day shapes and the steering rules;
+Traficom's chart legend and light list (Loistokirja) for light characters and
+marks; the Purjehduksen sanakirja and course material from SPV and Finnish
+sailing clubs for the parts of the boat and sailing terms.
