@@ -227,6 +227,12 @@ export const fi: LanguagePack = {
       forms: [],
       desc: 'Merkitty turvallinen reitti aluksille, esim. satamaan. Sen reunat näytetään lateraalimerkeillä: mereltä tultaessa punaiset vasemmalla ja vihreät oikealla.',
     },
+    top: {
+      name: 'toppi',
+      alt: ['maston huippu'],
+      forms: [],
+      desc: 'Maston ylin kohta, johon harukset ja fallien pylpyrät kiinnittyvät; siellä ovat mastovalo ja tuuliviiri.',
+    },
     rope: {
       name: 'köysi',
       alt: ['köydet'],

@@ -221,6 +221,12 @@ export const en: LanguagePack = {
       forms: [],
       desc: 'A marked safe route for vessels, e.g. into a harbour. Its edges are shown by lateral marks: coming in from the sea, red on the left and green on the right.',
     },
+    top: {
+      name: 'masthead',
+      alt: ['mast top'],
+      forms: [],
+      desc: 'The very top of the mast, where the stays and the halyard blocks are fixed, with the masthead light and the wind indicator.',
+    },
     rope: {
       name: 'line',
       alt: ['lines', 'rope'],
