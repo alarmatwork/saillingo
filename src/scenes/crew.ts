@@ -96,7 +96,12 @@ export const crew = catalog('crew', '#efe7f6', [
     chest: `<path d="M74 118 V150 H112 V118" fill="none" stroke="#1f4f86" stroke-width="3"/><rect x="82" y="150" width="22" height="16" rx="2" fill="#2a63a3" stroke="#1f4f86" stroke-width="2"/>`,
     face: `<path d="M104 96 q5 2 8 -1" stroke="#555" stroke-width="3" stroke-linecap="round"/>`,
     hat: `<path d="M70 80 Q70 62 93 62 Q116 62 116 80 Z" fill="#2e6fb5"/><path d="M110 78 H130" stroke="#1f4f86" stroke-width="6" stroke-linecap="round"/>`,
-    front: `<path d="M141 200 L162 150" stroke="${STEEL}" stroke-width="9" stroke-linecap="round"/><path d="M156 146 a10 10 0 1 1 14 6 l-4 -8 Z" fill="${STEEL}" stroke="${DARK}" stroke-width="2"/>`,
+    // an open-end spanner held up in the right hand
+    front: `<g transform="translate(141 198) rotate(24)" stroke="${DARK}" stroke-width="2">
+      <rect x="-5.5" y="-66" width="11" height="76" rx="5" fill="${STEEL}"/>
+      <path d="M-6 -87.7 A15 15 0 1 0 6 -87.7 L6 -79 Q0 -73 -6 -79 Z" fill="${STEEL}"/>
+      <path d="M0 3 a9 9 0 1 0 0.01 0 Z M0 8 a4 4 0 1 1 -0.01 0 Z" fill="${STEEL}" fill-rule="evenodd"/></g>
+      <circle cx="141" cy="198" r="9" fill="${SKIN}"/>`,
   })],
   // the helmsman: hands on a spoked ship's wheel
   ['helmsman', person({

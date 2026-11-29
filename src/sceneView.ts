@@ -88,6 +88,13 @@ export function sceneView(scene: Scene, o: SceneOptions = {}): SceneHandle {
         }
       });
     });
+    // on the card pictures a tap anywhere on a card counts as a tap on its dot
+    el.querySelectorAll<SVGElement>('.cardhit').forEach((z) => {
+      const id = z.dataset.term as TermId;
+      if (!pinEl(id)) return;
+      z.style.cursor = 'pointer';
+      z.addEventListener('click', () => o.onPin!(id));
+    });
   }
   return handle;
 }

@@ -20,7 +20,7 @@ export function catalog(id: SceneId, bg: string, items: [TermId, string][], card
       const x = x0 + (i % cols) * (cw + gapX), y = y0 + Math.floor(i / cols) * (ch + gapY);
       spots[term] = [Math.round(x + cw / 2), Math.round(y + ch - 34 * s)];
       const art = s === 1 ? inner : `<g transform="translate(${dx} ${dy}) scale(${s})">${inner}</g>`;
-      return `<g transform="translate(${x} ${y})"><rect width="${cw}" height="${ch}" rx="20" fill="${card}" stroke="#c9d6e2" stroke-width="2"/><rect class="t-${term} zone" width="${cw}" height="${ch}" rx="20"/>${art}</g>`;
+      return `<g transform="translate(${x} ${y})"><rect width="${cw}" height="${ch}" rx="20" fill="${card}" stroke="#c9d6e2" stroke-width="2"/><rect class="t-${term} zone" width="${cw}" height="${ch}" rx="20"/>${art}<rect class="cardhit" data-term="${term}" width="${cw}" height="${ch}" rx="20" fill="transparent"/></g>`;
     })
     .join('');
   return { id, size: [800, 740], art: `${defs}<rect width="800" height="740" fill="${bg}"/>${cards}`, spots };
