@@ -201,7 +201,7 @@ export const enUi = {
   testFailedDesc: 'Too many answers were wrong to skip this lesson. Go through it and you will have it in no time.',
   startLesson: 'Start the lesson',
   linkCopied: 'Link copied',
-  footer: 'Free to use. Works offline: add it to your home screen. Visits are counted anonymously, without cookies.',
+  footer: 'Free to use. Works offline: add it to your home screen. Visits are measured with GoatCounter and Google Analytics.',
 };
 
 export const en: LanguagePack = {

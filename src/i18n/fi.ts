@@ -212,7 +212,7 @@ export const fi: LanguagePack = {
     testFailedDesc: 'Liian moni vastaus meni väärin, jotta oppitunnin voisi ohittaa. Käy se läpi, niin osaat sen hetkessä.',
     startLesson: 'Aloita oppitunti',
     linkCopied: 'Linkki kopioitu',
-    footer: 'Ilmainen käyttää. Toimii ilman verkkoa: lisää se kotinäyttöön. Käynnit lasketaan nimettömästi, ilman evästeitä.',
+    footer: 'Ilmainen käyttää. Toimii ilman verkkoa: lisää se kotinäyttöön. Käyntejä mitataan GoatCounterilla ja Google Analyticsilla.',
   },
   words: {
     wire: {

@@ -1,7 +1,12 @@
-// Optional, cookie-free visit counting with GoatCounter (https://www.goatcounter.com).
+// Visit counting: cookie-free GoatCounter (https://www.goatcounter.com) and Google Tag Manager / Analytics.
 // Leave the code empty and the game contacts no one.
 // Set it to your GoatCounter site code, e.g. 'saillingo' for saillingo.goatcounter.com.
 export const GOATCOUNTER_CODE = 'saillingo';
+// Google Tag Manager container (Google Analytics is set up inside it). Empty = not loaded.
+export const GTM_ID = 'GTM-TMDP7M57';
+
+type DataLayer = Record<string, unknown>[];
+const dataLayer = (): DataLayer | undefined => (window as { dataLayer?: DataLayer }).dataLayer;
 
 interface GoatCounter {
   count?: (vars: { path: string; title?: string; event?: boolean }) => void;
@@ -9,7 +14,17 @@ interface GoatCounter {
 
 /** Loads the counter script; it records one page view by itself. */
 export function initAnalytics(): void {
-  if (!GOATCOUNTER_CODE || !location.protocol.startsWith('http')) return;
+  if (!location.protocol.startsWith('http')) return;
+  if (GTM_ID) {
+    const w = window as { dataLayer?: DataLayer };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const g = document.createElement('script');
+    g.async = true;
+    g.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+    document.head.append(g);
+  }
+  if (!GOATCOUNTER_CODE) return;
   const s = document.createElement('script');
   s.async = true;
   s.src = 'https://gc.zgo.at/count.js';
@@ -23,6 +38,12 @@ const waiting: string[] = [];
 
 /** Records something the player did, e.g. track('lesson-done/hull1'). Never throws. */
 export function track(name: string): void {
+  try {
+    // also offered to Tag Manager as a custom event "saillingo_action", e.g. for GA4 events
+    dataLayer()?.push({ event: 'saillingo_action', action: name });
+  } catch {
+    /* counting must never break the game */
+  }
   try {
     const gc = (window as { goatcounter?: GoatCounter }).goatcounter;
     if (!gc?.count) { if (GOATCOUNTER_CODE && waiting.length < 20) waiting.push(name); return; }

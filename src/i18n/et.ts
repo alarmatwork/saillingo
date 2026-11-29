@@ -240,7 +240,7 @@ export const et: LanguagePack = {
     testFailedDesc: 'Selle õppetüki vahelejätmiseks oli valesid vastuseid liiga palju. Läbi õppetükk ja see saab kiiresti selgeks.',
     startLesson: 'Alusta õppetükki',
     linkCopied: 'Link kopeeritud',
-    footer: 'Tasuta kasutamiseks. Töötab ka ilma internetita: lisa see oma avakuvale. Külastusi loendatakse anonüümselt, ilma küpsisteta.',
+    footer: 'Tasuta kasutamiseks. Töötab ka ilma internetita: lisa see oma avakuvale. Külastusi mõõdetakse GoatCounteri ja Google Analyticsuga.',
   },
   topics: {
     hull: { name: 'Kere ja taglas', desc: 'Paat küljelt: kere, mast, purjed ja vaierid, mis kõike püsti hoiavad' },
