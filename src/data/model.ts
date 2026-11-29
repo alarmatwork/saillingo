@@ -35,6 +35,8 @@ export const TERM_IDS = [
   // advanced: who works on a ship
   'captain', 'mate', 'bosun', 'seaman', 'deckboy',
   'cook', 'engineer', 'helmsman', 'pilot', 'shipowner',
+  // advanced: special sails
+  'genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker',
   // advanced: knots
   'bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend',
   'rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn',
@@ -76,6 +78,7 @@ export const TOPICS = [
   { id: 'crew', scene: 'crew', typing: true },
   { id: 'knots', scene: 'knots', typing: true },
   { id: 'downwind', scene: 'downwind', typing: true },
+  { id: 'sailtypes', scene: 'sailtypes', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
   { id: 'nightsignals', scene: 'nightsignals', typing: false },
@@ -103,6 +106,7 @@ const LESSON_LIST = [
   { id: 'row2', topic: 'rightofway', terms: ['rporttack', 'rwindward', 'rnarrow'] },
   { id: 'harbour1', topic: 'harbour', terms: ['anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth'] },
   { id: 'harbour2', topic: 'harbour', terms: ['quay', 'bollard', 'lighthouse', 'breakwater', 'buoy'] },
+  { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker'] },
   { id: 'downwind1', topic: 'downwind', terms: ['spinnaker', 'spinnakerpole', 'guy', 'spinsheet'] },
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },
   { id: 'hardware1', topic: 'hardware', terms: ['block', 'shackle', 'turnbuckle', 'carabiner'] },

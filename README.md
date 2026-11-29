@@ -226,6 +226,10 @@ Wikipedia), from Wikimedia Commons; the files and their links are in
 `assets/knots`. `npm run knots` turns them into `src/scenes/knotArt.ts`.
 The bowline, rolling hitch and cleat hitch are drawn in `src/scenes/knots.ts`.
 
+The special-sail pictures are drawings by MesserWoland from Wikimedia Commons,
+licensed CC BY-SA 3.0; the gennaker is our adaptation of his spinnaker
+drawing, under the same licence. Files and links are in `assets/sails`.
+
 ## Sources for the Finnish terms
 
 Translated from English and checked against: the Finnish text of the COLREGs

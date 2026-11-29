@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns1="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns2="http://www.inkscape.org/namespaces/inkscape" xmlns:ns4="http://web.resource.org/cc/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" height="409.28" width="367.82999" id="svg2" ns1:version="0.32" ns2:version="0.44" ns1:docbase="D:\dokumenty\kot\do wiki" ns1:docname="żagiel spinaker2.svg" version="1.0">
+  <defs id="defs4" />
+  <ns1:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" ns2:pageopacity="0.0" ns2:pageshadow="2" ns2:cx="341.76826" ns2:cy="204.64182" ns2:zoom="1.1932951" ns2:document-units="px" ns2:current-layer="layer1" ns2:window-width="888" ns2:window-height="573" ns2:window-x="400" ns2:window-y="36" width="367.83px" height="409.28px" />
+  <metadata id="metadata7">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </ns4:Work>
+    </rdf:RDF>
+  </metadata>
+  <g ns2:groupmode="layer" ns2:label="Warstwa 1" id="layer1" transform="translate(-23.67624,-8.213085)">
+    <path d="M248 16 C 430 70 410 230 334 298 C 318 284 300 262 284 248 C 300 180 286 90 248 16 Z" style="fill:#efedb4;fill-opacity:1;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" /><path d="M286 248 L196 330" style="fill:none;stroke:black;stroke-width:1px" /><g id="g1946" ns2:label="Warstwa 1" transform="translate(-88.57143,-1173.986)" />
+    <g id="g4862" transform="matrix(0.993609,0.112878,-0.112878,0.993609,15.94854,-26.88652)">
+      </g>
+    <path style="fill:#e6cab2;fill-opacity:1;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="M 25.17624,364.40007 C 25.17624,364.40007 168.70229,291.65808 334.96818,299.97138 L 334.98342,299.76688 L 331.67361,313.33714 L 264.48429,360.00558 L 83.10625,404.02616 L 25.17624,364.40007 z " id="path2010" ns1:nodetypes="cc" />
+    <path style="fill:#c98c57;fill-opacity:1;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="M 66.46639,415.98908 C 66.46639,415.98908 328.79835,396.70718 334.5537,299.50558 C 334.5537,299.50558 312.86256,361.35659 97.99586,389.4939 L 97.65168,389.81264 C 97.65168,389.81264 83.52854,392.24766 82.71687,392.24766 C 81.90519,392.24766 66.46639,415.98908 66.46639,415.98908 z " id="path2008" ns1:nodetypes="ccc" />
+    <path style="fill:#c98c57;fill-opacity:1;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="M 25.34254,364.63681 L 98.18011,389.5627 C 98.18011,389.5627 99.34093,401.06312 84.60698,406.97274 C 75.08308,410.79266 69.6713,408.62068 66.68127,415.24791 C 64.34066,408.31794 49.06172,400.3897 43.13553,397.57493 C 29.62883,391.15964 25.34254,385.52452 25.34254,364.63681 z " id="path2006" ns1:nodetypes="ccscsc" />
+    <path style="fill:#c98c57;fill-opacity:1;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="M 219.60947,83.792877 C 223.1956,86.482471 293.12505,107.99922 293.12505,107.99922 C 293.12505,107.99922 300.2973,115.17147 290.43546,112.48188 C 280.57361,109.79228 217.81641,90.068597 217.81641,90.068597 C 217.81641,90.068597 208.85109,82.896345 219.60947,83.792877 z " id="path2016" />
+    <path style="fill:#c98c57;fill-opacity:1;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="M 250.09154,324.95984 C 250.98807,321.37371 250.09154,12.96689 250.09154,12.96689 C 250.09154,12.96689 255.72705,5.6466541 259.95339,12.96689 L 259.95339,323.16677 C 259.95339,323.16677 256.36726,326.7529 250.09154,324.95984 z " id="path2012" />
+    </g>
+</svg>
