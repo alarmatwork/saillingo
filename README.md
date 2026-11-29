@@ -219,6 +219,13 @@ Estonian and English side by side); the pictures follow the Transport
 Administration handbook "Abiks paadimehele". Corrections from
 sailors are welcome.
 
+## Knot drawings
+
+Eight of the knot pictures are public domain drawings by Sawims (Dutch
+Wikipedia), from Wikimedia Commons; the files and their links are in
+`assets/knots`. `npm run knots` turns them into `src/scenes/knotArt.ts`.
+The bowline, rolling hitch and cleat hitch are drawn in `src/scenes/knots.ts`.
+
 ## Sources for the Finnish terms
 
 Translated from English and checked against: the Finnish text of the COLREGs

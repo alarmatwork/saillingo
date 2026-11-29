@@ -527,7 +527,7 @@ export const et: LanguagePack = {
     doublesheetbend: { name: 'topeltsoodisõlm', accept: ['topelt soodisõlm', 'kahekordne soodisõlm'], desc: 'Kahe käiguga soodisõlm: kindlam, kui otsad on väga erineva jämedusega, libedad või märjad.' },
     doublebowline: { name: 'topeltpaalisõlm', accept: ['topelt paalisõlm', 'topeltpaalsteek'], desc: 'Kahekordsest [otsast] seotud paalisõlm kahe aasaga. Sobib istmeks inimese tõstmisel või tugevaks aasaks [otsa] keskel.' },
     cleathitch: { name: 'knaabisõlm', accept: ['knaabi sõlm'], desc: 'Kinnitab [otsa] knaabi külge: käik ümber knaabi, kaheksad üle sarvede ja lõpuks lukustav käik. Nii kinnitatakse kinnitusotsad ja soodid.' },
-    roundturn: { name: 'täiskäik kahe poolsõlmega', accept: ['kaks poolsõlme', 'täiskäik ja kaks poolsõlme'], desc: 'Kinnitab [otsa] posti, pollari või rõnga külge: kaks käiku ümber ja kaks poolsõlme ümber [otsa] enda. Hea paadi kinnitamiseks: peab koormuse all ja tuleb kergesti lahti.' },
+    roundturn: { name: 'kaks poolsõlme', alt: ['topeltpoolsõlm'], accept: ['täiskäik kahe poolsõlmega', 'täiskäik ja kaks poolsõlme', 'poolsõlmed'], desc: 'Kinnitab [otsa] posti, ritva või rõnga külge: käik ümber ja kaks poolsõlme ümber [otsa] enda. Kui enne teha veel üks käik (täiskäik), peab see koormuse all veel paremini ja tuleb ikka kergesti lahti.' },
 
     vhf: { name: 'raadiojaam', alt: ['raadiotelefon'], accept: ['VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
   },

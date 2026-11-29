@@ -10,7 +10,8 @@
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.ts\"",
-    "check": "npm run typecheck && npm test && npm run build"
+    "check": "npm run typecheck && npm test && npm run build",
+    "knots": "python3 -I scripts/import-knots.py"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

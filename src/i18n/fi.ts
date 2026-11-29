@@ -529,7 +529,7 @@ export const fi: LanguagePack = {
     doublesheetbend: { name: 'lippusolmu', alt: ['kerrattu jalussolmu'], accept: ['kaksinkertainen jalussolmu'], desc: 'Jalussolmu kahdella kierroksella: varmempi, kun köydet ovat hyvin eripaksuisia, liukkaita tai märkiä.' },
     doublebowline: { name: 'kaksinkertainen paalusolmu', accept: ['kaksoispaalusolmu', 'tuplapaalusolmu'], desc: 'Kaksinkertaisesta köydestä sidottu paalusolmu, jossa on kaksi silmukkaa. Käytetään istuimena ihmisen nostossa tai vahvana silmukkana köyden keskellä.' },
     cleathitch: { name: 'knaapikiinnitys', accept: ['knaapisolmu', 'kiinnitys knaapiin'], desc: 'Kiinnittää köyden knaappiin: kierros knaapin ympäri, kahdeksikot sarvien yli ja lopuksi lukitseva kierros. Näin kiinnitetään kiinnitysköydet ja skuutit.' },
-    roundturn: { name: 'varmistettu ulkosorkka', alt: ['kierros ja kaksi puolipolvea'], accept: ['ulkosorkka', 'kaksi puolipolvea', 'kaksi puolisolmua'], desc: 'Kiinnittää köyden tolppaan, pollariin tai renkaaseen: kaksi kierrosta ympäri ja kaksi puolipolvea köyden itsensä ympäri. Hyvä veneen kiinnittämiseen: pitää kuorman alla ja aukeaa helposti.' },
+    roundturn: { name: 'ulkosorkka', alt: ['kaksi puolipolvea'], accept: ['varmistettu ulkosorkka', 'kierros ja kaksi puolipolvea', 'kaksi puolisolmua'], desc: 'Kiinnittää köyden tolppaan, salkoon tai renkaaseen: kierros ympäri ja kaksi puolipolvea köyden itsensä ympäri. Kun ensin tehdään vielä yksi kierros (varmistettu ulkosorkka), se pitää kuorman alla vielä paremmin ja aukeaa silti helposti.' },
 
     vhf: { name: 'VHF-radio', alt: ['VHF', 'meriradio'], accept: ['radio'], desc: 'Laite, jolla puhutaan muiden alusten ja pelastuspalvelun kanssa.' },
   },

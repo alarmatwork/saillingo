@@ -523,7 +523,7 @@ export const en: LanguagePack = {
     doublesheetbend: { name: 'double sheet bend', desc: 'A sheet bend with two turns: more secure when the lines are very different in thickness, slippery or wet.' },
     doublebowline: { name: 'bowline on a bight', desc: 'A bowline tied in a doubled line, giving two loops. Used as a seat to lift a person, or for a strong loop in the middle of a line.' },
     cleathitch: { name: 'cleat hitch', desc: 'Makes a line fast to a cleat: a turn round the base, figure eights over the horns and a locking hitch. How mooring lines and sheets are made fast.' },
-    roundturn: { name: 'round turn and two half hitches', accept: ['round turn & two half hitches', 'two half hitches'], desc: 'Ties a line to a post, a bollard or a ring: two turns round it and two half hitches round the line itself. Good for mooring: it holds under load and is easy to untie.' },
+    roundturn: { name: 'two half hitches', alt: ['double half hitch'], accept: ['round turn and two half hitches', 'round turn & two half hitches', 'half hitches'], desc: 'Ties a line to a post, a spar or a ring: a turn round it and two half hitches round the line itself. With an extra turn first (a round turn) it holds even better under load, and it is still easy to untie.' },
 
     vhf: { name: 'VHF radio', alt: ['VHF', 'marine radio', 'radio'], desc: 'The device used to talk to other vessels and to the rescue services.' },
   },

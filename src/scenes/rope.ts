@@ -12,6 +12,8 @@ export interface Style {
   fill: string;
   /** a light dashed line along the rope suggests the twist */
   lay?: boolean;
+  /** how much wider the outline is than the rope (default 5) */
+  edge?: number;
 }
 
 export const ROPE_STYLE: Style = { width: 11, outline: '#7a5418', fill: '#e3c074', lay: true };
@@ -21,6 +23,10 @@ export const POST_STYLE: Style = { width: 20, outline: '#5b6672', fill: '#b9c3cc
 export const WOOD_POLE: Style = { width: 34, outline: '#7a4a2a', fill: '#c98b5e' };
 export const BLUE_THICK: Style = { width: 13, outline: '#123d6b', fill: '#3d7cc9', lay: true };
 export const SLIM_ROPE: Style = { width: 8, outline: '#7a5418', fill: '#e8c97e', lay: true };
+// the look of the public domain knot drawings (Sawims, Wikimedia Commons)
+export const ORANGE_ROPE: Style = { width: 15, outline: '#111111', fill: '#e48a2a', edge: 2.5 };
+export const GREEN_SPAR: Style = { width: 40, outline: '#111111', fill: '#2f5a32', edge: 2.5 };
+export const CLEAT_STYLE: Style = { width: 22, outline: '#111111', fill: '#8a97a5', edge: 2.5 };
 export const BAR_STYLE: Style = { width: 46, outline: '#3e4650', fill: '#8a97a5' };
 export const RING_STYLE: Style = { width: 10, outline: '#3e4650', fill: '#9aa6b2' };
 
@@ -63,7 +69,7 @@ const d = (pts: V[]) => 'M' + pts.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)
  * outline, so the ends of the outline leave no faint line across the rope */
 function draw(pts: V[], st: Style, cap: 'round' | 'butt', inner: V[] = pts): string {
   const path = d(pts), fill = d(inner);
-  let s = `<path d="${path}" fill="none" stroke="${st.outline}" stroke-width="${st.width + 5}" stroke-linecap="${cap}" stroke-linejoin="round"/>`
+  let s = `<path d="${path}" fill="none" stroke="${st.outline}" stroke-width="${st.width + (st.edge ?? 5)}" stroke-linecap="${cap}" stroke-linejoin="round"/>`
     + `<path d="${fill}" fill="none" stroke="${st.fill}" stroke-width="${st.width}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
   if (st.lay) s += `<path d="${fill}" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="${cap}" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>`;
   return s;
