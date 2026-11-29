@@ -297,7 +297,7 @@ export const et: LanguagePack = {
     flags2: 'Veel üksiklippe',
   },
   groups: {
-    standing: 'Millised neist kuuluvad seisvasse taglasesse ehk vaierite hulka, mis hoiavad masti püsti?',
+    standing: 'Millised neist kuuluvad seisevtaglasesse ehk vaierite hulka, mis hoiavad masti püsti?',
     running: 'Millised neist kuuluvad jooksevtaglasesse ehk [otste] hulka, millega käsitsetakse purjesid?',
     underwater: 'Millised neist osadest on vee all?',
     corners: 'Millised neist on purje nurgad?',
