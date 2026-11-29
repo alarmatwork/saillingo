@@ -36,7 +36,7 @@ export const TERM_IDS = [
   'captain', 'mate', 'bosun', 'seaman', 'deckboy',
   'cook', 'engineer', 'helmsman', 'pilot', 'shipowner',
   // advanced: special sails
-  'genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker',
+  'genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype',
   // advanced: knots
   'bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend',
   'rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn',
@@ -106,7 +106,7 @@ const LESSON_LIST = [
   { id: 'row2', topic: 'rightofway', terms: ['rporttack', 'rwindward', 'rnarrow'] },
   { id: 'harbour1', topic: 'harbour', terms: ['anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth'] },
   { id: 'harbour2', topic: 'harbour', terms: ['quay', 'bollard', 'lighthouse', 'breakwater', 'buoy'] },
-  { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker'] },
+  { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] },
   { id: 'downwind1', topic: 'downwind', terms: ['spinnaker', 'spinnakerpole', 'guy', 'spinsheet'] },
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },
   { id: 'hardware1', topic: 'hardware', terms: ['block', 'shackle', 'turnbuckle', 'carabiner'] },

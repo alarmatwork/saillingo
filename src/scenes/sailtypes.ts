@@ -9,5 +9,5 @@ const drawing = (key: string) => {
 };
 
 export const sailtypes = catalog('sailtypes', '#e4eef6',
-  (['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker'] as const).map((id) => [id, drawing(id)]),
+  (['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] as const).map((id) => [id, drawing(id)]),
   '#ffffff', '', { cols: 3, w: 253, h: 353, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });

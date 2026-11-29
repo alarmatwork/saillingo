@@ -546,6 +546,7 @@ export const en: LanguagePack = {
     drifter: { name: 'drifter', alt: ['light genoa'], desc: 'A very light, big genoa for the lightest winds.' },
     gennaker: { name: 'gennaker', alt: ['asymmetric spinnaker', 'asymmetric'], accept: ['asym'], desc: 'A big asymmetric downwind sail, tacked to the bow or a bowsprit without a pole: between a spinnaker and a genoa.' },
 
+    spinnakertype: { name: 'spinnaker', alt: ['kite', 'spi'], desc: 'A big, light, symmetric balloon sail for downwind sailing, flown with a pole on the windward side. A gennaker is its asymmetric cousin without a pole.' },
     vhf: { name: 'VHF radio', alt: ['VHF', 'marine radio', 'radio'], desc: 'The device used to talk to other vessels and to the rescue services.' },
   },
 };

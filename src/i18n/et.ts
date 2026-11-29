@@ -550,6 +550,7 @@ export const et: LanguagePack = {
     drifter: { name: 'drifter', accept: ['drifterpuri'], desc: 'Väga kerge ja suur genua kõige nõrgema tuule jaoks.' },
     gennaker: { name: 'gennaker', accept: ['genaker', 'gennakker'], desc: 'Suur ebasümmeetriline taganttuulepuri, mis kinnitatakse vööri või pukspriidi külge ilma spinnakeripoomita: spinnakeri ja genua vahepealne.' },
 
+    spinnakertype: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge sümmeetriline õhupallikujuline taganttuulepuri, mille pealtuulenurk hoitakse väljas spinnakeripoomiga. Gennaker on selle ebasümmeetriline ja poomita sugulane.' },
     vhf: { name: 'raadiojaam', alt: ['raadiotelefon'], accept: ['VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
   },
 };

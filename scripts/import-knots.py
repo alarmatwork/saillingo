@@ -19,7 +19,7 @@ SETS = {
   }),
   'sails': ('SAIL_ART', 'sailArt.ts', 'drawings by MesserWoland, Wikimedia Commons, CC BY-SA 3.0', {
     'genoa': 'zagiel_genua', 'bowspritjib': 'zagiel_kliwer', 'flyingjib': 'zagiel_latacz', 'drifter': 'zagiel_drifter',
-    'gennaker': 'zagiel_gennaker',
+    'gennaker': 'zagiel_gennaker', 'spinnakertype': 'zagiel_spinaker',
   }),
 }
 SVG, XLINK = 'http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink'

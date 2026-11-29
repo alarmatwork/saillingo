@@ -12,4 +12,5 @@ licence. `npm run knots` turns them into `src/scenes/sailArt.ts`.
 | zagiel_kliwer.svg | jib on a bowsprit (kliiver) | https://commons.wikimedia.org/wiki/File:%C5%BBagiel_kliwer.svg |
 | zagiel_latacz.svg | flying jib (fliiger) | https://commons.wikimedia.org/wiki/File:%C5%BBagiel_latacz.svg |
 | zagiel_drifter.svg | drifter | https://commons.wikimedia.org/wiki/File:%C5%BBagiel_drifter.svg |
+| zagiel_spinaker.svg | spinnaker | https://commons.wikimedia.org/wiki/File:%C5%BBagiel_spinaker.svg |
 | zagiel_gennaker.svg | gennaker (derived) | https://commons.wikimedia.org/wiki/File:%C5%BBagiel_spinaker.svg |

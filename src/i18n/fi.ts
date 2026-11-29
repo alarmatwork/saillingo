@@ -552,6 +552,7 @@ export const fi: LanguagePack = {
     drifter: { name: 'drifteri', accept: ['drifter'], desc: 'Hyvin kevyt ja suuri genua heikoimpaan tuuleen.' },
     gennaker: { name: 'gennakkeri', alt: ['epäsymmetrinen spinaakkeri'], accept: ['gennaker', 'gennakeri'], desc: 'Suuri epäsymmetrinen myötätuulipurje, joka kiinnitetään keulaan tai keulapuuhun ilman spinaakkeripuomia: spinaakkerin ja genuan välimuoto.' },
 
+    spinnakertype: { name: 'spinaakkeri', alt: ['spinnu', 'pallopurje'], accept: ['pallokas'], desc: 'Suuri, kevyt ja symmetrinen pallomainen myötätuulipurje, jonka tuulenpuoleinen kulma pidetään ulkona spinaakkeripuomilla. Gennakkeri on sen epäsymmetrinen, puomiton sukulainen.' },
     vhf: { name: 'VHF-radio', alt: ['VHF', 'meriradio'], accept: ['radio'], desc: 'Laite, jolla puhutaan muiden alusten ja pelastuspalvelun kanssa.' },
   },
 };
