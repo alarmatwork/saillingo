@@ -39,8 +39,11 @@ const waiting: string[] = [];
 /** Records something the player did, e.g. track('lesson-done/hull1'). Never throws. */
 export function track(name: string): void {
   try {
-    // also offered to Tag Manager as a custom event "saillingo_action", e.g. for GA4 events
-    dataLayer()?.push({ event: 'saillingo_action', action: name });
+    // also offered to Tag Manager as a custom event "saillingo_action". `ga_event` is a name
+    // Google Analytics accepts (letters, digits, _), e.g. support_open, lesson_done, and
+    // `action` the full detail, e.g. lesson-done/hull1
+    const gaEvent = name.split('/')[0].toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 40);
+    dataLayer()?.push({ event: 'saillingo_action', action: name, ga_event: gaEvent });
   } catch {
     /* counting must never break the game */
   }
