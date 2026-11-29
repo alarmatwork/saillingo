@@ -1,6 +1,8 @@
 export interface CloudUser {
   uid: string;
   name: string;
+  /** a player who has not signed in: only an id, used for their anonymous score */
+  anonymous: boolean;
 }
 
 export type Provider = 'google' | 'apple';
@@ -9,7 +11,9 @@ export type Provider = 'google' | 'apple';
 export interface Cloud {
   /** Calls back now and whenever someone signs in or out. */
   onUser(cb: (user: CloudUser | null) => void): void;
-  /** Opens the provider's sign-in window. */
+  /** Gives a player who has not signed in an anonymous id (keeps the one they have). */
+  signInAnonymously(): Promise<void>;
+  /** Opens the provider's sign-in window; an anonymous player is upgraded, keeping their id. */
   signIn(provider: Provider): Promise<void>;
   /** Emails a one-time sign-in link (no password); `returnTo` is the page the link opens. */
   sendEmailLink(email: string, returnTo: string): Promise<void>;

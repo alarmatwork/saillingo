@@ -242,7 +242,7 @@ export const et: LanguagePack = {
     emailQuota: 'Täna on saadetud liiga palju sisselogimiskirju. Jätka Google\'i või Apple\'iga või proovi e-posti linki homme uuesti.',
     signInUnavailable: 'See sisselogimisviis pole veel saadaval. Palun vali mõni muu.',
     signInOffline: 'Internetiühendus puudub. Palun proovi uuesti, kui oled võrgus.',
-    privacyNote: 'Kui logid sisse, salvestatakse sinu nimi, e-posti aadress ja edenemine Google Firebase\'is.',
+    privacyNote: 'Kui logid sisse, salvestatakse sinu nimi, e-posti aadress ja edenemine Google Firebase\'is. Sisse logimata salvestatakse sinna anonüümselt ainult sinu XP, TOP % edetabeli jaoks.',
     version: 'Versioon {n}',
     whatsNew: 'Mis on uut',
     test: 'Tee test',

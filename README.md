@@ -106,11 +106,12 @@ Google, Apple or a link sent by email) and keep their progress across devices:
            && request.resource.data.at is int;
        }
 
-       // anonymous scores for "TOP x %": readable by everyone, each player writes only their own XP
+       // anonymous scores for "TOP x %": readable by everyone, each player (signed in or
+       // anonymous) writes only their own XP, and removes it when signing in to an existing account
        match /scores/{uid} {
          allow read: if true;
-         allow write: if request.auth != null && request.auth.uid == uid
-           && request.auth.token.firebase.sign_in_provider != 'anonymous'
+         allow delete: if request.auth != null && request.auth.uid == uid;
+         allow create, update: if request.auth != null && request.auth.uid == uid
            && request.resource.data.keys().hasOnly(['xp', 'updated'])
            && request.resource.data.xp is int
            && request.resource.data.xp >= 0 && request.resource.data.xp < 1000000;
@@ -177,10 +178,14 @@ every device works out the rest, so very little is read or written.
 Progress is always kept in the browser first; signing in adds a copy in
 Firestore (`users/<id>`) that is merged with the device's progress, keeping
 the better result for every term. The Firebase code is a separate file
-(`sync.js`) that is only downloaded when a player signs in.
+(`sync.js`) that is only downloaded when a player signs in or has earned XP.
 
-Signed-in players also get an anonymous score (`scores/<id>`, XP only) for
-the "TOP x %" tile. `scripts/backfill-scores.mjs` creates these scores for
+Every player with XP gets an anonymous score (`scores/<id>`, XP only) for the
+"TOP x %" tile. Players who have not signed in get an anonymous Firebase id
+for it (the **Anonymous** sign-in method, as for the party quiz); signing in
+later turns that id into the account, so the score carries on. If the player
+signs in to an account that already exists, the anonymous score is deleted,
+so nobody is counted twice. A score whose browser data was cleared stays behind. `scripts/backfill-scores.mjs` creates these scores for
 all existing accounts at once (needs a service-account key; see the script).
 
 ## Supporters and partners

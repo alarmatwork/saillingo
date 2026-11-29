@@ -1,6 +1,6 @@
 // "TOP x %": where the player's XP stands among everyone who keeps a score.
 //
-// Signed-in players' XP is stored anonymously in Firestore (scores/<id>: only
+// Every player's XP (signed in, or with an anonymous id) is stored anonymously in Firestore (scores/<id>: only
 // `xp` and `updated`, no names). Counting is done with Firestore's REST count
 // query, so players who are not signed in do not need to load Firebase at all.
 import { FIREBASE_CONFIG } from './config.ts';

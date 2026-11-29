@@ -18,6 +18,8 @@ export interface Account {
   signOut(): Promise<void>;
   /** Proof of who is signed in (for the admin page's own requests); null when nobody is. */
   token(): Promise<string | null>;
+  /** true when this player's XP is in the scores, signed in or anonymously */
+  readonly scored: boolean;
 }
 
 /**
@@ -30,6 +32,11 @@ export function createAccount(getState: () => State, changed: () => void, askEma
   let cloud: Cloud | null = null;
   let loading: Promise<Cloud> | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  // A player who has not signed in still gets an anonymous id, so their XP counts
+  // in "TOP x %"; signing in later turns that id into the account (sync-entry.ts).
+  let anonUid: string | null = null;
+  let anonXp = -1; // the XP last saved for the anonymous id
+  let anonStarting = false;
 
   const load = () =>
     (loading ??= new Promise<Cloud>((resolve, reject) => {
@@ -78,8 +85,37 @@ export function createAccount(getState: () => State, changed: () => void, askEma
     changed();
   };
 
+  const saveAnonScore = async () => {
+    const xp = Math.round(getState().xp);
+    if (!cloud || !anonUid || account.user || xp <= 0 || xp === anonXp) return;
+    try {
+      await cloud.saveScore(anonUid, xp);
+      anonXp = xp;
+    } catch { /* offline: tried again after the next change */ }
+  };
+
+  /** Starts the anonymous score once the player has earned XP (and is not signed in). */
+  const startAnon = () => {
+    const st = getState();
+    if (anonStarting || anonUid || account.user || st.account || st.xp <= 0) return;
+    anonStarting = true;
+    load()
+      .then((c) => c.signInAnonymously())
+      .catch(() => {})
+      .finally(() => { anonStarting = false; });
+  };
+
   async function onUser(user: CloudUser | null) {
     const st = getState();
+    if (user?.anonymous) {
+      anonUid = user.uid;
+      account.user = null;
+      account.status = 'off';
+      await saveAnonScore();
+      return changed();
+    }
+    anonUid = null;
+    anonXp = -1;
     account.user = user;
     if (!user) {
       account.status = 'off';
@@ -117,6 +153,9 @@ export function createAccount(getState: () => State, changed: () => void, askEma
       await (await load()).sendEmailLink(email, location.href.split(/[?#]/)[0]);
     },
     token: async () => (cloud && account.user ? cloud.token() : null),
+    get scored() {
+      return Boolean(account.user) || anonXp > 0;
+    },
     async signOut() {
       // upload the latest progress first, so nothing done on this device is lost
       clearTimeout(timer);
@@ -128,9 +167,10 @@ export function createAccount(getState: () => State, changed: () => void, askEma
   if (account.available) {
     // upload shortly after every saved change, but not on every keystroke
     setSaveListener(() => {
-      if (!account.user) return;
       clearTimeout(timer);
-      timer = setTimeout(push, 1500);
+      if (account.user) timer = setTimeout(push, 1500);
+      else if (anonUid) timer = setTimeout(saveAnonScore, 5000);
+      else startAnon();
     });
     // coming back to the app (e.g. a phone where it stayed open): pick up what was done elsewhere
     document.addEventListener('visibilitychange', () => {
@@ -147,6 +187,8 @@ export function createAccount(getState: () => State, changed: () => void, askEma
     }
     // someone who signed in before: reconnect quietly (fails silently when offline)
     else if (getState().account) load().catch(() => {});
+    // a player with XP but no account: their anonymous score, once the page has settled
+    else setTimeout(startAnon, 4000);
   }
   return account;
 }

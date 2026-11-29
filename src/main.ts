@@ -336,7 +336,7 @@ function rankTile() {
   // refresh when the XP changed or the figure is older than ten minutes
   if (!rankLoading && (!r || r.xp !== st.xp || Date.now() - r.at > 10 * 60_000)) {
     rankLoading = true;
-    fetchRank(st.xp, Boolean(account.user))
+    fetchRank(st.xp, account.scored)
       .then((fresh) => {
         if (!fresh) return;
         // remember whether the standing went up or down, to show it as an arrow

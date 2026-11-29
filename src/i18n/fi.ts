@@ -202,7 +202,7 @@ export const fi: LanguagePack = {
     emailQuota: 'Tänään on lähetetty liian monta kirjautumisviestiä. Jatka Googlella tai Applella tai yritä sähköpostilinkkiä uudelleen huomenna.',
     signInUnavailable: 'Tämä kirjautumistapa ei ole vielä käytettävissä. Valitse toinen.',
     signInOffline: 'Ei internetyhteyttä. Yritä uudelleen, kun olet verkossa.',
-    privacyNote: 'Jos kirjaudut, nimesi, sähköpostiosoitteesi ja edistymisesi tallennetaan Google Firebaseen.',
+    privacyNote: 'Jos kirjaudut, nimesi, sähköpostiosoitteesi ja edistymisesi tallennetaan Google Firebaseen. Kirjautumatta sinne tallennetaan nimettömästi vain XP:si TOP %:n sijoitusta varten.',
     version: 'Versio {n}',
     whatsNew: 'Mitä uutta',
     test: 'Tee koe',

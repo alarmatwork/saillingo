@@ -191,7 +191,7 @@ export const enUi = {
   emailQuota: 'Too many sign-in emails were sent today. Please continue with Google or Apple, or try the email link again tomorrow.',
   signInUnavailable: 'This way of signing in is not available yet. Please choose another one.',
   signInOffline: 'No internet connection. Please try again when you are online.',
-  privacyNote: 'If you sign in, your name, email address and progress are stored with Google Firebase.',
+  privacyNote: 'If you sign in, your name, email address and progress are stored with Google Firebase. Without signing in, only your XP is stored there, anonymously, for the TOP % ranking.',
   version: 'Version {n}',
   whatsNew: "What's new",
   test: 'Take the test',
