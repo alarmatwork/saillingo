@@ -18,6 +18,10 @@ export const ROPE_STYLE: Style = { width: 11, outline: '#7a5418', fill: '#e3c074
 export const BLUE_ROPE: Style = { width: 11, outline: '#123d6b', fill: '#3d7cc9', lay: true };
 export const THIN_ROPE: Style = { width: 7, outline: '#123d6b', fill: '#3d7cc9', lay: true };
 export const POST_STYLE: Style = { width: 20, outline: '#5b6672', fill: '#b9c3cc' };
+export const WOOD_POLE: Style = { width: 34, outline: '#7a4a2a', fill: '#c98b5e' };
+export const BLUE_THICK: Style = { width: 13, outline: '#123d6b', fill: '#3d7cc9', lay: true };
+export const SLIM_ROPE: Style = { width: 8, outline: '#7a5418', fill: '#e8c97e', lay: true };
+export const BAR_STYLE: Style = { width: 46, outline: '#3e4650', fill: '#8a97a5' };
 export const RING_STYLE: Style = { width: 10, outline: '#3e4650', fill: '#9aa6b2' };
 
 export interface Strand {
@@ -55,11 +59,13 @@ function sample(s: Strand, step = 8): V[] {
 
 const d = (pts: V[]) => 'M' + pts.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' L');
 
-function draw(pts: V[], st: Style, cap: 'round' | 'butt'): string {
-  const path = d(pts);
+/** `inner` is drawn instead of `pts` for the fill: a piece's fill reaches a little past its
+ * outline, so the ends of the outline leave no faint line across the rope */
+function draw(pts: V[], st: Style, cap: 'round' | 'butt', inner: V[] = pts): string {
+  const path = d(pts), fill = d(inner);
   let s = `<path d="${path}" fill="none" stroke="${st.outline}" stroke-width="${st.width + 5}" stroke-linecap="${cap}" stroke-linejoin="round"/>`
-    + `<path d="${path}" fill="none" stroke="${st.fill}" stroke-width="${st.width}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
-  if (st.lay) s += `<path d="${path}" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="${cap}" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>`;
+    + `<path d="${fill}" fill="none" stroke="${st.fill}" stroke-width="${st.width}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+  if (st.lay) s += `<path d="${fill}" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="${cap}" stroke-linejoin="round" transform="translate(-1.5 -1.5)"/>`;
   return s;
 }
 
@@ -103,7 +109,8 @@ export function ropes(strands: Strand[]): string {
           const za = p.z + (q.z - p.z) * t, zb = r.z + (s.z - r.z) * u;
           const [line, k, tt, st, z] = za >= zb ? [A, i, t, strands[a].style, za] : [B, j, u, strands[b].style, zb];
           const other = za >= zb ? strands[b].style : strands[a].style;
-          tops.push({ z, svg: draw(piece(line, k, tt, other.width + 8), st, 'butt') });
+          const half = other.width + 10;
+          tops.push({ z, svg: draw(piece(line, k, tt, half), st, 'butt', piece(line, k, tt, half + 4)) });
         }
     }
   svg += tops.sort((x, y) => x.z - y.z).map((x) => x.svg).join('');

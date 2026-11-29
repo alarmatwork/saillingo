@@ -1,7 +1,7 @@
 // The most used knots, one per card. Each rope is a 3D path (see rope.ts): z > 0
 // is in front, z < 0 behind, so every crossing comes out over or under right.
 import { catalog } from './catalog.ts';
-import { BLUE_ROPE, POST_STYLE, RING_STYLE, ROPE_STYLE, THIN_ROPE, circle, ropes, type P3 } from './rope.ts';
+import { BAR_STYLE, BLUE_ROPE, BLUE_THICK, POST_STYLE, WOOD_POLE, ROPE_STYLE, SLIM_ROPE, THIN_ROPE, ropes, type P3 } from './rope.ts';
 
 // figure-eight: a loop in the line, the end goes around behind the standing part
 // and then down through the loop from the front
@@ -47,20 +47,26 @@ const clove: P3[] = [
 
 // anchor bend: a round turn through the ring, then the end around the standing
 // part and tucked under the turns
-const ring = circle(93, 58, 40, 24);
+// a section of a big ring (or a bar): two turns go over it, then the end goes twice
+// round the standing part, the first time through the turns
+const bar: P3[] = [[-12, 70, 0], [199, 70, 0]];
 const anchor: P3[] = [
-  [76, 270, 0], [77, 200, 0], [78, 140, 0], [80, 98, 1], [83, 76, 0], [91, 78, -0.4], [93, 98, -1], [96, 124, 0],
-  [101, 118, 0.6], [103, 96, 1], [106, 74, 0], [114, 76, -0.4], [116, 94, -1], [120, 124, 0], [112, 150, 0.6], [78, 164, 1],
-  [54, 172, 0], [78, 186, -1], [102, 180, 0], [106, 152, -0.4], [104, 116, -1], [102, 104, -0.6],
+  [71, 272, 0], [71, 200, 0.3], [71, 136, 0.6], [70, 96, 1], [70, 50, 1], [68, 26, 0.4], [58, 24, 0], [56, 46, -0.6],
+  [60, 76, -1], [72, 112, -0.6], [82, 140, 0], [91, 158, 0.3], [100, 140, 0.4], [104, 110, 0.8], [108, 70, 1], [114, 34, 0.6],
+  [124, 22, 0], [132, 40, -0.6], [134, 80, -1], [133, 122, -0.4], [124, 158, 0], [100, 166, -0.2], [71, 166, -1], [46, 160, 0],
+  [44, 144, 0.2], [71, 136, 1.4], [90, 136, -0.8], [110, 140, -0.6], [118, 156, 0], [112, 178, 0.4], [71, 190, 1.4], [46, 186, 0.4],
+  [44, 174, 0], [71, 178, -1], [100, 190, -0.4], [112, 214, 0], [120, 240, 0],
 ];
 
 
 // rolling hitch: turns around another rope (blue), riding towards the pull, then a hitch on the other side
-const pole: P3[] = [[2, 128, 0], [185, 128, 0]];
+const pole: P3[] = [[-16, 120, 0], [203, 120, 0]];
 const rolling: P3[] = [
-  [30, 96, 0], [44, 110, 0.4], [52, 128, 1], [58, 148, 0], [66, 146, -0.4], [70, 128, -1], [76, 108, 0], [84, 112, 0.4],
-  [90, 128, 1], [96, 148, 0], [104, 146, -0.4], [108, 128, -1], [114, 108, 0], [124, 112, 0.4], [130, 128, 1], [136, 150, 0],
-  [158, 190, 0], [184, 236, 0],
+  [66, 268, 0], [74, 210, 0], [80, 164, 0.3], [84, 136, 1], [88, 104, 0.5], [80, 92, 0], [66, 100, -0.4], [62, 120, -1],
+  [66, 142, -0.4], [76, 152, 0.4], [96, 146, 1.6], [116, 130, 1.4], [124, 108, 0.6], [112, 96, 0], [100, 104, -0.6],
+  [98, 124, -1], [104, 144, -0.4], [116, 154, 0.4], [134, 146, 1.6], [146, 128, 1.2], [150, 104, 0.4], [140, 94, 0],
+  [130, 104, -0.6], [130, 124, -1], [140, 140, -0.4], [156, 140, 0.2], [164, 118, 0.6], [160, 98, 0.4], [146, 92, 0],
+  [116, 90, -0.4], [96, 96, -0.4], [86, 80, 0.6], [72, 50, 0.6], [64, 26, 0.6],
 ];
 
 // double sheet bend: like the sheet bend, but the thin line goes round the bight twice
@@ -80,26 +86,28 @@ const cleat: P3[] = [
 ];
 
 // round turn and two half hitches on a post
-const post2: P3[] = [[66, 30, 0], [66, 262, 0]];
+const post2: P3[] = [[56, 30, 0], [56, 262, 0]];
 const roundturn: P3[] = [
-  [184, 226, 0], [130, 186, 0], [90, 160, 0.5], [66, 150, 1], [46, 140, 0], [66, 132, -1], [88, 126, 0], [66, 116, 1],
-  [46, 106, 0], [66, 98, -1], [92, 96, 0], [112, 118, 0.4], [118, 150, 0], [126, 168, 1], [122, 190, 0], [138, 192, -1],
-  [146, 172, 0], [150, 158, 0.4], [156, 182, 1], [154, 206, 0], [168, 208, -1], [176, 190, 0], [184, 176, 0],
+  [206, 100, 0], [150, 100, 0.1], [96, 101, 0.2], [76, 104, 0.6], [56, 108, 1], [36, 114, 0.3], [34, 122, 0], [56, 124, -1],
+  [80, 128, 0], [78, 136, 0.4], [56, 140, 1], [36, 146, 0.3], [34, 154, 0], [56, 156, -1], [82, 158, 0], [104, 148, 0],
+  [110, 120, -0.4], [114, 100, -1], [120, 86, 0], [128, 92, 0.6], [128, 102, 1], [120, 118, 1.6], [114, 132, 0.6],
+  [124, 142, 0], [140, 128, -0.4], [146, 100, -1], [152, 86, 0], [160, 92, 0.6], [160, 102, 1], [152, 118, 1.6], [150, 150, 0.6],
+  [152, 178, 0.4],
 ];
 
 /** the same path drawn twice side by side: a knot tied in a doubled line */
 const doubled = (pts: P3[], dx: number, dy: number): P3[] => pts.map(([x, y, z]) => [x + dx, y + dy, z]);
 
 export const knots = catalog('knots', '#f3ecdf', [
-  ['bowline', ropes([{ pts: bowline, style: ROPE_STYLE, ends: true }])],
+  ['bowline', ropes([{ pts: bowline, style: SLIM_ROPE, ends: true }])],
   ['figure8', ropes([{ pts: figure8, style: ROPE_STYLE, ends: true }])],
   ['clovehitch', ropes([{ pts: post, style: POST_STYLE }, { pts: clove, style: ROPE_STYLE, ends: true }])],
   ['reefknot', ropes([{ pts: reefA, style: ROPE_STYLE, ends: true }, { pts: reefB, style: BLUE_ROPE, ends: true }])],
   ['sheetbend', ropes([{ pts: sheetA, style: ROPE_STYLE, ends: true }, { pts: sheetB, style: THIN_ROPE, ends: true }])],
-  ['anchorbend', ropes([{ pts: ring, style: RING_STYLE, closed: true }, { pts: anchor, style: ROPE_STYLE, ends: true }])],
-  ['rollinghitch', ropes([{ pts: pole, style: BLUE_ROPE, ends: true }, { pts: rolling, style: ROPE_STYLE, ends: true }])],
+  ['anchorbend', ropes([{ pts: bar, style: BAR_STYLE }, { pts: anchor, style: ROPE_STYLE, ends: true }])],
+  ['rollinghitch', ropes([{ pts: pole, style: WOOD_POLE }, { pts: rolling, style: BLUE_THICK, ends: true }])],
   ['doublesheetbend', ropes([{ pts: sheetA, style: ROPE_STYLE, ends: true }, { pts: sheet2B, style: THIN_ROPE, ends: true }])],
-  ['doublebowline', ropes([{ pts: doubled(bowline, -4, 0), style: ROPE_STYLE }, { pts: doubled(bowline, 5, 2), style: ROPE_STYLE }])],
-  ['cleathitch', `<rect x="60" y="124" width="66" height="32" rx="8" fill="#6f7c88"/>` + ropes([{ pts: cleatBar, style: POST_STYLE }, { pts: cleat, style: ROPE_STYLE, ends: true }])],
-  ['roundturn', ropes([{ pts: post2, style: POST_STYLE }, { pts: roundturn, style: ROPE_STYLE, ends: true }])],
+  ['doublebowline', ropes([{ pts: doubled(bowline, -3, 0), style: SLIM_ROPE }, { pts: doubled(bowline, 4, 2), style: SLIM_ROPE }])],
+  ['cleathitch', `<rect x="60" y="124" width="66" height="32" rx="8" fill="#6f7c88"/>` + ropes([{ pts: cleatBar, style: POST_STYLE }, { pts: cleat, style: SLIM_ROPE, ends: true }])],
+  ['roundturn', ropes([{ pts: post2, style: POST_STYLE }, { pts: roundturn, style: SLIM_ROPE, ends: true }])],
 ], '#ffffff', '', { cols: 4, w: 187, h: 232, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });
