@@ -389,6 +389,7 @@ export const et: LanguagePack = {
     running: { name: 'taganttuul', alt: ['täistuul', 'pärituul'], accept: ['allatuul'], desc: 'Purjetamine nii, et tuul puhub otse ahtrist; purjed on täiesti välja lastud.' },
     tacking: { name: 'pautimine', alt: ['paut'], desc: 'Pööre, kus vöör läheb läbi tuule ja purjed vahetavad poolt.' },
     gybing: { name: 'halssimine', alt: ['halss'], desc: 'Pööre, kus ahter läheb läbi tuule ja purjed vahetavad poolt.' },
+    luffing: { name: 'luhvamine', alt: ['luhvama'], accept: ['luhvima', 'luhv'], desc: 'Paadi vööri pööramine tuulele lähemale, nii et kurss läheb teravamaks; purjed tõmmatakse siis rohkem sisse. Vastupidine on tuulest eemale pööramine.' },
 
     rovertaking: { name: 'möödasõitev paat annab teed möödasõidetavale', desc: 'Paat, mis jõuab teisele tagant järele, peab eemale hoidma, kuni on täielikult mööda, olgu ta mootori- või purjepaat.' },
     rpowersail: { name: 'mootorpaat annab teed purjelaevale', desc: 'Kui mootorpaat ja purjekas lähenevad, hoiab mootorpaat eemale. Erand: purjekas, mis näitab mootori kasutamist (päeval koonus tipuga alla), loetakse jõuajamiga laevaks.' },

@@ -391,6 +391,7 @@ export const fi: LanguagePack = {
     running: { name: 'myötätuuli', alt: ['lenssi', 'täysmyötäinen'], accept: ['myötäinen'], desc: 'Purjehditaan niin, että tuuli tulee suoraan takaa ja purjeet on päästetty kokonaan ulos.' },
     tacking: { name: 'venda', alt: ['vastakäännös'], accept: ['vendaus', 'vendata'], desc: 'Keula käännetään tuulen läpi niin, että purjeet vaihtavat puolta.' },
     gybing: { name: 'jiippi', alt: ['myötäkäännös'], accept: ['jiippaus', 'jiipata'], desc: 'Perä käännetään tuulen läpi niin, että purjeet vaihtavat puolta.' },
+    luffing: { name: 'orsaus', alt: ['orsata', 'nousta tuuleen'], accept: ['luffata'], desc: 'Keula käännetään lähemmäs tuulta, jolloin kurssi jyrkkenee; purjeita vedetään sen jälkeen tiukemmalle. Vastakohta on laskeminen poispäin tuulesta.' },
 
     rovertaking: { name: 'ohittava alus väistää ohitettavaa', desc: 'Toista takaa saavuttava vene pysyy poissa sen tieltä, kunnes on ohittanut sen kunnolla, purjehtipa se tai kulkipa koneella.' },
     rpowersail: { name: 'konealus väistää purjealusta', desc: 'Kun moottorivene ja purjevene kohtaavat, moottorivene väistää. Poikkeus: purjevene, joka näyttää käyttävänsä konetta (päivällä kartio kärki alaspäin), on konealus.' },

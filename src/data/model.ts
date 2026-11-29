@@ -18,7 +18,7 @@ export const TERM_IDS = [
   'hatch', 'companionway', 'winch', 'cleat', 'traveler', 'fender', 'mooringline', 'wheel',
   // wind & points of sail
   'wind', 'windward', 'leeward', 'porttack', 'starboardtack', 'nogo',
-  'closehauled', 'beamreach', 'broadreach', 'running', 'tacking', 'gybing',
+  'closehauled', 'beamreach', 'broadreach', 'running', 'tacking', 'gybing', 'luffing',
   // who gives way?
   'rovertaking', 'rpowersail', 'rcrossing', 'rheadon', 'rporttack', 'rwindward', 'rnarrow',
   // advanced: anchoring & harbour
@@ -98,7 +98,7 @@ const LESSON_LIST = [
   { id: 'deck1', topic: 'deck', terms: ['port', 'starboard', 'beam', 'length', 'foredeck', 'anchor', 'wheel'] },
   { id: 'deck2', topic: 'deck', terms: ['hatch', 'companionway', 'winch', 'cleat', 'traveler', 'fender', 'mooringline'] },
   { id: 'wind1', topic: 'wind', terms: ['wind', 'windward', 'leeward', 'porttack', 'starboardtack', 'nogo'] },
-  { id: 'wind2', topic: 'wind', terms: ['closehauled', 'beamreach', 'broadreach', 'running', 'tacking', 'gybing'] },
+  { id: 'wind2', topic: 'wind', terms: ['closehauled', 'beamreach', 'broadreach', 'running', 'tacking', 'gybing', 'luffing'] },
   { id: 'row1', topic: 'rightofway', terms: ['rovertaking', 'rpowersail', 'rcrossing', 'rheadon'] },
   { id: 'row2', topic: 'rightofway', terms: ['rporttack', 'rwindward', 'rnarrow'] },
   { id: 'harbour1', topic: 'harbour', terms: ['anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth'] },

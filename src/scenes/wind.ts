@@ -44,6 +44,7 @@ const art = `
 <path class="t-starboardtack" d="${arc(-50, -130, 300, 0)}" fill="none" stroke="#2e9e4f" stroke-width="8" stroke-linecap="round" opacity=".85"/>
 
 <g class="t-tacking" stroke="#6a1b9a" fill="#6a1b9a" stroke-width="4" stroke-linecap="round"><path d="${arc(-28, 28, 290, 1)}" fill="none" stroke-dasharray="10 8"/>${arrowHead(...at(30, 290), 30, 18)}${arrowHead(...at(-30, 290), 150, 18)}</g>
+<g class="t-luffing" stroke="#00897b" fill="#00897b" stroke-width="4" stroke-linecap="round"><path d="${arc(84, 54, 185, 0)}" fill="none" stroke-dasharray="10 8"/>${arrowHead(...at(52, 185), -38, 18)}</g>
 <g class="t-gybing" stroke="#6a1b9a" fill="#6a1b9a" stroke-width="4" stroke-linecap="round"><path d="${arc(152, 208, 290, 1)}" fill="none" stroke-dasharray="10 8"/>${arrowHead(...at(210, 290), 210, 18)}${arrowHead(...at(150, 290), -30, 18)}</g>
 
 ${onCircle(0, 0, 't-nogo')}
@@ -66,6 +67,6 @@ export const wind: Scene = {
   spots: {
     wind: [400, 44], windward: [400, 350], leeward: [400, 472], porttack: [682, 513], starboardtack: [118, 513],
     nogo: [332, 222], closehauled: at(-45), beamreach: at(-90), broadreach: at(-135), running: [400, 640],
-    tacking: [400, 120], gybing: [400, 700],
+    tacking: [400, 120], gybing: [400, 700], luffing: at(70, 185),
   },
 };

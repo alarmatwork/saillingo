@@ -385,6 +385,7 @@ export const en: LanguagePack = {
     running: { name: 'running', alt: ['run', 'dead run', 'running downwind'], desc: 'Sailing with the wind straight from behind, sails let right out.' },
     tacking: { name: 'tacking', alt: ['tack', 'coming about', 'going about'], desc: 'Turning the bow through the wind so the sails change sides.' },
     gybing: { name: 'gybing', alt: ['gybe', 'jibing', 'jibe'], desc: 'Turning the stern through the wind so the sails change sides.' },
+    luffing: { name: 'luffing up', alt: ['luff up', 'head up', 'harden up'], accept: ['luffing', 'luff'], desc: 'Turning the bow closer to the wind, so the course gets sharper; the sails are then pulled in. The opposite is bearing away.' },
 
     rovertaking: { name: 'the overtaking boat keeps out of the way', desc: 'A boat catching up with another from behind must stay clear until she is well past, whether she is under sail or power.' },
     rpowersail: { name: 'a power-driven boat gives way to a sailing boat', desc: 'When a motorboat and a sailing boat meet, the motorboat keeps clear. Exception: a sailing boat showing that she uses her engine (by day a cone, point down) counts as power-driven.' },
