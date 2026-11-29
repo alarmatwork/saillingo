@@ -104,3 +104,75 @@ export const safety = catalog('safety', '#fdebd3', [
     <g stroke="#8a97a5" stroke-width="3" stroke-linecap="round"><path d="M78 210 H110 M78 222 H110 M78 234 H110"/></g>
     <rect x="104" y="80" width="16" height="18" rx="4" fill="#d62828"/>`],
 ]);
+
+const WOOD = '#b07a43';
+const HULLC = '#f4f6f8';
+const SEA = '#7fc3e8';
+
+// everyday words around the boat: parts outside, and the gear and rooms inside
+export const onboard = catalog('onboard', '#e3f1e6', [
+  // the bow from the side, with the spar sticking out forward and a stay from its tip
+  ['bowsprit', `<path d="M0 262 H187" stroke="${SEA}" stroke-width="10"/>
+    <path d="M0 150 H96 Q110 152 118 160 L104 262 H0 Z" fill="${HULLC}" stroke="${DARK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0 236 H108" stroke="#1d4e89" stroke-width="5"/>
+    <path d="M92 156 L186 128" stroke="${WOOD}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M182 130 L30 18" stroke="${STEEL}" stroke-width="3"/><path d="M182 130 L112 222" stroke="${STEEL}" stroke-width="3"/>
+    <path d="M36 150 V30" stroke="${DARK}" stroke-width="7"/>`],
+  // a small boat from the side; the thick wooden strip along the top of the side is the gunwale
+  ['gunwale', `<path d="M0 238 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="${SEA}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 140 L174 140 Q168 210 140 228 H44 Q18 210 12 140 Z" fill="${HULLC}" stroke="${DARK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 176 H164" stroke="#1d4e89" stroke-width="5"/>
+    <rect x="6" y="128" width="175" height="18" rx="7" fill="${WOOD}" stroke="#6d4520" stroke-width="3"/>
+    <path d="M60 128 V112 M126 128 V112" stroke="${DARK}" stroke-width="5" stroke-linecap="round"/>`],
+  // a round window with a heavy frame and bolts, set in the side of the cabin
+  ['porthole', `<rect x="10" y="50" width="167" height="190" rx="18" fill="#e6ecf1"/>
+    <circle cx="93" cy="144" r="66" fill="#c3ced8" stroke="${DARK}" stroke-width="3"/>
+    <circle cx="93" cy="144" r="46" fill="#9fd4f2" stroke="${DARK}" stroke-width="3"/>
+    <path d="M70 120 Q82 106 100 104" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+    <g fill="${DARK}"><circle cx="93" cy="88" r="5"/><circle cx="93" cy="200" r="5"/><circle cx="37" cy="144" r="5"/><circle cx="149" cy="144" r="5"/><circle cx="53" cy="104" r="5"/><circle cx="133" cy="104" r="5"/><circle cx="53" cy="184" r="5"/><circle cx="133" cy="184" r="5"/></g>`],
+  // three bronze blades around a hub, seen from behind
+  ['propeller', `<g fill="#d4a24c" stroke="#7a5418" stroke-width="3">
+    <path d="M93 144 C70 110 72 52 100 46 C124 48 118 112 93 144 Z"/>
+    <path d="M93 144 C70 110 72 52 100 46 C124 48 118 112 93 144 Z" transform="rotate(120 93 144)"/>
+    <path d="M93 144 C70 110 72 52 100 46 C124 48 118 112 93 144 Z" transform="rotate(240 93 144)"/></g>
+    <circle cx="93" cy="144" r="20" fill="#b9873a" stroke="#7a5418" stroke-width="3"/><circle cx="93" cy="144" r="7" fill="#7a5418"/>`],
+  // an outboard engine clamped to a transom: cover on top, leg, propeller at the bottom, steering handle
+  ['outboard', `<rect x="0" y="70" width="30" height="120" fill="${HULLC}" stroke="${DARK}" stroke-width="3"/>
+    <path d="M0 218 q14 -7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" fill="none" stroke="${SEA}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M30 84 H58 M30 120 H58" stroke="${STEEL}" stroke-width="7"/>
+    <rect x="52" y="28" width="92" height="70" rx="24" fill="#d62828" stroke="#7f1d1d" stroke-width="3"/>
+    <path d="M60 52 H136" stroke="#7f1d1d" stroke-width="3"/>
+    <path d="M78 98 H118 L112 236 H86 Z" fill="${DARK}"/>
+    <path d="M70 236 H132 Q140 236 140 244 H62 Q62 236 70 236 Z" fill="${DARK}"/>
+    <path d="M100 238 l26 -26 l6 6 l-26 26 Z M100 246 l26 26 l6 -6 l-26 -26 Z" fill="#c3ced8" stroke="${DARK}" stroke-width="2"/>
+    <path d="M56 66 L6 56" stroke="${DARK}" stroke-width="8" stroke-linecap="round"/><rect x="0" y="48" width="22" height="16" rx="6" fill="#111820"/>`],
+  // a long pole with a hook and a rounded tip on the end
+  ['boathook', `<path d="M40 286 L134 70" stroke="${WOOD}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M130 78 L150 32" stroke="${STEEL}" stroke-width="10" stroke-linecap="round"/><circle cx="151" cy="30" r="8" fill="${STEEL}" stroke="${DARK}" stroke-width="2"/>
+    <path d="M138 60 Q168 58 164 88 Q160 104 146 100" fill="none" stroke="${STEEL}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M118 108 L144 118" stroke="${DARK}" stroke-width="5" stroke-linecap="round"/>`],
+  // a small boat kitchen: a two-burner stove with a pot, and a sink with a tap
+  ['galley', `<rect x="8" y="150" width="171" height="100" rx="6" fill="#d7c3a3" stroke="#7a5f3a" stroke-width="3"/>
+    <rect x="8" y="138" width="171" height="16" rx="4" fill="#efe6d8" stroke="#7a5f3a" stroke-width="3"/>
+    <rect x="18" y="122" width="78" height="20" rx="4" fill="#c3ced8" stroke="${DARK}" stroke-width="3"/>
+    <rect x="30" y="86" width="44" height="38" rx="6" fill="#4a5866" stroke="#141b22" stroke-width="3"/><path d="M24 92 H80" stroke="#141b22" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 78 q-6 -12 0 -22 M58 78 q-6 -12 0 -22" fill="none" stroke="#c3ced8" stroke-width="3" stroke-linecap="round"/>
+    <rect x="112" y="132" width="56" height="12" rx="5" fill="#9aa6b2" stroke="${DARK}" stroke-width="3"/>
+    <path d="M150 132 V96 Q150 86 140 86 H128 V96" fill="none" stroke="${STEEL}" stroke-width="7" stroke-linecap="round"/>
+    <rect x="28" y="170" width="60" height="64" rx="4" fill="none" stroke="#7a5f3a" stroke-width="3"/><rect x="100" y="170" width="60" height="64" rx="4" fill="none" stroke="#7a5f3a" stroke-width="3"/>`],
+  // a narrow bunk with a mattress, a pillow and a board along the side
+  ['berth', `<path d="M8 120 Q8 104 24 104 H180 V214 H8 Z" fill="#d7c3a3" stroke="#7a5f3a" stroke-width="3"/>
+    <rect x="16" y="148" width="164" height="40" rx="10" fill="#3d7cc9" stroke="#1d4e89" stroke-width="3"/>
+    <rect x="24" y="128" width="46" height="26" rx="12" fill="#fff" stroke="#9aa6b2" stroke-width="3"/>
+    <path d="M76 150 Q120 138 176 150 V186 H76 Z" fill="#f6c453" stroke="#b08a2a" stroke-width="3"/>
+    <rect x="4" y="184" width="180" height="34" rx="6" fill="${WOOD}" stroke="#6d4520" stroke-width="3"/>`],
+  // a pump at the bottom of the hull, standing in water; a hose carries the water up and out
+  ['bilgepump', `<path d="M10 120 Q14 250 93 262 Q172 250 176 120" fill="none" stroke="${DARK}" stroke-width="5"/>
+    <path d="M24 214 Q93 226 164 214 Q150 254 93 258 Q38 254 24 214 Z" fill="${SEA}" opacity="0.8"/>
+    <rect x="68" y="176" width="48" height="66" rx="12" fill="#2b3540" stroke="#141b22" stroke-width="3"/>
+    <path d="M72 226 H112 M72 234 H112" stroke="#9aa6b2" stroke-width="3"/>
+    <path d="M110 186 Q150 180 150 140 V40" fill="none" stroke="#9aa6b2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M150 40 q0 -14 14 -14" fill="none" stroke="#9aa6b2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M172 26 q8 8 4 18 M178 20 q12 10 6 26" fill="none" stroke="${SEA}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M80 166 H104" stroke="#d62828" stroke-width="6" stroke-linecap="round"/>`],
+], '#ffffff', '', GRID_3X3);

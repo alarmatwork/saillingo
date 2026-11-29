@@ -67,7 +67,8 @@ test('search finds terms despite typos and missing accents', async () => {
   assert.equal(first('Kardinaalmärk')?.startsWith('b'), true);
   const anchor = search('ankur', langs).map((h) => h.term);
   for (const t of ['anchor', 'anchorchain', 'windlass', 'fluke', 'anchorball']) assert.ok(anchor.includes(t as never), `ankur -> ${t}`);
-  assert.deepEqual(search('kambüüüs', langs), []); // not in the game (yet)
+  assert.equal(first('kambüüüs'), 'galley'); // was missing once, now found despite the typo
+  assert.deepEqual(search('ehmhaamer', langs), []); // not in the game
   assert.deepEqual(search('k', langs), []); // too short to search
 });
 

@@ -29,6 +29,9 @@ export const TERM_IDS = [
   'masthead', 'windindicator', 'runningbackstays', 'boomend',
   // advanced: fittings
   'block', 'shackle', 'turnbuckle', 'carabiner', 'clutch', 'winchhandle', 'fairlead', 'tackle',
+  // advanced: everyday words on board
+  'bowsprit', 'gunwale', 'porthole', 'propeller', 'outboard',
+  'boathook', 'galley', 'berth', 'bilgepump',
   // advanced: safety equipment
   'lifejacket', 'lifebuoy', 'harness', 'liferaft', 'flare', 'extinguisher', 'firstaid', 'vhf',
   // signals: navigation lights (sectors)
@@ -63,6 +66,7 @@ export const TOPICS = [
   { id: 'harbour', scene: 'harbour', typing: true },
   { id: 'buoys', scene: 'buoys', typing: false },
   { id: 'hardware', scene: 'hardware', typing: true },
+  { id: 'onboard', scene: 'onboard', typing: true },
   { id: 'downwind', scene: 'downwind', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
@@ -95,6 +99,8 @@ const LESSON_LIST = [
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },
   { id: 'hardware1', topic: 'hardware', terms: ['block', 'shackle', 'turnbuckle', 'carabiner'] },
   { id: 'hardware2', topic: 'hardware', terms: ['clutch', 'winchhandle', 'fairlead', 'tackle'] },
+  { id: 'onboard1', topic: 'onboard', terms: ['bowsprit', 'gunwale', 'porthole', 'propeller', 'outboard'] },
+  { id: 'onboard2', topic: 'onboard', terms: ['boathook', 'galley', 'berth', 'bilgepump'] },
   { id: 'safety1', topic: 'safety', terms: ['lifejacket', 'lifebuoy', 'harness', 'liferaft'] },
   { id: 'safety2', topic: 'safety', terms: ['flare', 'extinguisher', 'firstaid', 'vhf'] },
   { id: 'lights1', topic: 'lights', terms: ['mastheadlight', 'sidelights', 'sternlight', 'allroundlight'] },
