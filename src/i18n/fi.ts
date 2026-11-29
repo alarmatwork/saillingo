@@ -516,12 +516,12 @@ export const fi: LanguagePack = {
     pilot: { name: 'luotsi', accept: ['luotsit', 'satamaluotsi'], desc: 'Paikalliset vedet tunteva asiantuntija, joka tulee laivaan ja ohjaa sen satamaan tai kapean väylän läpi.' },
     shipowner: { name: 'laivanvarustaja', alt: ['laivanomistaja', 'varustamo'], accept: ['varustaja'], desc: 'Laivan omistaja tai yritys, joka käyttää laivaa ja palkkaa miehistön.' },
 
-    bowline: { name: 'paalusolmu', accept: ['paalusolmut'], desc: 'Tekee köyden päähän kiinteän silmukan, joka ei liu\'u eikä kiristy. Sillä sidotaan skuutti purjeeseen tai heitetään silmukka pollariin; sitä kutsutaan solmujen kuninkaaksi.' },
-    figure8: { name: 'kahdeksikko', alt: ['kahdeksikkosolmu'], accept: ['kasisolmu'], desc: 'Paksu solmu köyden päässä, jottei köysi pääse karkaamaan pylpyrästä tai köysilukosta; esim. skuuttien päissä.' },
-    clovehitch: { name: 'siansorkka', accept: ['siansorkat'], desc: 'Nopea solmu tolppaan, kaidetolppaan tai putkeen: kaksi kierrosta, jotka menevät ristiin. Sillä ripustetaan esim. lepuuttajat kaiteeseen.' },
-    reefknot: { name: 'merimiessolmu', alt: ['reivisolmu'], accept: ['merimiessolmut'], desc: 'Sitoo saman köyden kaksi päätä yhteen, esim. reivinyörit kootun purjeen alaosan ympäri. Ei sovi eripaksuisten köysien yhdistämiseen.' },
+    bowline: { name: 'paalusolmu', alt: ['paalari', 'polsteekki'], accept: ['paalusolmut', 'polsteeki'], desc: 'Tekee köyden päähän kiinteän silmukan, joka ei liu\'u eikä kiristy. Sillä sidotaan skuutti purjeeseen tai heitetään silmukka pollariin; sitä kutsutaan solmujen kuninkaaksi.' },
+    figure8: { name: 'kahdeksikko', alt: ['kahdeksikkosolmu', 'viulusolmu'], accept: ['kasisolmu'], desc: 'Paksu solmu köyden päässä, jottei köysi pääse karkaamaan pylpyrästä tai köysilukosta; esim. skuuttien päissä.' },
+    clovehitch: { name: 'siansorkka', alt: ['kaksoispolvi'], accept: ['siansorkat'], desc: 'Nopea solmu tolppaan, kaidetolppaan tai putkeen: kaksi kierrosta, jotka menevät ristiin. Sillä ripustetaan esim. lepuuttajat kaiteeseen.' },
+    reefknot: { name: 'merimiessolmu', alt: ['reivisolmu', 'kypäräsolmu'], accept: ['merimiessolmut'], desc: 'Sitoo saman köyden kaksi päätä yhteen, esim. reivinyörit kootun purjeen alaosan ympäri. Ei sovi eripaksuisten köysien yhdistämiseen.' },
     sheetbend: { name: 'jalussolmu', accept: ['jalussolmut'], desc: 'Yhdistää kaksi eripaksuista köyttä: ohuempi sidotaan paksumman mutkan ympäri.' },
-    anchorbend: { name: 'ankkurisolmu', alt: ['kalastajansolmu'], desc: 'Kiinnittää köyden renkaaseen, esim. ankkurin tai poijun renkaaseen: täysi kierros renkaan ympäri ja puolisolmu sen läpi. Pitää, vaikka köysi nykii.' },
+    anchorbend: { name: 'ankkurisolmu', alt: ['kalastajasorkka'], desc: 'Kiinnittää köyden renkaaseen, esim. ankkurin tai poijun renkaaseen: täysi kierros renkaan ympäri ja puolisolmu sen läpi. Pitää, vaikka köysi nykii.' },
 
     vhf: { name: 'VHF-radio', alt: ['VHF', 'meriradio'], accept: ['radio'], desc: 'Laite, jolla puhutaan muiden alusten ja pelastuspalvelun kanssa.' },
   },
