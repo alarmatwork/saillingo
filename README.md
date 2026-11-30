@@ -188,6 +188,22 @@ signs in to an account that already exists, the anonymous score is deleted,
 so nobody is counted twice. A score whose browser data was cleared stays behind. `scripts/backfill-scores.mjs` creates these scores for
 all existing accounts at once (needs a service-account key; see the script).
 
+## Own address (saillingo.com)
+
+The app is published on GitHub Pages (`alarmatwork.github.io/saillingo`), and
+`cloudflare/worker.js` serves the same files at `saillingo.com`. GitHub's own
+custom-domain setting is not used, because it redirects the old address: players
+would lose the progress saved in their browser there, and apps installed from it
+would stop updating. With the Worker, both addresses work and update together.
+
+1. Add `saillingo.com` to Cloudflare (free plan) and set the nameservers it shows at the registrar.
+2. Workers & Pages -> Create -> Worker named `saillingo`, paste `cloudflare/worker.js`, deploy
+   (or `npx wrangler deploy` in `cloudflare/`).
+3. The Worker's Settings -> Domains & Routes -> add custom domains `saillingo.com` and `www.saillingo.com`.
+4. Firebase -> Authentication -> Settings -> Authorized domains: add `saillingo.com`.
+5. Set `MOVE_LIVE` in `src/move.ts` to `true`: the old address then offers to move to
+   saillingo.com, carrying the progress in the link (installed apps are not asked).
+
 ## Supporters and partners
 
 Support links, partners, the thank-you list and partners' banners are set in

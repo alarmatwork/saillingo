@@ -29,6 +29,8 @@ export interface State {
   loginDismissed?: boolean;
   /** the player closed the "add to home screen" note */
   installDismissed?: boolean;
+  /** the player closed the "SailLingo has a new address" note */
+  moveDismissed?: boolean;
   /** topics that are open (shown with their lessons and used in practice) */
   topics: TopicId[];
   /** 2 once open topics follow the basic-to-advanced unlocking */

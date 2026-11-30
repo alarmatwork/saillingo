@@ -17,6 +17,7 @@ import { sendMessage } from './cloud/messages.ts';
 import { liveAvailable, liveOnHome } from './live/backend.ts';
 import { createLive } from './live/ui.ts';
 import { createAdmin } from './adminView.ts';
+import { MOVE_LIVE, moveLink, onOldAddress, takeMoved } from './move.ts';
 import { installWay, isStandalone, onInstallChange, onInstalled, promptInstall } from './install.ts';
 import { MASTERED, boxOf, currentStreak, defaultState, lessonStars, loadState, openTopic, practiceTerms, progressOf, recordSession, recordTest, saveState, unlockNext } from './store.ts';
 
@@ -163,6 +164,19 @@ function installNote() {
       }, 'btn primary small')),
     h('button', { type: 'button', class: 'x', 'aria-label': t('close'), title: t('close'), onclick: close }, '✕'));
 }
+/** On the old github.io address, in a browser: offer to move to saillingo.com with the progress. */
+function moveNote() {
+  if (!MOVE_LIVE || !onOldAddress() || isStandalone() || st.moveDismissed) return null;
+  const close = () => { st.moveDismissed = true; saveState(st); track('move-close'); document.querySelector('.install.move')?.remove(); };
+  return h('aside', { class: 'install move' },
+    h('img', { class: 'ii', src: 'icon-192.png', alt: '', width: 44, height: 44 }),
+    h('div', null,
+      h('b', null, t('moveTitle')),
+      h('p', null, t('moveText')),
+      button(`➡️ ${t('moveButton')}`, () => { track('move'); location.href = moveLink(st); }, 'btn primary small')),
+    h('button', { type: 'button', class: 'x', 'aria-label': t('close'), title: t('close'), onclick: close }, '✕'));
+}
+
 // the install prompt can arrive after the home page is already drawn
 onInstallChange(() => { if (document.querySelector('.screen.home')) home(); });
 
@@ -212,7 +226,7 @@ function home({ toProgress = false } = {}) {
   };
 
   show(h('div', { class: 'screen home' },
-    installNote(),
+    moveNote() ?? installNote(),
     h('header', { class: 'hero' },
       h('div', { class: 'logo', html: LOGO }),
       h('div', null, h('h1', null, t('appTitle')), h('p', null, t('tagline'))),
@@ -949,6 +963,16 @@ function applyUpdateWhenSafe() {
   sw.then((r) => r?.update()).catch(() => {}).finally(() => location.reload());
 }
 
+// progress brought from the old address (saillingo.com/#move=...)
+{
+  const xp = takeMoved(st, location.hash, (l) => l in LANGS);
+  if (xp !== null) {
+    history.replaceState(null, '', location.pathname + location.search);
+    saveState(st);
+    setTimeout(() => toast(t('moved', { xp: st.xp })), 300);
+    track('moved');
+  }
+}
 route();
 initAnalytics();
 // installs: Chrome and Edge report them; iPhone does not, so the first start from

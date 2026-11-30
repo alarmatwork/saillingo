@@ -1,0 +1,10 @@
+# Optional: deploy the Worker from the command line with `npx wrangler deploy`
+# (run in this folder). The dashboard works just as well: paste worker.js there.
+name = "saillingo"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+routes = [
+  { pattern = "saillingo.com", custom_domain = true },
+  { pattern = "www.saillingo.com", custom_domain = true },
+]
