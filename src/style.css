@@ -12,7 +12,10 @@
   --bad: #d64545;
   --bad-soft: #fde4e4;
   --gold: #f5a623;
-  --hl: #ff2d87;
+  /* the highlighter: neutral (not right or wrong), and with a dark outline so it is
+     found by its shape too, not only its colour (colour blindness) */
+  --hl: #ffd60a;
+  --hl-edge: #10202f;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -121,9 +124,10 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 8
 .explore .scene-wrap { max-width: calc(58dvh * var(--ratio, 1.08)); }
 .scene { display: block; width: 100%; height: auto; touch-action: manipulation; }
 .scene .zone { opacity: 0; fill: var(--hl); }
-.scene .zone.hl { opacity: 0.42; }
-.scene .hl, .scene g.hl * { stroke: var(--hl) !important; stroke-width: 6px !important; stroke-opacity: 1 !important; }
-.scene .hl { filter: drop-shadow(0 0 5px var(--hl)); }
+.scene .zone.hl { opacity: 1; fill-opacity: 0.55; stroke: var(--hl-edge) !important; stroke-width: 4px !important; stroke-dasharray: 12 7; filter: none; }
+/* lines and shapes (a stay, a sail): a dark outline glowing with the highlighter colour, so it shows on a yellow sail too */
+.scene .hl, .scene g.hl * { stroke: var(--hl-edge) !important; stroke-width: 6px !important; stroke-opacity: 1 !important; }
+.scene .hl { filter: drop-shadow(0 0 3px var(--hl)) drop-shadow(0 0 3px var(--hl)) drop-shadow(0 0 2px var(--hl)); }
 .scene .water { animation: wave 5s linear infinite; }
 @keyframes wave { to { transform: translateX(-40px); } }
 .pin .hit { fill: transparent; }
@@ -136,7 +140,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 8
 .pin.ok .dot { fill: #2e9e4f; stroke: #fff; }
 .pin.ok .ring { stroke: #2e9e4f; }
 .pin.bad .dot { fill: #d64545; stroke: #fff; }
-.pin.target .dot { fill: none; stroke: var(--hl); stroke-width: 5; }
+.pin.target .dot { fill: none; stroke: var(--hl); stroke-width: 5; filter: drop-shadow(0 0 1.5px var(--hl-edge)); }
 .pin.target .ring { stroke: var(--hl); transform-box: fill-box; transform-origin: center; animation: pulse 1.3s ease-out infinite; }
 @keyframes pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
 
@@ -187,7 +191,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 8
 .fb p { font-size: 0.9rem; margin-top: 2px; }
 
 .termcard { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-.termcard .tag { color: var(--hl); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.termcard .tag { color: var(--brand); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
 .termcard .name { font-size: 1.6rem; line-height: 1.2; color: var(--brand); }
 .termcard .tr { color: var(--muted); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
