@@ -231,7 +231,7 @@ function home({ toProgress = false } = {}) {
     moveNote() ?? installNote(),
     h('header', { class: 'hero' },
       h('div', { class: 'logo', html: LOGO }),
-      h('div', null, h('h1', null, t('appTitle')), h('p', null, t('tagline'))),
+      h('div', null, h('h1', null, t('appTitle'), h('span', { class: 'tld' }, '.com')), h('p', null, t('tagline'))),
       h('div', { class: 'heroactions' },
         h('button', { type: 'button', class: 'iconbtn', 'aria-label': t('search'), title: t('search'), onclick: () => navigate('search') }, '🔍'),
         supportEnabled() && h('button', { type: 'button', class: 'toplink', title: t('supportTitle'), onclick: () => navigate('support') }, `❤️ ${t('supportShort')}`))),
