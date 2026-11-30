@@ -2,7 +2,10 @@
 // games, straight from Firestore, plus visits from GoatCounter when its API
 // token has been saved. Only the accounts listed as admin in the Firestore
 // rules can read these; for everyone else the requests are simply refused.
-import { GOATCOUNTER_CODE } from './analytics.ts';
+import { GOATCOUNTER_ENDPOINT } from './analytics.ts';
+
+/** GoatCounter's API under SailLingo's own domain (stats.saillingo.com): tracker blockers such as Brave's shields leave it alone */
+const GOATCOUNTER_API = `${new URL(GOATCOUNTER_ENDPOINT).origin}/api/v0`;
 import { FIREBASE_CONFIG } from './cloud/config.ts';
 
 export interface UserRow { created: number; updated: number; xp: number }
@@ -95,7 +98,7 @@ export async function loadVisits(goatToken: string, since: number, until: number
   const iso = (t: number) => new Date(Math.floor(t / 3_600_000) * 3_600_000).toISOString();
   let res: Response;
   try {
-    res = await fetch(`https://${GOATCOUNTER_CODE}.goatcounter.com/api/v0/stats/hits?start=${iso(since)}&end=${iso(until + 3_600_000)}&limit=100&daily=true`, {
+    res = await fetch(`${GOATCOUNTER_API}/stats/hits?start=${iso(since)}&end=${iso(until + 3_600_000)}&limit=100&daily=true`, {
       headers: { authorization: `Bearer ${goatToken}`, 'content-type': 'application/json' },
     });
   } catch {
