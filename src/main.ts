@@ -115,6 +115,18 @@ const termName = (id: TermId) => LEARN().terms[id].name;
 const termHint = (id: TermId) => UI().terms[id].name;
 /** a term's explanation; a line break in the text starts a new short paragraph */
 const termDesc = (id: TermId) => UI().terms[id].desc.split('\n').map((part) => h('span', { class: 'para' }, explained(part)));
+/**
+ * The explanation in the language being learned, for "which term fits the description?":
+ * the whole question is then in that language. When it differs from the learner's own,
+ * a small button shows the explanation in their language too.
+ */
+function learnDesc(id: TermId) {
+  const text = LEARN().terms[id].desc.split('\n').map((part) => h('span', { class: 'para' }, linkWords(part, LEARN(), t('wordExplained'))));
+  if (!bilingual()) return h('div', { class: 'quote' }, text);
+  const own = h('div', { class: 'owndesc', hidden: true }, termDesc(id));
+  const show = h('button', { type: 'button', class: 'btn link small showown', onclick: () => { own.hidden = false; show.remove(); } }, `🔤 ${t('showInMyLanguage')}`);
+  return h('div', { class: 'quote' }, text, show, own);
+}
 /** text with its sailors' words (vaier, ...) tappable for an explanation */
 const explained = (text: string) => linkWords(text, UI(), t('wordExplained'));
 
@@ -837,7 +849,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
           ? [h('h2', null, situation ? t('qRule') : t('qPick'))]
           : e.by === 'translation'
             ? [h('h2', null, t('qTranslate', { lang: LEARN().name })), h('div', { class: 'quote big' }, termHint(e.term))]
-            : [h('h2', null, t('qDefine')), h('div', { class: 'quote' }, termDesc(e.term))];
+            : [h('h2', null, t('qDefine')), learnDesc(e.term)];
         // like every exercise: the picture, then the question, then the task and the answers
         body.replaceChildren(...(view ? [view.el] : []), ...prompt, list.el);
         noButton();

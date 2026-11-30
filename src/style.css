@@ -541,3 +541,7 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .reportcard textarea { width: 100%; min-height: 80px; font: inherit; border: 2px solid var(--line); border-radius: 10px; padding: 8px; background: var(--card); color: var(--ink); box-sizing: border-box; }
 .reportcard .row { display: flex; gap: 8px; justify-content: flex-end; }
 .reportcard .thanks { margin: 0; font-size: 1rem; line-height: 1.45; }
+
+/* "which term fits the description?" in another language: the learner's own on request */
+.quote .showown { display: block; margin: 8px 0 0; padding: 0; font-size: 0.85rem; }
+.quote .owndesc { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.92rem; }

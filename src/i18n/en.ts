@@ -69,6 +69,7 @@ export const enUi = {
   searchPlaceholder: 'Search for a term, e.g. tiller',
   searchHint: 'Search in English, Estonian or Finnish. Small typos are fine.',
   searchNone: 'No term matches "{q}" yet.',
+  showInMyLanguage: 'Show in my language',
   wordExplained: 'Word explained',
   searchSuggest: 'Suggest adding it',
   searchMailBody: 'Please add the term "{q}" to SailLingo.',

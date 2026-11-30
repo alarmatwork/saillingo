@@ -126,6 +126,7 @@ export const et: LanguagePack = {
     searchPlaceholder: 'Otsi terminit, nt roolipinn',
     searchHint: 'Otsi eesti, inglise või soome keeles. Väikesed kirjavead pole probleem.',
     searchNone: 'Terminit „{q}" veel ei ole.',
+    showInMyLanguage: 'Näita minu keeles',
     wordExplained: 'Sõnaseletus',
     searchSuggest: 'Soovita see lisada',
     searchMailBody: 'Palun lisa SailLingosse termin „{q}".',

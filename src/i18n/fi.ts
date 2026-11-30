@@ -80,6 +80,7 @@ export const fi: LanguagePack = {
     searchPlaceholder: 'Hae termiä, esim. peräsin',
     searchHint: 'Hae suomeksi, englanniksi tai viroksi. Pienet kirjoitusvirheet eivät haittaa.',
     searchNone: 'Hakua "{q}" vastaavaa termiä ei vielä ole.',
+    showInMyLanguage: 'Näytä omalla kielelläni',
     wordExplained: 'Sanan selitys',
     searchSuggest: 'Ehdota sen lisäämistä',
     searchMailBody: 'Lisäisitkö termin "{q}" SailLingoon?',
