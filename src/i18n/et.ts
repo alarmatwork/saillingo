@@ -27,6 +27,12 @@ export const et: LanguagePack = {
       forms: ['topp', 'topi', 'toppi', 'topis', 'topist', 'topile', 'topil', 'topiga', 'topid'],
       desc: 'Masti kõige ülemine osa. Sinna kinnituvad staagid ja vallide plokid, seal on topituli ja tuulelipp.',
     },
+    // EKI ühendsõnastik / merenduse terminikogu: „emapuu võib olla kiil, aga kiil mitte alati emapuu"
+    backbone: {
+      name: 'emapuu',
+      forms: ['emapuu', 'emapuud', 'emapuuks', 'emapuuga', 'emapuule', 'emapuus', 'emapuust', 'emapuid', 'emapuude'],
+      desc: 'Paadi või laeva keskne tugidetail: põhja keskel pikisuunas kulgev põhitala, mille külge kinnituvad teised konstruktsiooniosad (kaared, vöör- ja ahtertääv). Puulaevadel on see sageli ühtlasi kiil, kuid kiil ei ole alati emapuu: purjeka kiil on enamasti põhja alla kinnitatud raske uim.',
+    },
     rope: {
       name: 'ots',
       alt: ['otsad'],
@@ -346,7 +352,7 @@ export const et: LanguagePack = {
     stern: { name: 'ahter', accept: ['hekk'], desc: 'Paadi tagumine ots.' },
     hull: { name: 'kere', desc: 'Paadi keha, mis ujub vees.' },
     deck: { name: 'tekk', desc: 'Paadi pealmine pind, millel kõnnitakse.' },
-    keel: { name: 'kiil', alt: ['emapuu'], desc: 'Raske uim paadi põhja all, mis hoiab paati püsti ega lase tal külgsuunas triivida.' },
+    keel: { name: 'kiil', desc: 'Raske uim paadi põhja all, mis hoiab paati püsti ega lase tal külgsuunas triivida. Puulaevadel võib kiil olla ühtlasi emapuu.' },
     rudder: { name: 'roolileht', alt: ['rool', 'tüür'], accept: ['rooliplaat', 'rooli leht'], desc: 'Vee all ahtris olev plaat, mis paati pöörab. Seda liigutatakse roolipinni või rooliratta abil.\nSõna „rool“ tähendab ka kogu juhtimisseadet koos rooliratta või roolipinniga; „tüür“ on vanem meremehesõna (sellest tulevad „tüürima“ ja „tüürimees“).' },
     mast: { name: 'mast', desc: 'Kõrge püstine post, mis kannab purjesid.' },
     boom: { name: 'poom', desc: 'Rõhtne peel, mille külge kinnitub suure purje alumine serv.' },

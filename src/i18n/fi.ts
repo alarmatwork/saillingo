@@ -242,6 +242,11 @@ export const fi: LanguagePack = {
       forms: [],
       desc: 'Maston ylin kohta, johon harukset ja fallien pylpyrät kiinnittyvät; siellä ovat mastovalo ja tuuliviiri.',
     },
+    backbone: {
+      name: 'kölipuu',
+      forms: [],
+      desc: 'Rungon keskeinen tukiosa: pohjan keskellä pituussuunnassa kulkeva pääpalkki, johon kaaret, keulavannas ja perävannas kiinnittyvät. Puulaivoissa se on usein itse köli; purjeveneen köli on yleensä rungon alle pultattu raskas evä.',
+    },
     rope: {
       name: 'köysi',
       alt: ['köydet'],

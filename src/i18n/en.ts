@@ -236,6 +236,12 @@ export const en: LanguagePack = {
       forms: [],
       desc: 'The very top of the mast, where the stays and the halyard blocks are fixed, with the masthead light and the wind indicator.',
     },
+    backbone: {
+      name: 'keel timber',
+      alt: ['backbone'],
+      forms: [],
+      desc: 'The central structural member of a hull: the main beam running lengthwise along the middle of the bottom, to which the frames, stem and sternpost are fixed. On wooden ships it is often the keel itself; a yacht\'s keel is usually a heavy fin bolted under the hull.',
+    },
     rope: {
       name: 'line',
       alt: ['lines', 'rope'],
