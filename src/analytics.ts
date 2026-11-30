@@ -2,6 +2,8 @@
 // Leave the code empty and the game contacts no one.
 // Set it to your GoatCounter site code, e.g. 'saillingo' for saillingo.goatcounter.com.
 export const GOATCOUNTER_CODE = 'saillingo';
+/** where visits are sent: GoatCounter under SailLingo's own domain (a CNAME to saillingo.goatcounter.com) */
+export const GOATCOUNTER_ENDPOINT = 'https://stats.saillingo.com/count';
 // Google Tag Manager container (Google Analytics is set up inside it). Empty = not loaded.
 export const GTM_ID = 'GTM-TMDP7M57';
 
@@ -27,8 +29,10 @@ export function initAnalytics(): void {
   if (!GOATCOUNTER_CODE) return;
   const s = document.createElement('script');
   s.async = true;
-  s.src = 'https://gc.zgo.at/count.js';
-  s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  // GoatCounter's own script (count.v4.js, ISC licence), served from this site, and
+  // counting through SailLingo's own address: fewer tracker blockers stop it
+  s.src = 'stats.js';
+  s.dataset.goatcounter = GOATCOUNTER_ENDPOINT;
   s.onload = () => { const q = waiting.splice(0); q.forEach(track); };
   document.head.append(s);
 }

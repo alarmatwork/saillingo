@@ -30,7 +30,9 @@ picture and keeps drilling until you know them.
 - Visits and lesson starts/completions are counted anonymously with
   [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data).
   Set `GOATCOUNTER_CODE` in `src/analytics.ts` to your own code, or to `''`
-  to switch counting off.
+  to switch counting off. Visits are sent to `GOATCOUNTER_ENDPOINT`
+  (`stats.saillingo.com`, a CNAME to the GoatCounter site), and GoatCounter's
+  script is served from this site as `public/stats.js` (count.v4.js, ISC licence).
 
 ## Run it
 
