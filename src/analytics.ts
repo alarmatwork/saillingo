@@ -14,9 +14,31 @@ interface GoatCounter {
   count?: (vars: { path: string; title?: string; event?: boolean }) => void;
 }
 
+/**
+ * Devices of the admin are not counted (neither GoatCounter nor Google Analytics):
+ * '1' = not counted, '0' = counted on purpose, missing = not decided yet. The admin
+ * page sets it the first time it opens on a device.
+ */
+const NO_STATS = 'saillingo.noStats';
+export function statsDecided(): boolean {
+  try { return localStorage.getItem(NO_STATS) !== null; } catch { return false; }
+}
+export function statsOff(): boolean {
+  try { return localStorage.getItem(NO_STATS) === '1'; } catch { return false; }
+}
+export function setStatsOff(off: boolean): void {
+  try {
+    localStorage.setItem(NO_STATS, off ? '1' : '0');
+    // GoatCounter's own switch too, in case its script is already running on this page
+    if (off) localStorage.setItem('skipgc', 't'); else localStorage.removeItem('skipgc');
+  } catch {
+    /* private mode: nothing to remember */
+  }
+}
+
 /** Loads the counter script; it records one page view by itself. */
 export function initAnalytics(): void {
-  if (!location.protocol.startsWith('http')) return;
+  if (!location.protocol.startsWith('http') || statsOff()) return;
   if (GTM_ID) {
     const w = window as { dataLayer?: DataLayer };
     w.dataLayer = w.dataLayer || [];
@@ -42,6 +64,7 @@ const waiting: string[] = [];
 
 /** Records something the player did, e.g. track('lesson-done/hull1'). Never throws. */
 export function track(name: string): void {
+  if (statsOff()) return;
   try {
     // also offered to Tag Manager as a custom event "saillingo_action". `ga_event` is a name
     // Google Analytics accepts (letters, digits, _), e.g. support_open, lesson_done, and

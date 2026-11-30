@@ -2,6 +2,7 @@
 // English only: it is seen by the site's owner, not by players.
 import { Forbidden, VisitsBlocked, VisitsRefused, deleteMessage, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
+import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
 export interface AdminDeps {
   show(screen: HTMLElement): void;
@@ -102,6 +103,8 @@ export function createAdmin(d: AdminDeps) {
         loadMessages(token).catch(() => null)]);
       state = 'idle';
       loadedFor = d.user()!.uid;
+      // the admin's own visits would only skew the numbers: stop counting this device
+      if (!statsDecided()) setStatsOff(true);
       visitsError = null;
       if (goatToken) visits = await loadVisits(goatToken, since, Date.now()).catch((e) => { visitsError = e; return null; });
     } catch (e) {
@@ -152,6 +155,12 @@ export function createAdmin(d: AdminDeps) {
       barChart('Active accounts (by last activity)', s.activeBy, weekly),
       barChart('Party games created', s.gamesBy, weekly),
       messageList(),
+      h('section', { class: 'settings' }, h('b', null, '🙈 This device'),
+        h('p', { class: 'hint' }, statsOff()
+          ? 'Not counted: your visits and actions on this device are not sent to GoatCounter or Google Analytics, also when you play signed out. Open #admin once on each of your other devices to stop counting them too.'
+          : 'Counted like any player\'s device.'),
+        h('button', { type: 'button', class: 'btn ghost small', onclick: () => { setStatsOff(!statsOff()); screen(); } },
+          statsOff() ? 'Count this device again' : 'Stop counting this device')),
       visits && h('section', { class: 'settings' }, h('b', null, '📲 Home screen app (last 12 months)'),
         h('table', null, installFunnel(visits.events).map((r) => h('tr', null, h('td', null, r.label, r.ways && h('small', null, ` (${r.ways})`)), h('td', null, String(r.count))))),
         h('p', { class: 'hint' }, 'iPhones do not report installs, so "first start from the home screen" is the best count of installs on all phones. Counting started on 27 Nov 2026.')),
