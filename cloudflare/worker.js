@@ -1,14 +1,16 @@
 // Cloudflare Worker: serves SailLingo at saillingo.com from GitHub Pages, so the
 // old address (alarmatwork.github.io/saillingo) keeps working as it is, including
-// apps already installed from it. www.saillingo.com is sent to saillingo.com.
+// apps already installed from it. www.saillingo.com and http:// are sent to https://saillingo.com.
 const ORIGIN = 'https://alarmatwork.github.io/saillingo';
 const HOME = 'saillingo.com';
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.hostname !== HOME) {
+    // always https://saillingo.com: the app's offline support and installing need https
+    if (url.hostname !== HOME || url.protocol !== 'https:') {
       url.hostname = HOME;
+      url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
