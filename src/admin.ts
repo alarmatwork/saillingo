@@ -8,6 +8,7 @@ import { FIREBASE_CONFIG } from './cloud/config.ts';
 export interface UserRow { created: number; updated: number; xp: number }
 export interface GameRow { code: string; created: number; started: boolean; players: number }
 export interface Bucket { start: number; label: string; value: number }
+export interface MessageRow { id: string; kind: string; text: string; name: string; contact: string; lang: string; url: string; context: string; at: number }
 
 const DAY = 86_400_000;
 const docs = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG!.projectId}/databases/(default)/documents`;
@@ -59,6 +60,20 @@ export async function loadGames(token: string, since: number): Promise<GameRow[]
   }));
   return games;
 }
+
+/** Messages sent from the app (problem reports, suggested terms, partner enquiries), newest first. */
+export async function loadMessages(token: string): Promise<MessageRow[]> {
+  const rows = (await call(`${docs()}:runQuery`, token, {
+    structuredQuery: { from: [{ collectionId: 'messages' }], orderBy: [{ field: { fieldPath: 'at' }, direction: 'DESCENDING' }], limit: 100 },
+  })) as Row[];
+  const str = (v?: Value) => v?.stringValue ?? '';
+  return rows.filter((r) => r.document).map((r) => {
+    const f = r.document!.fields ?? {};
+    return { id: r.document!.name.split('/').pop()!, kind: str(f.kind), text: str(f.text), name: str(f.name), contact: str(f.contact), lang: str(f.lang), url: str(f.url), context: str(f.context), at: num(f.at) };
+  });
+}
+/** Removes a message that has been dealt with. */
+export const deleteMessage = (token: string, id: string) => call(`${docs()}/messages/${id}`, token, undefined, 'DELETE');
 
 /** The GoatCounter API token, kept in a document only admins can read, so it follows the admin between devices. */
 export async function loadVisitToken(token: string): Promise<string> {

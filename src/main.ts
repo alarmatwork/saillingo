@@ -11,7 +11,7 @@ import { sceneView, type SceneHandle } from './sceneView.ts';
 import { givesWay, situationView } from './situationView.ts';
 import { Session, checkTyped, type Exercise } from './session.ts';
 import { search, searchWords } from './search.ts';
-import { linkWords, openWord } from './glossary.ts';
+import { linkWords, onReportWord, openWord } from './glossary.ts';
 import { MIN_PLAYERS, fetchRank } from './cloud/rank.ts';
 import { sendMessage } from './cloud/messages.ts';
 import { liveAvailable, liveOnHome } from './live/backend.ts';
@@ -125,6 +125,8 @@ function show(screen: HTMLElement, keys: typeof onKey = null) {
   onKey = keys;
   document.documentElement.lang = st.ui;
   document.title = t('appTitle');
+  addReportFlag(screen);
+  document.querySelector('.reportlayer')?.remove(); // a report dialog belongs to the screen it was opened on
   app.replaceChildren(screen);
   window.scrollTo(0, 0);
   applyUpdateWhenSafe();
@@ -526,13 +528,69 @@ function lightList(id: TermId) {
 
 function termCard(id: TermId, label?: string) {
   const alt = LEARN().terms[id].alt ?? [];
-  return h('div', { class: 'termcard' },
+  const card: HTMLElement = h('div', { class: 'termcard' },
+    h('button', { type: 'button', class: 'flag', title: t('report'), 'aria-label': t('report'),
+      onclick: () => openReport(`[${id}]\n${tidy(card.innerText)}`) }, '⚑'),
     label && h('small', { class: 'tag' }, label),
     h('b', { class: 'name' }, termName(id)),
     bilingual() && h('span', { class: 'tr' }, `${UI().name}: ${termHint(id)}`),
     h('p', null, termDesc(id)),
     lightList(id),
     alt.length > 0 && h('div', { class: 'alts' }, h('span', null, t('alsoCalled')), alt.map((a) => h('b', null, a))));
+  return card;
+}
+
+// ---- reporting a problem ---------------------------------------------------------
+/** The visible text, without runs of blank space. */
+const tidy = (s: string) => s.replace(/⚑/g, '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+
+/**
+ * A tiny flag on every screen that reports what is on it: at the end of the top bar,
+ * or (the home screen has none) as a small link at the bottom. Not on the big party
+ * screen, in a party game or on the admin page.
+ */
+function addReportFlag(screen: HTMLElement) {
+  if (screen.matches('.live.game, .live.bigscreen, .admin')) return;
+  const report = () => openReport(tidy(screen.innerText));
+  const bar = screen.querySelector(':scope > .topbar');
+  if (bar) bar.append(h('button', { type: 'button', class: 'flag', title: t('report'), 'aria-label': t('report'), onclick: report }, '⚑'));
+  else screen.append(h('p', { class: 'reportrow' }, h('button', { type: 'button', class: 'flag', onclick: report }, `⚑ ${t('report')}`)));
+}
+onReportWord((w) => openReport(`[${w.name}]\n${w.desc}`));
+
+/**
+ * A small dialog: what is being reported, an optional note, Send. The report also
+ * carries the page address, the app version and the languages, so it can be found.
+ */
+function openReport(about: string) {
+  track('report-open');
+  const context = `v${__VERSION__} · ${st.ui} → ${st.learn}\n${about}`.slice(0, 2000);
+  const note = h('textarea', { placeholder: t('reportPlaceholder'), maxlength: 1000, 'aria-label': t('reportPlaceholder') }) as HTMLTextAreaElement;
+  const close = () => { layer.remove(); document.removeEventListener('keydown', onEsc, true); };
+  const onEsc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  const send = button(t('reportSend'), async () => {
+    send.disabled = true;
+    try {
+      await sendMessage({ kind: 'issue', text: note.value.trim() || '-', url: location.href, context, lang: st.ui });
+      track('report-sent');
+      card.replaceChildren(
+        h('p', { class: 'thanks' }, t('reportThanks')),
+        h('div', { class: 'row' }, button(t('close'), close, 'btn primary small')));
+    } catch {
+      send.disabled = false;
+      toast(t('sendFailed'));
+    }
+  }, 'btn primary small');
+  const card = h('div', { class: 'wordcard center reportcard', role: 'dialog', 'aria-label': t('report'), onclick: (e: Event) => e.stopPropagation() },
+    h('b', null, `⚑ ${t('report')}`),
+    h('small', null, t('reportAbout')),
+    h('p', { class: 'about' }, about.length > 400 ? `${about.slice(0, 400)}…` : about),
+    note,
+    h('div', { class: 'row' }, button(t('close'), close, 'btn link'), send));
+  const layer = h('div', { class: 'wordlayer reportlayer', onclick: close }, card);
+  document.body.append(layer);
+  document.addEventListener('keydown', onEsc, true);
+  note.focus();
 }
 
 // ---- sessions ---------------------------------------------------------------

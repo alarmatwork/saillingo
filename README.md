@@ -94,11 +94,15 @@ Google, Apple or a link sent by email) and keep their progress across devices:
        match /admin/{doc} {
          allow read, write: if isAdmin();
        }
-       // partner enquiries and suggested terms: anyone may send one, nobody can read them from the app
+       // partner enquiries, suggested terms and problem reports: anyone may send one,
+       // only admins read them (on #admin) and remove them once dealt with
        match /messages/{id} {
-         allow read, update, delete: if false;
-         allow create: if request.resource.data.keys().hasOnly(['kind', 'text', 'name', 'contact', 'lang', 'at'])
-           && request.resource.data.kind in ['partner', 'term']
+         allow read, delete: if isAdmin();
+         allow update: if false;
+         allow create: if request.resource.data.keys().hasOnly(['kind', 'text', 'name', 'contact', 'lang', 'at', 'url', 'context'])
+           && request.resource.data.kind in ['partner', 'term', 'issue']
+           && request.resource.data.get('url', '') is string && request.resource.data.get('url', '').size() <= 1000
+           && request.resource.data.get('context', '') is string && request.resource.data.get('context', '').size() <= 2000
            && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
            && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() <= 1000
            && request.resource.data.get('contact', '') is string && request.resource.data.get('contact', '').size() <= 1000

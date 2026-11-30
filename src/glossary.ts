@@ -43,6 +43,10 @@ export function linkWords(text: string, pack: LanguagePack, title: string): (str
   return out;
 }
 
+let reportWord: ((w: GlossaryWord) => void) | null = null;
+/** Adds a small "report a problem" flag to the word cards. */
+export const onReportWord = (f: (w: GlossaryWord) => void) => { reportWord = f; };
+
 let current: HTMLElement | null = null;
 const closeWord = () => {
   current?.remove();
@@ -57,7 +61,12 @@ export function openWord(w: GlossaryWord, title: string, from?: HTMLElement) {
   const card = h('div', { class: 'wordcard', role: 'dialog', 'aria-label': w.name },
     h('small', null, `📖 ${title}`),
     h('b', null, w.name),
-    h('p', null, w.desc));
+    h('p', null, w.desc),
+    reportWord && h('button', { type: 'button', class: 'flag', 'aria-label': '⚑', title: '⚑', onclick: (e: Event) => {
+      e.stopPropagation();
+      closeWord();
+      reportWord?.(w);
+    } }, '⚑'));
   const layer = h('div', { class: 'wordlayer', onclick: closeWord }, card);
   document.body.append(layer);
   current = layer;

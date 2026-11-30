@@ -1,6 +1,6 @@
 // The admin page (#admin): simple numbers and bar charts for a chosen period.
 // English only: it is seen by the site's owner, not by players.
-import { Forbidden, VisitsBlocked, VisitsRefused, installFunnel, loadGames, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
+import { Forbidden, VisitsBlocked, VisitsRefused, deleteMessage, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
 
 export interface AdminDeps {
@@ -82,6 +82,8 @@ export function createAdmin(d: AdminDeps) {
   let days = 30;
   let users: UserRow[] | null = null, games: GameRow[] | null = null, visits: Visits | null = null;
   let visitsError: unknown = null;
+  /** null when they could not be read (e.g. the rules do not allow it yet) */
+  let messages: MessageRow[] | null = null;
   let goatToken: string | null = null;
   let state: 'idle' | 'loading' | 'forbidden' | 'error' = 'idle';
   let loadedFor = '';
@@ -96,7 +98,8 @@ export function createAdmin(d: AdminDeps) {
     try {
       const since = Date.now() - 366 * 86_400_000;
       // everything for the longest period is fetched once; changing the period only recounts
-      [users, games, goatToken] = await Promise.all([loadUsers(token), loadGames(token, since), goatToken ?? loadVisitToken(token)]);
+      [users, games, goatToken, messages] = await Promise.all([loadUsers(token), loadGames(token, since), goatToken ?? loadVisitToken(token),
+        loadMessages(token).catch(() => null)]);
       state = 'idle';
       loadedFor = d.user()!.uid;
       visitsError = null;
@@ -148,6 +151,7 @@ export function createAdmin(d: AdminDeps) {
       barChart('New sign-ups', s.signupsBy, weekly),
       barChart('Active accounts (by last activity)', s.activeBy, weekly),
       barChart('Party games created', s.gamesBy, weekly),
+      messageList(),
       visits && h('section', { class: 'settings' }, h('b', null, '📲 Home screen app (last 12 months)'),
         h('table', null, installFunnel(visits.events).map((r) => h('tr', null, h('td', null, r.label, r.ways && h('small', null, ` (${r.ways})`)), h('td', null, String(r.count))))),
         h('p', { class: 'hint' }, 'iPhones do not report installs, so "first start from the home screen" is the best count of installs on all phones. Counting started on 27 Nov 2026.')),
@@ -157,6 +161,32 @@ export function createAdmin(d: AdminDeps) {
         h('b', null, 'Notes'),
         h('p', { class: 'hint' }, 'Accounts are players who signed in. "Active" counts an account on the day it last saved progress, so one account appears once. Sign-up dates are recorded from version 59 on; older accounts are only in the total. Visitors come from GoatCounter: everyone who opened SailLingo, counted once per day, signed in or not.'),
         h('button', { type: 'button', class: 'btn ghost small', onclick: () => { loadedFor = ''; screen(); } }, '↻ Refresh')));
+  }
+
+  const KINDS: Record<string, string> = { issue: '⚑ Problem', term: '🔤 Term', partner: '🤝 Partner' };
+  /** Problem reports and other messages from players; "Done" removes one. */
+  function messageList() {
+    if (!messages) return h('section', { class: 'settings' }, h('b', null, '📨 Messages'),
+      h('p', { class: 'hint' }, 'Could not read the messages. Check that the Firestore rules let admins read them (messages: allow read, delete: if isAdmin()).'));
+    return h('section', { class: 'settings messages' }, h('b', null, `📨 Messages (${messages.length})`),
+      messages.length === 0 && h('p', { class: 'hint' }, 'No messages.'),
+      messages.map((m) => h('div', { class: 'msg' },
+        h('small', null, `${KINDS[m.kind] ?? m.kind} · ${new Date(m.at).toLocaleString()} · ${m.lang}`),
+        m.text && m.text !== '-' && h('p', null, m.text),
+        (m.name || m.contact) && h('p', { class: 'hint' }, [m.name, m.contact].filter(Boolean).join(' · ')),
+        m.url && h('a', { href: m.url, target: '_blank', rel: 'noopener' }, m.url.replace(/^https?:\/\//, '')),
+        m.context && h('details', null, h('summary', null, 'What was on screen'), h('pre', null, m.context)),
+        h('button', { type: 'button', class: 'btn ghost small', onclick: async () => {
+          const token = await d.token();
+          if (!token) return;
+          try {
+            await deleteMessage(token, m.id);
+            messages = messages!.filter((x) => x.id !== m.id);
+            screen();
+          } catch {
+            d.toast('Could not remove it. Try again.');
+          }
+        } }, '✓ Done'))));
   }
 
   const BLOCKED = 'This browser blocked the connection to GoatCounter, so the token could not be checked. Tracker blocking does this (Safari\'s Advanced Tracking Protection, Brave, Firefox, ad blockers). Turn it off for this page or open #admin in another browser.';
