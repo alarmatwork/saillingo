@@ -468,7 +468,7 @@ export const et: LanguagePack = {
     anchoring: { name: 'ankurdama', accept: ['ankurdamine'], desc: 'Ankrut vette laskma ja ketti või otsa järele andma, et alus avaveel või lahesopis paigal püsiks.' },
     navigate: { name: 'navigeerima', accept: ['navigeerimine'], desc: 'Aluse asukohta määrama ning kurssi planeerima ja hoidma, kasutades kaarti, kompassi ja muid abivahendeid.' },
     warp: { name: 'haalama', alt: ['ümber haalama'], accept: ['haalamine', 'ümberhaalamine'], desc: 'Laeva kinnitusotste abil kai ääres käsitsi või vintsiga ümber paigutama; laiemalt ka otsi jõuga sisse tõmbama.' },
-    hoist: { name: 'heiskama', alt: ['üles tõmbama'], accept: ['heiskamine'], desc: 'Purje või lippu falli abil masti tippu viima.' },
+    hoist: { name: 'heiskama', alt: ['üles tõmbama'], accept: ['heiskamine'], desc: 'Purje või lippu valli abil masti tippu viima.' },
     bunker: { name: 'punkerdama', alt: ['kütust võtma'], accept: ['punkerdamine'], desc: 'Laeva või paadi kütusepaaki täitma, näiteks sadama tankla juures.' },
     anchorchain: { name: 'ankrukett', accept: ['kett'], desc: 'Metall-lülidest rida, mis ühendab põhjas oleva ankru paadiga.' },
     fluke: { name: 'ankrukäpp', accept: ['käpp'], desc: 'Ankru terav laba, mis kaevub merepõhja.' },
