@@ -118,9 +118,10 @@ Google, Apple or a link sent by email) and keep their progress across devices:
          allow read: if true;
          allow delete: if request.auth != null && request.auth.uid == uid;
          allow create, update: if request.auth != null && request.auth.uid == uid
-           && request.resource.data.keys().hasOnly(['xp', 'updated'])
+           && request.resource.data.keys().hasOnly(['xp', 'updated', 'learn'])
            && request.resource.data.xp is int
-           && request.resource.data.xp >= 0 && request.resource.data.xp < 1000000;
+           && request.resource.data.xp >= 0 && request.resource.data.xp < 1000000
+           && (!('learn' in request.resource.data) || (request.resource.data.learn is string && request.resource.data.learn.size() <= 8));
        }
 
        // party quiz: anyone can watch a game; only its host changes it (the big
@@ -186,7 +187,7 @@ Firestore (`users/<id>`) that is merged with the device's progress, keeping
 the better result for every term. The Firebase code is a separate file
 (`sync.js`) that is only downloaded when a player signs in or has earned XP.
 
-Every player with XP gets an anonymous score (`scores/<id>`, XP only) for the
+Every player with XP gets an anonymous score (`scores/<id>`: XP and the language whose terms they learn) for the
 "TOP x %" tile. Players who have not signed in get an anonymous Firebase id
 for it (the **Anonymous** sign-in method, as for the party quiz); signing in
 later turns that id into the account, so the score carries on. If the player

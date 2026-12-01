@@ -30,7 +30,8 @@ export interface Cloud {
   load(uid: string): Promise<unknown>;
   save(uid: string, data: object): Promise<void>;
   /** The anonymous public score used for "TOP x %": XP only. */
-  saveScore(uid: string, xp: number): Promise<void>;
+  /** `learn`: the language whose terms the player learns (for the admin page's statistics) */
+  saveScore(uid: string, xp: number, learn: string): Promise<void>;
 }
 
 export type CloudFactory = (config: Record<string, string>) => Cloud;

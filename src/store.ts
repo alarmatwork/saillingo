@@ -1,6 +1,7 @@
 // Everything the game remembers lives in localStorage in the browser.
 import { LESSONS, START_OPEN, TOPICS, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import type { Item } from './session.ts';
+import { addToday } from './levels.ts';
 
 export interface TermProgress {
   /** 0 = new, 1 = seen, 2 = learned, 3+ = mastered (max 5) */
@@ -40,6 +41,10 @@ export interface State {
   xpBase?: number;
   streak: number;
   lastDay: string;
+  /** XP earned today on this device, for the daily goal */
+  today?: { day: string; xp: number };
+  /** daily goal in XP (see levels.ts) */
+  goal?: number;
   /** progress is kept separately for every learned language */
   progress: Record<string, Progress>;
 }
@@ -220,6 +225,7 @@ export function recordSession(s: State, items: Item[], now = new Date()): number
     s.lastDay = today;
   }
   s.xp += xp;
+  addToday(s, xp, now);
   saveState(s);
   return xp;
 }
@@ -246,6 +252,7 @@ export function recordTest(s: State, items: Item[], now = new Date()): number {
     s.lastDay = today;
   }
   s.xp += xp;
+  addToday(s, xp, now);
   saveState(s);
   return xp;
 }

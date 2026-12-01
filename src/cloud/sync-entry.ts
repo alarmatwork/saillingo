@@ -96,7 +96,9 @@ const factory: CloudFactory = (config) => {
     token: async () => (await auth.currentUser?.getIdToken()) ?? null,
     load: async (uid) => (await getDoc(ref(uid))).data() ?? null,
     save: (uid, data) => setDoc(ref(uid), data),
-    saveScore: (uid, xp) => setDoc(scoreRef(uid), { xp: Math.round(xp), updated: Date.now() }),
+    // with the language; if the published rules do not allow that field yet, without it
+    saveScore: (uid, xp, learn) => setDoc(scoreRef(uid), { xp: Math.round(xp), updated: Date.now(), learn })
+      .catch(() => setDoc(scoreRef(uid), { xp: Math.round(xp), updated: Date.now() })),
   };
 };
 

@@ -36,6 +36,7 @@ export function createAccount(getState: () => State, changed: () => void, askEma
   // in "TOP x %"; signing in later turns that id into the account (sync-entry.ts).
   let anonUid: string | null = null;
   let anonXp = -1; // the XP last saved for the anonymous id
+  let anonLearn = '';
   let anonStarting = false;
 
   const load = () =>
@@ -81,16 +82,18 @@ export function createAccount(getState: () => State, changed: () => void, askEma
       account.status = 'error';
     }
     // the score for "TOP x %" is a separate, optional extra: a failure here does not affect syncing
-    await cloud.saveScore(uid, getState().xp).catch(() => {});
+    await cloud.saveScore(uid, getState().xp, getState().learn).catch(() => {});
     changed();
   };
 
   const saveAnonScore = async () => {
     const xp = Math.round(getState().xp);
-    if (!cloud || !anonUid || account.user || xp <= 0 || xp === anonXp) return;
+    const learn = getState().learn;
+    if (!cloud || !anonUid || account.user || xp <= 0 || (xp === anonXp && learn === anonLearn)) return;
     try {
-      await cloud.saveScore(anonUid, xp);
+      await cloud.saveScore(anonUid, xp, learn);
       anonXp = xp;
+      anonLearn = learn;
     } catch { /* offline: tried again after the next change */ }
   };
 

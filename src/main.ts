@@ -17,6 +17,7 @@ import { sendMessage } from './cloud/messages.ts';
 import { liveAvailable, liveOnHome } from './live/backend.ts';
 import { createLive } from './live/ui.ts';
 import { createAdmin } from './adminView.ts';
+import { GOALS, RANKS, goalOf, levelOf, todayXp } from './levels.ts';
 import { MOVE_LIVE, moveLink, onOldAddress, takeMoved } from './move.ts';
 import { installWay, isStandalone, onInstallChange, onInstalled, promptInstall } from './install.ts';
 import { MASTERED, boxOf, currentStreak, defaultState, lessonStars, loadState, openTopic, practiceTerms, progressOf, recordSession, recordTest, saveState, unlockNext } from './store.ts';
@@ -256,12 +257,17 @@ function home({ toProgress = false } = {}) {
       h('div', null, h('b', null, `⚓ ${mastered}/${terms.length}`), h('small', null, t('mastered'))),
       rankTile()),
     rankDetails(),
+    levelCard(),
     account.available && !account.user && !st.account && !st.loginDismissed && h('div', { class: 'banner' },
       h('span', { class: 'bi' }, '☁️'),
       h('div', null, h('p', null, t('syncBanner')),
         h('div', { class: 'ba' }, button(t('signIn'), openSignIn, 'btn primary small'),
           button(t('notNow'), () => { st.loginDismissed = true; saveState(st); home(); }, 'btn link'))),
       ),
+    // the next unfinished lesson, one tap away
+    nextUp && h('button', { type: 'button', class: 'practice nextup', onclick: () => startLesson(nextUp) },
+      h('span', { class: 'pi' }, '▶'),
+      h('span', null, h('b', null, t('nextLesson')), h('small', null, `${LESSONS.indexOf(nextUp) + 1}. ${UI().lessons[nextUp.id]}`))),
     // practice and the party quiz side by side
     h('div', { class: 'duo' },
       h('button', { type: 'button', class: 'practice', disabled: !practice.length, onclick: startPractice },
@@ -280,6 +286,10 @@ function home({ toProgress = false } = {}) {
       h('label', { class: 'row' },
         h('span', null, h('b', null, t('typing')), h('small', null, t('typingDesc'))),
         h('span', { class: 'switch' }, h('input', { type: 'checkbox', checked: st.typing, onchange: () => { st.typing = !st.typing; st.typingSet = true; saveState(st); } }), h('span', null))),
+      h('label', { class: 'row' },
+        h('span', null, h('b', null, t('goal')), h('small', null, t('goalDesc'))),
+        h('select', { class: 'goalpick', onchange: (e: Event) => { st.goal = Number((e.target as HTMLSelectElement).value); saveState(st); home(); } },
+          GOALS.map((g, i) => h('option', { value: g, selected: g === goalOf(st) }, `${t((['goalRelaxed', 'goalNormal', 'goalKeen'] as const)[i])} · ${g} XP`)))),
       account.available && h('div', { class: 'row' },
         h('span', null, h('b', null, account.user || st.account ? t('signedInAs', { name: (account.user ?? st.account)!.name }) : t('account')),
           h('small', null, account.user
@@ -290,7 +300,7 @@ function home({ toProgress = false } = {}) {
           : button(t('signIn'), openSignIn, 'btn primary small')),
       button(t('reset'), () => {
         if (!confirm(t('resetConfirm'))) return;
-        st = { ...defaultState(st.ui), learn: st.learn, typing: st.typing, typingSet: st.typingSet, topics: st.topics, account: st.account, loginDismissed: st.loginDismissed, installDismissed: st.installDismissed };
+        st = { ...defaultState(st.ui), learn: st.learn, typing: st.typing, typingSet: st.typingSet, goal: st.goal, topics: st.topics, account: st.account, loginDismissed: st.loginDismissed, installDismissed: st.installDismissed };
         saveState(st);
         home();
       }, 'btn ghost danger')),
@@ -386,6 +396,35 @@ function rankTile() {
     onclick: () => { rankOpen = !rankOpen; home(); } },
     h('b', null, `🏆 ${r.top}%`),
     h('small', null, t('rankTop'), change > 0 && h('span', { class: 'up' }, ' ↑'), change < 0 && h('span', { class: 'down' }, ' ↓')));
+}
+
+const lvlName = (i: number) => t(`lvl${i}` as UiKey);
+let levelOpen = false;
+
+/** The sailing rank reached with XP and today's goal, each with a bar. */
+function levelCard() {
+  const lv = levelOf(st.xp);
+  const today = todayXp(st), goal = goalOf(st);
+  const done = today >= goal;
+  const rankPct = lv.to === null ? 100 : ((st.xp - lv.from) / (lv.to - lv.from)) * 100;
+  return h('div', { class: 'levelcard' },
+    // tapping the rank lists all ranks, with a note that they are only the game's
+    h('div', { class: 'lvrow rank', role: 'button', tabindex: 0, 'aria-expanded': String(levelOpen),
+      onclick: () => { levelOpen = !levelOpen; home(); },
+      onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); levelOpen = !levelOpen; home(); } } },
+      h('span', { class: 'lvbadge', 'aria-hidden': 'true' }, String(lv.i + 1)),
+      h('div', { class: 'lvtext' },
+        h('div', null, h('b', null, lvlName(lv.i)), h('small', null, lv.to === null ? t('lvlMax') : t('lvlTo', { rank: lvlName(lv.i + 1), xp: lv.to - st.xp }))),
+        h('div', { class: 'meter' }, h('i', { style: `width:${rankPct}%` })))),
+    levelOpen && h('div', { class: 'lvinfo' },
+      h('ol', null, RANKS.map((xp, i) => h('li', { class: i === lv.i ? 'now' : i < lv.i ? 'past' : '' },
+        h('span', { class: 'lvbadge small' }, String(i + 1)), h('b', null, lvlName(i)), h('small', null, `${xp} XP`)))),
+      h('p', null, `ℹ️ ${t('lvlNote')}`)),
+    h('div', { class: `lvrow goal${done ? ' done' : ''}` },
+      h('span', { class: 'lvbadge', 'aria-hidden': 'true' }, done ? '✓' : '🎯'),
+      h('div', { class: 'lvtext' },
+        h('div', null, h('b', null, t('today')), h('small', null, done ? `${today} XP · ${t('goalReached')}` : `${today} / ${goal} XP`)),
+        h('div', { class: 'meter' }, h('i', { style: `width:${Math.min(100, (today / goal) * 100)}%` })))));
 }
 
 /** Shown under the stats after tapping the ranking tile. */
@@ -969,6 +1008,8 @@ function results(sess: Session, lesson: Lesson | null, test = false) {
   const xp = test ? sess.items.reduce((n, it) => n + (it.mistakes ? 8 : 12), 0) : recordSession(st, sess.items);
   if (!test) track(lesson ? `lesson-done/${lesson.id}` : 'practice-done');
   const unlocked = lesson ? unlockNext(st, lesson.topic) : null;
+  const rankUp = levelOf(st.xp).i > levelOf(st.xp - xp).i ? levelOf(st.xp).i : null;
+  const goalNow = todayXp(st) >= goalOf(st) && todayXp(st) - xp < goalOf(st);
   const p = progressOf(st);
   const acc = sess.asked ? Math.round((sess.right / sess.asked) * 100) : 100;
   const nextUp = LESSONS.filter((l) => st.topics.includes(l.topic)).find((l) => lessonStars(p, l) === 0);
@@ -982,6 +1023,8 @@ function results(sess: Session, lesson: Lesson | null, test = false) {
     h('div', { class: 'trophy' }, lesson ? '🏆' : '🧭'),
     h('h1', null, test ? t('testPassed') : lesson ? t('lessonDone') : t('practiceDone')),
     lesson && h('div', { class: 'bigstars' }, stars(lessonStars(p, lesson))),
+    rankUp !== null && h('div', { class: 'quote unlock rankup' }, h('span', { class: 'lvbadge' }, String(rankUp + 1)), t('lvlUp', { rank: lvlName(rankUp) })),
+    goalNow && h('div', { class: 'quote unlock' }, `🎯 ${t('goalReached')}`),
     unlocked && h('div', { class: 'quote unlock' }, `🔓 ${t('topicUnlocked', { name: UI().topics[unlocked].name })}`),
     // every fourth finished lesson, a gentle reminder that support is possible
     supportEnabled() && lesson && LESSONS.filter((l) => lessonStars(p, l) > 0).length % 4 === 0 && supportCard(),
