@@ -577,3 +577,4 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .lvinfo p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
 .langtable th { text-align: left; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 .langtable td:not(:first-child), .langtable th:not(:first-child) { text-align: right; }
+.quote.big .finddesc { display: block; margin-top: 6px; font-size: 0.95rem; font-weight: 400; line-height: 1.35; color: var(--muted); }

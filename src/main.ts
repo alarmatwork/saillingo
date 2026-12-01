@@ -799,8 +799,10 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
       if (root.isConnected) done(e, result !== 'bad');
     };
     const also = term ? (LEARN().terms[term].alt ?? []).slice(0, 2) : [];
-    // other names for the same thing are worth a moment longer on screen
-    const wait = also.length ? AUTO_NEXT_MS + 1000 : AUTO_NEXT_MS;
+    // after naming a highlighted part, its description says what it is for (it would have given the answer away before)
+    const explain = Boolean(term) && (result === 'bad' || e.kind === 'pick');
+    // other names and a description are worth a moment longer on screen
+    const wait = AUTO_NEXT_MS + (also.length ? 1000 : 0) + (explain && result === 'ok' ? 2000 : 0);
     const next = button(t('next'), go, result === 'ok' ? 'btn primary auto' : 'btn primary');
     next.style.setProperty('--auto', `${wait}ms`);
     if (result === 'ok') timer = setTimeout(go, wait);
@@ -810,7 +812,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         term && (result !== 'ok' || bilingual() || also.length > 0) && h('div', { class: 'ans' },
           result === 'bad' && h('span', null, `${t('answerIs')} `), h('b', null, termName(term)), bilingual() && ` · ${termHint(term)}`),
         also.length > 0 && h('small', { class: 'also' }, `${t('alsoCalled')} ${also.join(', ')}`),
-        term && result === 'bad' && h('p', null, termDesc(term)),
+        explain && h('p', null, termDesc(term!)),
         term && result === 'bad' && lightList(term)),
       next);
     next.focus();
@@ -913,7 +915,12 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
           },
         });
         // the picture, the word to find, then what to do with it
-        body.replaceChildren(view.el, h('div', { class: `quote big${isSituation(e.term) ? ' rule' : ''}` }, termName(e.term)), h('h2', null, isSituation(e.term) ? t('qFindRule') : t('qFind')));
+        // the description helps to remember what the thing is for, not only what it looks like
+        const situation = isSituation(e.term);
+        body.replaceChildren(view.el,
+          h('div', { class: `quote big${situation ? ' rule' : ''}` }, termName(e.term),
+            !situation && h('small', { class: 'finddesc' }, linkWords(LEARN().terms[e.term].desc.split('\n')[0], LEARN(), t('wordExplained')))),
+          h('h2', null, situation ? t('qFindRule') : t('qFind')));
         noButton();
         break;
       }
