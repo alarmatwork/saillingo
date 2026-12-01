@@ -1,6 +1,6 @@
 // The admin page (#admin): simple numbers and bar charts for a chosen period.
 // English only: it is seen by the site's owner, not by players.
-import { byLanguage, loadScores, xpDistribution, type ScoreRow } from './admin.ts';
+import { XP_BINS, barPosition, byLanguage, loadScores, xpDistribution, type ScoreRow } from './admin.ts';
 import { LANGS } from './i18n/index.ts';
 import { RANKS } from './levels.ts';
 import { Forbidden, VisitsBlocked, VisitsRefused, deleteMessage, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
@@ -20,8 +20,11 @@ export interface AdminDeps {
 
 const PERIODS = [1, 7, 30, 90, 365];
 
+/** A reference line on a chart: `at` is a position in bars (1.5 = the middle of the second bar). */
+interface Mark { at: number; label: string; kind: 'median' | 'mean' }
+
 /** One measure over time: bars with the value on hover or tap, and the same figures as a table. */
-function barChart(title: string, data: Bucket[], weekly: boolean, now = Date.now()) {
+function barChart(title: string, data: Bucket[], weekly: boolean, now = Date.now(), marks: Mark[] = []) {
   const max = Math.max(1, ...data.map((b) => b.value));
   const total = data.reduce((n, b) => n + b.value, 0);
   const W = 320, H = 120, pad = 18, slot = W / data.length;
@@ -37,8 +40,8 @@ function barChart(title: string, data: Bucket[], weekly: boolean, now = Date.now
   data.forEach((b, i) => {
     const x = i * slot + (slot - bar) / 2, hgt = b.value ? Math.max(2, (b.value / max) * (H - 14)) : 0;
     // labels: first, last, and a few in between, so they never collide
-    const every = Math.ceil(data.length / 6);
-    if (i % every === 0 || i === data.length - 1) html += `<text x="${Math.min(W - 12, Math.max(12, i * slot + slot / 2))}" y="${H + 13}" class="lbl" text-anchor="middle">${i === data.length - 1 && i % every ? '' : b.label}</text>`;
+    const every = data.every((d) => d.axis) ? 1 : Math.ceil(data.length / 6);
+    if (i % every === 0 || i === data.length - 1) html += `<text x="${Math.min(W - 12, Math.max(12, i * slot + slot / 2))}" y="${H + 13}" class="lbl" text-anchor="middle">${i === data.length - 1 && i % every ? '' : b.axis ?? b.label}</text>`;
     html += `<rect x="${x}" y="${H - hgt}" width="${bar}" height="${hgt}" rx="${Math.min(3, bar / 2)}" class="bar" data-bar="${i}"/>`;
     if (numbers && b.value) html += `<text x="${i * slot + slot / 2}" y="${Math.max(18, H - hgt - 3)}" class="num" text-anchor="middle">${b.value}</text>`;
   });
@@ -50,6 +53,13 @@ function barChart(title: string, data: Bucket[], weekly: boolean, now = Date.now
     const x = Math.min(W - 1, (at + (now - data[at].start) / (end - data[at].start)) * slot);
     html += `<line x1="${x}" x2="${x}" y1="0" y2="${H}" class="now"><title>now</title></line>`;
   }
+  // reference lines (median, average), each labelled on its own row so the labels never overlap
+  marks.forEach((m, k) => {
+    const x = Math.min(W - 1, Math.max(1, m.at * slot));
+    const right = x > W * 0.6;
+    html += `<line x1="${x}" x2="${x}" y1="${12 + k * 12}" y2="${H}" class="mark ${m.kind}"/>`
+      + `<text x="${right ? x - 3 : x + 3}" y="${20 + k * 12}" class="marklbl ${m.kind}" text-anchor="${right ? 'end' : 'start'}">${m.label}</text>`;
+  });
   data.forEach((_, i) => { html += `<rect x="${i * slot}" y="0" width="${slot}" height="${H}" class="hit" data-i="${i}"/>`; });
   svg.innerHTML = html;
 
@@ -190,6 +200,10 @@ export function createAdmin(d: AdminDeps) {
     const xs = shown.map((s) => s.xp).sort((a, b) => a - b);
     const median = xs.length ? xs[Math.floor(xs.length / 2)] : 0;
     const mean = xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0;
+    const refs = (edges: readonly number[]): Mark[] => xs.length ? [
+      { at: barPosition(median, edges), label: `median ${median}`, kind: 'median' },
+      { at: barPosition(mean, edges), label: `average ${mean}`, kind: 'mean' },
+    ] : [];
     const rankNames = RANKS.map((_, i) => LANGS.en.ui[`lvl${i}` as keyof typeof LANGS.en.ui]);
     return [
       h('section', { class: 'settings' }, h('b', null, '🌍 Learners by term language'),
@@ -201,8 +215,8 @@ export function createAdmin(d: AdminDeps) {
         h('button', { type: 'button', class: code === langFilter ? 'on' : '', onclick: () => { langFilter = code; screen(); } },
           code === 'all' ? 'All' : code || '?'))),
       h('div', { class: 'stats' }, tile(shown.length, 'players'), tile(median, 'median XP'), tile(mean, 'average XP')),
-      barChart('Players by XP', xpDistribution(shown), false, -1),
-      barChart('Players by rank', xpDistribution(shown, RANKS, rankNames), false, -1),
+      barChart('Players by XP', xpDistribution(shown), false, -1, refs(XP_BINS)),
+      barChart('Players by rank (1–12)', xpDistribution(shown, RANKS, rankNames.map((n, i) => `${i + 1}. ${n} (${RANKS[i]}+ XP)`)), false, -1, refs(RANKS)),
     ];
   }
 

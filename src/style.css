@@ -578,3 +578,9 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .langtable th { text-align: left; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 .langtable td:not(:first-child), .langtable th:not(:first-child) { text-align: right; }
 .quote.big .finddesc { display: block; margin-top: 6px; font-size: 0.95rem; font-weight: 400; line-height: 1.35; color: var(--muted); }
+.admin .chart .mark { stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+.admin .chart .marklbl { font-size: 9px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.admin .chart line.median { stroke: var(--ok); }
+.admin .chart line.mean { stroke: #e9772e; }
+.admin .chart text.median { fill: var(--ok); }
+.admin .chart text.mean { fill: #e9772e; }

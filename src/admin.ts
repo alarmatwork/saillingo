@@ -12,7 +12,8 @@ export interface UserRow { created: number; updated: number; xp: number }
 /** one player's score (signed in or anonymous); `learn` is '' for scores saved before it was recorded */
 export interface ScoreRow { xp: number; learn: string; updated: number }
 export interface GameRow { code: string; created: number; started: boolean; players: number }
-export interface Bucket { start: number; label: string; value: number }
+/** `axis`: a shorter label under the bar, when `label` is too long for it */
+export interface Bucket { start: number; label: string; value: number; axis?: string }
 export interface MessageRow { id: string; kind: string; text: string; name: string; contact: string; lang: string; url: string; context: string; at: number }
 
 const DAY = 86_400_000;
@@ -55,13 +56,21 @@ export const XP_BINS = [0, 25, 50, 100, 200, 300, 500, 700, 1000, 1500, 3000, 60
 
 /** Players per XP range, as chart bars (`start` is the range's index, not a time). */
 export function xpDistribution(scores: { xp: number }[], edges: readonly number[] = XP_BINS, names?: string[]): Bucket[] {
-  const bars = edges.map((from, i) => ({ start: i, label: names?.[i] ?? (edges[i + 1] === undefined ? `${from}+` : `${from}–${edges[i + 1] - 1}`), value: 0 }));
+  const bars: Bucket[] = edges.map((from, i) => ({ start: i, label: names?.[i] ?? (edges[i + 1] === undefined ? `${from}+` : `${from}–${edges[i + 1] - 1}`), value: 0, axis: names ? String(i + 1) : undefined }));
   for (const s of scores) {
     let i = 0;
     while (i + 1 < edges.length && s.xp >= edges[i + 1]) i++;
     bars[i].value++;
   }
   return bars;
+}
+
+/** Where an XP value falls on a chart with these ranges, in bars (the last, open range is drawn as wide as its start). */
+export function barPosition(xp: number, edges: readonly number[]): number {
+  let i = 0;
+  while (i + 1 < edges.length && xp >= edges[i + 1]) i++;
+  const width = (edges[i + 1] ?? edges[i] * 2) - edges[i] || 1;
+  return i + Math.min(1, (xp - edges[i]) / width);
 }
 
 /** Players per learned language: all of them, and those active since `since`; most first. */

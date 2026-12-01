@@ -31,3 +31,12 @@ test('admin: players are counted per XP range and per language', async () => {
   const langs = byLanguage([{ xp: 10, learn: 'et', updated: 5 }, { xp: 30, learn: 'et', updated: 1 }, { xp: 7, learn: '', updated: 9 }], 4);
   assert.deepEqual(langs[0], { learn: 'et', all: 2, active: 1, median: 30 });
 });
+
+test('admin: a value is placed inside its XP range on the chart', async () => {
+  const { barPosition } = await import('../src/admin.ts');
+  assert.equal(barPosition(0, [0, 100, 300]), 0);
+  assert.equal(barPosition(50, [0, 100, 300]), 0.5);
+  assert.equal(barPosition(200, [0, 100, 300]), 1.5);
+  assert.equal(barPosition(450, [0, 100, 300]), 2.5);
+  assert.equal(barPosition(5000, [0, 100, 300]), 3);
+});
