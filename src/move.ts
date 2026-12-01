@@ -6,8 +6,8 @@
 import { cloudData, mergeCloud, type State } from './store.ts';
 
 export const NEW_HOME = 'https://saillingo.com/';
-/** set to true once saillingo.com serves the app */
-export const MOVE_LIVE = false;
+/** set to true once saillingo.com serves the app (and is an authorized sign-in domain in Firebase) */
+export const MOVE_LIVE = true;
 
 /** this page was opened at the old github.io address */
 export const onOldAddress = () => location.hostname.endsWith('github.io');

@@ -33,6 +33,19 @@
   <body>
     <div id="app"></div>
     <noscript>This game needs JavaScript.</noscript>
+    <script>
+      // New visitors to the old address (alarmatwork.github.io/saillingo) go straight to saillingo.com,
+      // keeping ?lang=… and the #link. Players with progress saved here, and apps installed from
+      // here, stay: the app offers them a move with their progress instead (src/move.ts).
+      (function () {
+        try {
+          if (!/github\.io$/.test(location.hostname)) return;
+          if (localStorage.getItem('sailboatparts.v1') !== null) return;
+          if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
+          location.replace('https://saillingo.com/' + location.search + location.hash);
+        } catch (e) { /* storage blocked: stay here */ }
+      })();
+    </script>
     <script src="app.js"></script>
   </body>
 </html>
