@@ -4,7 +4,7 @@ import { createAccount } from './cloud/account.ts';
 import { PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
 import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isSituation, sceneOf, sceneOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
-import { FALLBACK, LANGS, LANG_LIST, detectLang } from './i18n/index.ts';
+import { FALLBACK, LANGS, LANG_LIST, detectLang, langFromLink } from './i18n/index.ts';
 import type { UiKey } from './i18n/types.ts';
 import { SCENES } from './scenes/index.ts';
 import { sceneView, type SceneHandle } from './sceneView.ts';
@@ -20,13 +20,15 @@ import { createAdmin } from './adminView.ts';
 import { GOALS, RANKS, goalOf, levelOf, todayXp } from './levels.ts';
 import { MOVE_LIVE, moveLink, onOldAddress, takeMoved } from './move.ts';
 import { installWay, isStandalone, onInstallChange, onInstalled, promptInstall } from './install.ts';
-import { MASTERED, boxOf, currentStreak, defaultState, lessonStars, loadState, openTopic, practiceTerms, progressOf, recordSession, recordTest, saveState, unlockNext } from './store.ts';
+import { MASTERED, boxOf, currentStreak, defaultState, lessonStars, loadState, openTopic, practiceTerms, progressOf, recordSession, recordTest, saveState, unlockNext , hasSavedState } from './store.ts';
 
 /** how long a correct answer stays on screen before the next exercise appears */
 const AUTO_NEXT_MS = 1200;
 
 const app = document.getElementById('app')!;
-let st = loadState(detectLang(navigator.languages ?? [navigator.language]));
+// a link such as saillingo.com/?lang=en (or ?en) opens a first visit in that language;
+// someone who has played before keeps their own choice
+let st = loadState((!hasSavedState() && langFromLink(location.search)) || detectLang(navigator.languages ?? [navigator.language]));
 // Typing on a phone keyboard is slow, so typing exercises start switched off on
 // touch devices. Once the player flips the switch, their choice is remembered.
 if (!st.typingSet) st.typing = !matchMedia('(pointer: coarse)').matches;

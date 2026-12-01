@@ -31,3 +31,13 @@ test('progress carried in the move link arrives on the new address', () => {
   assert.equal(takeMoved(defaultState('en'), '#explore=rig', () => true), null);
   assert.equal(takeMoved(defaultState('en'), '#move=!!', () => true), null);
 });
+
+test('a link names its language as ?lang=en or the short ?en', async () => {
+  const { langFromLink } = await import('../src/i18n/index.ts');
+  assert.equal(langFromLink('?lang=en'), 'en');
+  assert.equal(langFromLink('?en'), 'en');
+  assert.equal(langFromLink('?fi&utm_source=fb'), 'fi');
+  assert.equal(langFromLink('?fbclid=abc&en'), 'en');
+  assert.equal(langFromLink('?lang=xx'), null);
+  assert.equal(langFromLink(''), null);
+});

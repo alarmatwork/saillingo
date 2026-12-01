@@ -211,6 +211,12 @@ would stop updating. With the Worker, both addresses work and update together.
 5. Set `MOVE_LIVE` in `src/move.ts` to `true`: the old address then offers to move to
    saillingo.com, carrying the progress in the link (installed apps are not asked).
 
+Links in another language: `https://saillingo.com/?lang=en` (or the short `?en`, also `fi`)
+open a first visit in that language, and the Worker swaps the link preview (title, text and
+`share-en.png` / `share-fi.png`) so Facebook and others show it in that language. The
+pictures are drawn by `scripts/share-image.mjs`. After changing `cloudflare/worker.js`,
+paste it into the Worker in Cloudflare and deploy.
+
 ## Supporters and partners
 
 Support links, partners, the thank-you list and partners' banners are set in

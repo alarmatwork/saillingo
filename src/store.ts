@@ -59,6 +59,15 @@ export function defaultState(lang: string): State {
   return { v: 1, ui: lang, learn: lang, typing: true, topics: TOPICS.slice(0, START_OPEN).map((t) => t.id), openV: 2, xp: 0, streak: 0, lastDay: '', progress: {} };
 }
 
+/** true once this browser has saved a game (so a language was already chosen or detected) */
+export function hasSavedState(): boolean {
+  try {
+    return localStorage.getItem(KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function loadState(lang: string): State {
   const base = defaultState(lang);
   try {

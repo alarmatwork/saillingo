@@ -1,11 +1,11 @@
-// Draws public/share.png, the link preview picture for Facebook and others.
+// Draws the link preview pictures for Facebook and others: public/share.png (Estonian)
+// and share-en.png, share-fi.png (used by cloudflare/worker.js for ?lang=en / ?lang=fi).
 // Needs puppeteer (not a project dependency):
-//   npm i --no-save puppeteer && node --experimental-strip-types scripts/share-image.mjs
+//   npm i --no-save puppeteer && npm run build && node --experimental-strip-types scripts/share-image.mjs
 import puppeteer from 'puppeteer';
 import { readFileSync } from 'node:fs';
 import { SCENES } from '../src/scenes/index.ts';
 
-const out = new URL('../public/share.png', import.meta.url).pathname;
 // the app's own styles, so the boat looks as in the app (run npm run build first)
 const css = readFileSync(new URL('../dist/app.css', import.meta.url), 'utf8');
 const sc = SCENES.profile;
@@ -22,20 +22,29 @@ const LANGS = [['et', 'Eesti'], ['en', 'English'], ['fi', 'Suomi']];
 const flag = (code) => `<span style="display:inline-flex;width:44px;height:28px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 2px #fff8">${FLAG[code].replace('<svg ', '<svg width="44" height="28" preserveAspectRatio="none" ')}</span>`;
 const langs = LANGS.map(([c, n]) => `<span style="display:inline-flex;align-items:center;gap:12px">${flag(c)}${n}</span>`).join('');
 
-const html = `<style>${css}</style><body style="margin:0;width:1200px;height:630px;display:flex;align-items:center;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#2b83c9,#0b4f8a 55%,#0a2f57)">
+const TEXT = {
+  et: { file: 'share.png', title: 'Õpi purjetamise keelt', sub: 'Paadi osad, varustus, tuled ja reeglid<br>piltide ja lühikeste harjutustega', free: 'Tasuta', party: 'Seltskonnamäng' },
+  en: { file: 'share-en.png', title: 'Learn the language of sailing', size: 40, sub: 'Boat parts, gear, lights and rules<br>with pictures and short exercises', free: 'Free', party: 'Party quiz' },
+  fi: { file: 'share-fi.png', title: 'Opi purjehduksen kieli', sub: 'Veneen osat, varusteet, valot ja säännöt<br>kuvien ja lyhyiden harjoitusten avulla', free: 'Ilmainen', party: 'Tietovisa' },
+};
+const page = (x) => `<style>${css}</style><body style="margin:0;width:1200px;height:630px;display:flex;align-items:center;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#2b83c9,#0b4f8a 55%,#0a2f57)">
 <div style="flex:1;padding:0 20px 0 70px">
   <div style="display:flex;align-items:center;gap:26px">${LOGO}<div style="font-size:104px;font-weight:900;letter-spacing:-2px">SailLingo</div></div>
-  <div style="font-size:46px;font-weight:800;margin-top:30px;line-height:1.15">Õpi purjetamise keelt</div>
-  <div style="font-size:30px;margin-top:12px;opacity:.92;line-height:1.3">Paadi osad, varustus, tuled ja reeglid<br>piltide ja lühikeste harjutustega</div>
+  <div style="font-size:${x.size ?? 46}px;font-weight:800;margin-top:30px;line-height:1.15;white-space:nowrap">${x.title}</div>
+  <div style="font-size:30px;margin-top:12px;opacity:.92;line-height:1.3">${x.sub}</div>
   <div style="display:flex;gap:28px;margin-top:28px;font-size:27px;font-weight:700">${langs}</div>
   <div style="display:flex;gap:12px;margin-top:24px;font-size:25px;font-weight:700;flex-wrap:wrap">
-    <span style="background:#ffd166;color:#12263a;border-radius:99px;padding:8px 20px">Tasuta</span>
-    <span style="background:#ffffff26;border-radius:99px;padding:8px 20px">🎉 Seltskonnamäng</span>
+    <span style="background:#ffd166;color:#12263a;border-radius:99px;padding:8px 20px">${x.free}</span>
+    <span style="background:#ffffff26;border-radius:99px;padding:8px 20px">🎉 ${x.party}</span>
   </div>
 </div>
 <div style="width:470px;margin-right:60px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 6px #fff5,0 20px 60px #0008;line-height:0;transform:rotate(2deg)">
   <svg class="scene" viewBox="0 0 ${w} ${hgt}" width="470" style="display:block">${sc.art}</svg></div></body>`;
 const b = await puppeteer.launch({ args: ['--no-sandbox'] });
 const p = await b.newPage(); await p.setViewport({ width: 1200, height: 630 });
-await p.setContent(html); await p.screenshot({ path: out }); await b.close();
-console.log('wrote', out);
+for (const x of Object.values(TEXT)) {
+  const out = new URL(`../public/${x.file}`, import.meta.url).pathname;
+  await p.setContent(page(x)); await p.screenshot({ path: out });
+  console.log('wrote', out);
+}
+await b.close();

@@ -21,3 +21,12 @@ export function detectLang(preferred: readonly string[]): string {
   }
   return FALLBACK.code;
 }
+
+/** The language a shared link asks for: ?lang=en, or the short form ?en. */
+export function langFromLink(search: string): string | null {
+  const q = new URLSearchParams(search);
+  const named = q.get('lang');
+  if (named) return LANGS[named] ? named : null;
+  for (const key of q.keys()) if (LANGS[key]) return key;
+  return null;
+}
