@@ -136,7 +136,12 @@ function learnDesc(id: TermId) {
 const explained = (text: string) => linkWords(text, UI(), t('wordExplained'));
 
 let onKey: ((e: KeyboardEvent) => void) | null = null;
-document.addEventListener('keydown', (e) => onKey?.(e));
+// the screen's keys (Enter = check / continue, 1-9 = pick an answer) never act while someone
+// is typing in a text box, e.g. a problem report opened in the middle of a lesson
+document.addEventListener('keydown', (e) => {
+  if ((e.target as Element | null)?.closest?.('textarea, .reportlayer')) return;
+  onKey?.(e);
+});
 
 function show(screen: HTMLElement, keys: typeof onKey = null) {
   onKey = keys;

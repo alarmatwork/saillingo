@@ -646,3 +646,4 @@ textarea.answer { resize: vertical; font-family: inherit; }
   .fixcol .colname { display: block; }
   .fixact { justify-items: start; }
 }
+.msg p, .fixcomment { white-space: pre-wrap; }
