@@ -428,7 +428,7 @@ export const et: LanguagePack = {
     nogo: { name: 'vastutuul', accept: ['vastutuules', 'vastutuult', 'vöör vastu tuult', 'vastutuuletsoon'], desc: 'Sektor otse tuule suunas, kus purjed ainult laperdavad ja paat purjetada ei saa.' },
     closehauled: { name: 'tihttuul', accept: ['tihttuulekurss', 'loovimiskurss'], desc: 'Purjetamine nii teravalt tuule poole, kui paat suudab; purjed on tugevalt sisse tõmmatud.' },
     beamreach: { name: 'külgtuul', alt: ['pooltuul'], accept: ['küljetuul'], desc: 'Purjetamine nii, et tuul puhub otse paadi kõrvalt.' },
-    broadreach: { name: 'bakstaaktuul', alt: ['pakstaaktuul', 'paktaaktuul'], accept: ['bakstaak', 'pakstaak'], desc: 'Purjetamine nii, et tuul puhub põiki selja tagant.' },
+    broadreach: { name: 'paakstaaktuul', alt: ['pakstaaktuul', 'paktaaktuul'], accept: ['paakstaak', 'pakstaak'], desc: 'Purjetamine nii, et tuul puhub põiki selja tagant.' },
     running: { name: 'taganttuul', alt: ['täistuul', 'pärituul'], accept: ['allatuul'], desc: 'Purjetamine nii, et tuul puhub otse ahtrist; purjed on täiesti välja lastud.' },
     tacking: { name: 'pautimine', alt: ['paut'], desc: 'Pööre, kus vöör läheb läbi tuule ja purjed vahetavad poolt.' },
     gybing: { name: 'halssimine', alt: ['halss'], desc: 'Pööre, kus ahter läheb läbi tuule ja purjed vahetavad poolt.' },
@@ -460,7 +460,7 @@ export const et: LanguagePack = {
     spinsheet: { name: 'spinnakersoot', accept: ['spinnakerisoot', 'spinnisoot', 'spinnakeri soot'], desc: '[Ots], millega trimmitakse suure taganttuulepurje vaba, alltuulepoolset nurka.' },
     masthead: { name: 'mastitopp', alt: ['topp'], accept: ['mastitipp'], desc: 'Masti kõige ülemine ots.' },
     windindicator: { name: 'tuulelipp', alt: ['tuulenäitur'], accept: ['windex', 'tuulenäitaja'], desc: 'Väike nool topis, mis näitab, kust tuul puhub.' },
-    runningbackstays: { name: 'parduunid', alt: ['paktaagid', 'pakstaagid'], accept: ['parduun', 'bakstaagid', 'paktaak'], desc: 'Reguleeritav staagipaar masti ülaosast ahtri suunas; igal halsil pingutatakse pealtuulepoolne.' },
+    runningbackstays: { name: 'parduunid', alt: ['paakstaagid', 'pakstaagid', 'paktaagid'], accept: ['parduun', 'paakstaak', 'pakstaak', 'paktaak'], desc: 'Reguleeritav staagipaar masti ülaosast ahtri suunas; igal halsil pingutatakse pealtuulepoolne.' },
     boomend: { name: 'poominokk', accept: ['nokk', 'poomipea'], desc: 'Grootpurje all oleva peele tagumine ots, mastist kõige kaugemal.' },
 
     block: { name: 'plokk', desc: 'Ratas kestas, millest [ots] läbi jookseb ja suunda muudab.' },
