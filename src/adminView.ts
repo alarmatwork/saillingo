@@ -6,7 +6,7 @@ import { RANKS } from './levels.ts';
 import { Forbidden, VisitsBlocked, VisitsRefused, setMessageStatus, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
 import { shown } from './address.ts';
-import { parseFix } from './review.ts';
+import { parseFix, textAt } from './review.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
 export interface AdminDeps {
@@ -303,8 +303,18 @@ export function createAdmin(d: AdminDeps) {
         m.status === 'done' && ` · ✓ done ${m.doneAt ? new Date(m.doneAt).toLocaleDateString() : ''}`),
       (() => {
         const f = parseFix(m.context ?? '');
-        return f && h('div', { class: 'fixmsg' }, h('code', null, f.path),
-          h('p', null, h('del', null, f.current || '—')), h('p', null, h('ins', null, f.proposed || '—')));
+        if (!f) return null;
+        // what the app says now: shows whether the fix has been applied, and how
+        const now = textAt(f.path);
+        const same = (a: string | null, b: string) => (a ?? '').trim() === b.trim();
+        const state = now === null ? ['gone', 'no longer in the app']
+          : same(now, f.proposed) ? ['applied', '✓ applied as proposed']
+          : same(now, f.current) ? ['open', 'not changed yet']
+          : ['other', 'changed differently'];
+        return h('div', { class: 'fixmsg' }, h('code', null, f.path),
+          h('p', null, h('small', null, 'Was '), h('del', null, f.current || '—')),
+          h('p', null, h('small', null, 'Proposed '), h('ins', null, f.proposed || '—')),
+          h('p', { class: `fixnow ${state[0]}` }, h('small', null, 'Now in the app '), h('b', null, now ?? '—'), h('span', { class: 'fixstate' }, state[1])));
       })(),
       m.text && m.text !== '-' && m.text !== 'Suggested fix' && h('p', null, m.text),
       (m.name || m.contact) && h('p', { class: 'hint' }, [m.name, m.contact].filter(Boolean).join(' · ')),

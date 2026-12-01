@@ -615,3 +615,9 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .donelist > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .fixauthor { display: flex; align-items: center; gap: 6px; }
 .fixauthor select { max-width: 220px; }
+.fixmsg small { color: var(--muted); }
+.fixnow { border-left: 4px solid var(--line); padding-left: 8px; }
+.fixnow .fixstate { display: inline-block; margin-left: 8px; font-size: 0.78rem; font-weight: 700; border-radius: 99px; padding: 1px 8px; background: var(--bg); }
+.fixnow.applied { border-color: var(--ok); } .fixnow.applied .fixstate { color: var(--ok); }
+.fixnow.other { border-color: #e9772e; } .fixnow.other .fixstate { color: #b85a1d; }
+.fixnow.open .fixstate, .fixnow.gone .fixstate { color: var(--muted); }

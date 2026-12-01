@@ -31,6 +31,27 @@ export function parseFix(context: string): Fix | null {
 
 export const fixNote = (f: Fix) => `${FIX}${f.path}\ncurrent: ${f.current}\nproposed: ${f.proposed}`;
 
+/**
+ * The text that is in the app now at a fix's path, e.g. "sv.terms.bow.name" (name and other
+ * names joined with " · ", as on the review page); null when the path is unknown.
+ */
+export function textAt(path: string): string | null {
+  const [code, section, key, field] = path.split('.');
+  const p = LANGS[code];
+  if (!p) return null;
+  const join = (x?: { name: string; alt?: string[] }) => (x ? [x.name, ...(x.alt ?? [])].join(' · ') : null);
+  switch (section) {
+    case 'terms': { const t = p.terms[key as TermId]; return !t ? null : field === 'desc' ? t.desc : join(t); }
+    case 'words': { const w = p.words?.[key]; return !w ? null : field === 'desc' ? w.desc : join(w); }
+    case 'topics': { const t = p.topics[key as keyof typeof p.topics]; return !t ? null : field === 'desc' ? t.desc : t.name; }
+    case 'lessons': return p.lessons[key as keyof typeof p.lessons] ?? null;
+    case 'groups': return p.groups[key as keyof typeof p.groups] ?? null;
+    case 'lights': return p.lights[key as keyof typeof p.lights] ?? null;
+    case 'ui': return p.ui[key as keyof typeof p.ui] ?? null;
+    default: return null;
+  }
+}
+
 /** One reviewable text: where it is in the language pack, and how to read it from a pack. */
 interface Field { path: string; label: string; get(p: LanguagePack): string }
 

@@ -55,3 +55,10 @@ test('a suggested fix survives the trip through a message', async () => {
   assert.deepEqual(parseFix(fixNote(f)), f);
   assert.equal(parseFix('[bow]\nsomething else'), null);
 });
+
+test('the admin page reads the text that is in the app now', async () => {
+  const { textAt } = await import('../src/review.ts');
+  assert.equal(textAt('sv.terms.pulpit.name'), 'förpulpit · pulpit');
+  assert.equal(textAt('sv.topics.rightofway.name'), 'Vem väjer?');
+  assert.equal(textAt('xx.terms.bow.name'), null);
+});
