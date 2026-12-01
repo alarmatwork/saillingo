@@ -2,7 +2,7 @@ import type { LanguagePack } from './types.ts';
 
 export const enUi = {
   appTitle: 'SailLingo',
-  tagline: 'Learn the language of sailing: boat parts, gear and manoeuvres',
+  tagline: 'Learn the language of sailing: the boat and crew, knots, lights, sea marks and rules',
   iSpeak: 'I speak',
   iLearn: 'I learn the terms in',
   streak: 'day streak',

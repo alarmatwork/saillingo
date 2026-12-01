@@ -8,7 +8,7 @@ export const sv: LanguagePack = {
   name: 'Svenska',
   ui: {
     appTitle: 'SailLingo',
-    tagline: 'Lär dig seglingens språk: båtens delar, utrustning och manövrar',
+    tagline: 'Lär dig seglingens språk: båten och besättningen, knopar, ljus, sjömärken och regler',
     iSpeak: 'Jag talar',
     iLearn: 'Jag lär mig termerna på',
     streak: 'dagar i rad',

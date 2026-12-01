@@ -59,7 +59,7 @@ export const et: LanguagePack = {
   },
   ui: {
     appTitle: 'SailLingo',
-    tagline: 'Õpi purjetamise keelt: paadi osad, varustus ja manöövrid',
+    tagline: 'Õpi purjetamise keelt: paat ja meeskond, sõlmed, tuled, meremärgid ja reeglid',
     iSpeak: 'Ma räägin',
     iLearn: 'Õpin termineid keeles',
     streak: 'päeva järjest',

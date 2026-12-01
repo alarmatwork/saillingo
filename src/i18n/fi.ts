@@ -13,7 +13,7 @@ export const fi: LanguagePack = {
   name: 'Suomi',
   ui: {
     appTitle: 'SailLingo',
-    tagline: 'Opi purjehduksen kieli: veneen osat, varusteet ja liikkeet',
+    tagline: 'Opi purjehduksen kieli: vene ja miehistö, solmut, valot, merimerkit ja säännöt',
     iSpeak: 'Puhun',
     iLearn: 'Opettelen termit kielellä',
     streak: 'päivän putki',
