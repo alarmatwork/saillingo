@@ -23,6 +23,41 @@ const PERIODS = [1, 7, 30, 90, 365];
 /** A reference line on a chart: `at` is a position in bars (1.5 = the middle of the second bar). */
 interface Mark { at: number; label: string; kind: 'median' | 'mean' }
 
+/**
+ * Players per range as horizontal bars: one row per range, with its label on the left and
+ * the count after the bar, so long range labels stay readable. `marks` are drawn across the
+ * rows (e.g. the median at 2.4 = inside the third row).
+ */
+function rowChart(title: string, data: Bucket[], marks: Mark[] = []) {
+  const max = Math.max(1, ...data.map((b) => b.value));
+  const total = data.reduce((n, b) => n + b.value, 0);
+  const W = 320, row = 20, top = 4, labelW = 78, numW = 30, barW = W - labelW - numW;
+  const H = top + data.length * row + 4;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${title}: ${total} in total`);
+  let html = `<line x1="${labelW}" x2="${labelW}" y1="${top}" y2="${H - 4}" class="axis"/>`;
+  data.forEach((b, i) => {
+    const y = top + i * row, w = b.value ? Math.max(2, (b.value / max) * (barW - 6)) : 0;
+    html += `<text x="${labelW - 6}" y="${y + row / 2 + 3.5}" class="lbl" text-anchor="end">${b.label}</text>`;
+    html += `<rect x="${labelW}" y="${y + 3}" width="${w}" height="${row - 6}" rx="3" class="bar"/>`;
+    html += `<text x="${labelW + w + 4}" y="${y + row / 2 + 3.5}" class="num">${b.value || ''}</text>`;
+  });
+  // reference lines across the rows: the first label above its line, the second below, so they never meet
+  marks.forEach((m, k) => {
+    const y = Math.min(H - 4, top + m.at * row);
+    html += `<line x1="${labelW}" x2="${W}" y1="${y}" y2="${y}" class="mark ${m.kind}"/>`
+      + `<text x="${W - 2}" y="${k === 0 ? y - 3 : y + 10}" class="marklbl ${m.kind}" text-anchor="end">${m.label}</text>`;
+  });
+  svg.innerHTML = html;
+  return h('section', { class: 'settings chart' },
+    h('div', { class: 'charthead' }, h('b', null, title), h('span', null, String(total))),
+    h('div', { class: 'plot' }, svg),
+    h('details', null, h('summary', null, 'Table'),
+      h('table', null, data.filter((b) => b.value).map((b) => h('tr', null, h('td', null, b.label), h('td', null, String(b.value)))))));
+}
+
 /** One measure over time: bars with the value on hover or tap, and the same figures as a table. */
 function barChart(title: string, data: Bucket[], weekly: boolean, now = Date.now(), marks: Mark[] = []) {
   const max = Math.max(1, ...data.map((b) => b.value));
@@ -215,8 +250,8 @@ export function createAdmin(d: AdminDeps) {
         h('button', { type: 'button', class: code === langFilter ? 'on' : '', onclick: () => { langFilter = code; screen(); } },
           code === 'all' ? 'All' : code || '?'))),
       h('div', { class: 'stats' }, tile(shown.length, 'players'), tile(median, 'median XP'), tile(mean, 'average XP')),
-      barChart('Players by XP', xpDistribution(shown), false, -1, refs(XP_BINS)),
-      barChart('Players by rank (1–12)', xpDistribution(shown, RANKS, rankNames.map((n, i) => `${i + 1}. ${n} (${RANKS[i]}+ XP)`)), false, -1, refs(RANKS)),
+      rowChart('Players by XP', xpDistribution(shown).map((b) => ({ ...b, label: `${b.label} XP` })), refs(XP_BINS)),
+      barChart('Players by rank (1–12)', xpDistribution(shown, RANKS, rankNames.map((n, i) => `${i + 1}. ${n} (${RANKS[i]}+ XP)`)), false, -1),
     ];
   }
 
