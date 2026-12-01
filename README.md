@@ -99,8 +99,13 @@ Google, Apple or a link sent by email) and keep their progress across devices:
        // partner enquiries, suggested terms and problem reports: anyone may send one,
        // only admins read them (on #admin) and remove them once dealt with
        match /messages/{id} {
-         allow read, delete: if isAdmin();
-         allow update: if false;
+         allow read: if isAdmin();
+         allow delete: if false;
+         // "Done" on the admin page only changes the status (new <-> done); the message itself stays
+         allow update: if isAdmin()
+           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'doneAt'])
+           && request.resource.data.status in ['new', 'done']
+           && request.resource.data.doneAt is int;
          allow create: if request.resource.data.keys().hasOnly(['kind', 'text', 'name', 'contact', 'lang', 'at', 'url', 'context'])
            && request.resource.data.kind in ['partner', 'term', 'issue']
            && request.resource.data.get('url', '') is string && request.resource.data.get('url', '').size() <= 1000

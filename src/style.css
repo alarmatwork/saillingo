@@ -611,3 +611,5 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .reviewlayer .reportcard { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--card); border-radius: 18px; padding: 16px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.3); }
 .reviewlayer .reportcard label { display: grid; gap: 4px; }
 .reviewlayer .reportcard input { width: 100%; box-sizing: border-box; }
+.msg.done { opacity: 0.75; }
+.donelist > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }

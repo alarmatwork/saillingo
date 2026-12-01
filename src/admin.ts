@@ -14,7 +14,8 @@ export interface ScoreRow { xp: number; learn: string; updated: number }
 export interface GameRow { code: string; created: number; started: boolean; players: number }
 /** `axis`: a shorter label under the bar, when `label` is too long for it */
 export interface Bucket { start: number; label: string; value: number; axis?: string }
-export interface MessageRow { id: string; kind: string; text: string; name: string; contact: string; lang: string; url: string; context: string; at: number }
+/** `status`: 'new' until marked done on the admin page (messages sent before statuses existed have none: new) */
+export interface MessageRow { id: string; kind: string; text: string; name: string; contact: string; lang: string; url: string; context: string; at: number; status: 'new' | 'done'; doneAt: number }
 
 const DAY = 86_400_000;
 const docs = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG!.projectId}/databases/(default)/documents`;
@@ -107,16 +108,19 @@ export async function loadGames(token: string, since: number): Promise<GameRow[]
 /** Messages sent from the app (problem reports, suggested terms, partner enquiries), newest first. */
 export async function loadMessages(token: string): Promise<MessageRow[]> {
   const rows = (await call(`${docs()}:runQuery`, token, {
-    structuredQuery: { from: [{ collectionId: 'messages' }], orderBy: [{ field: { fieldPath: 'at' }, direction: 'DESCENDING' }], limit: 100 },
+    structuredQuery: { from: [{ collectionId: 'messages' }], orderBy: [{ field: { fieldPath: 'at' }, direction: 'DESCENDING' }], limit: 500 },
   })) as Row[];
   const str = (v?: Value) => v?.stringValue ?? '';
   return rows.filter((r) => r.document).map((r) => {
     const f = r.document!.fields ?? {};
-    return { id: r.document!.name.split('/').pop()!, kind: str(f.kind), text: str(f.text), name: str(f.name), contact: str(f.contact), lang: str(f.lang), url: str(f.url), context: str(f.context), at: num(f.at) };
+    return { id: r.document!.name.split('/').pop()!, kind: str(f.kind), text: str(f.text), name: str(f.name), contact: str(f.contact), lang: str(f.lang), url: str(f.url), context: str(f.context), at: num(f.at),
+      status: str(f.status) === 'done' ? 'done' : 'new', doneAt: num(f.doneAt) };
   });
 }
-/** Removes a message that has been dealt with. */
-export const deleteMessage = (token: string, id: string) => call(`${docs()}/messages/${id}`, token, undefined, 'DELETE');
+/** Marks a message done (or new again). Only the status changes: the message itself is kept. */
+export const setMessageStatus = (token: string, id: string, status: 'new' | 'done') =>
+  call(`${docs()}/messages/${id}?updateMask.fieldPaths=status&updateMask.fieldPaths=doneAt`, token,
+    { fields: { status: { stringValue: status }, doneAt: { integerValue: String(status === 'done' ? Date.now() : 0) } } }, 'PATCH');
 
 /** The GoatCounter API token, kept in a document only admins can read, so it follows the admin between devices. */
 export async function loadVisitToken(token: string): Promise<string> {

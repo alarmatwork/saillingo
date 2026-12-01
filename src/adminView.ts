@@ -3,7 +3,7 @@
 import { XP_BINS, barPosition, byLanguage, loadScores, xpDistribution, type ScoreRow } from './admin.ts';
 import { LANGS } from './i18n/index.ts';
 import { RANKS } from './levels.ts';
-import { Forbidden, VisitsBlocked, VisitsRefused, deleteMessage, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
+import { Forbidden, VisitsBlocked, VisitsRefused, setMessageStatus, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
 import { shown } from './address.ts';
 import { parseFix } from './review.ts';
@@ -261,9 +261,11 @@ export function createAdmin(d: AdminDeps) {
   /** Problem reports and other messages from players; "Done" removes one. */
   function messageList() {
     if (!messages) return h('section', { class: 'settings' }, h('b', null, '📨 Messages'),
-      h('p', { class: 'hint' }, 'Could not read the messages. Check that the Firestore rules let admins read them (messages: allow read, delete: if isAdmin()).'));
-    // suggested fixes from the review page (#review), as one list to hand over for applying
-    const fixes = messages.flatMap((m) => {
+      h('p', { class: 'hint' }, 'Could not read the messages. Check that the Firestore rules let admins read them (messages: allow read: if isAdmin()).'));
+    const fresh = messages.filter((m) => m.status === 'new');
+    const done = messages.filter((m) => m.status === 'done').sort((a, b) => b.doneAt - a.doneAt);
+    // suggested fixes from the review page (#review) that are still new, as one list to hand over for applying
+    const fixes = fresh.flatMap((m) => {
       const f = parseFix(m.context ?? '');
       return f ? [{ ...f, comment: m.text === 'Suggested fix' ? '' : m.text, name: m.name, at: new Date(m.at).toISOString(), id: m.id }] : [];
     });
@@ -275,34 +277,43 @@ export function createAdmin(d: AdminDeps) {
         d.toast('Could not copy. Open the fixes below instead.');
       }
     };
-    return h('section', { class: 'settings messages' }, h('b', null, `📨 Messages (${messages.length})`),
-      messages.length === 0 && h('p', { class: 'hint' }, 'No messages.'),
+    /** Done only changes the status (new -> done); the message is kept and can be reopened. */
+    const setStatus = async (m: MessageRow, status: 'new' | 'done') => {
+      const token = await d.token();
+      if (!token) return;
+      try {
+        await setMessageStatus(token, m.id, status);
+        m.status = status;
+        m.doneAt = status === 'done' ? Date.now() : 0;
+        screen();
+      } catch {
+        d.toast('Could not change the status. Check that the Firestore rules allow it (see the README), then try again.');
+      }
+    };
+    const card = (m: MessageRow) => h('div', { class: `msg${m.status === 'done' ? ' done' : ''}` },
+      h('small', null, `${KINDS[m.kind] ?? m.kind} · ${new Date(m.at).toLocaleString()} · ${m.lang}`,
+        m.status === 'done' && ` · ✓ done ${m.doneAt ? new Date(m.doneAt).toLocaleDateString() : ''}`),
+      (() => {
+        const f = parseFix(m.context ?? '');
+        return f && h('div', { class: 'fixmsg' }, h('code', null, f.path),
+          h('p', null, h('del', null, f.current || '—')), h('p', null, h('ins', null, f.proposed || '—')));
+      })(),
+      m.text && m.text !== '-' && m.text !== 'Suggested fix' && h('p', null, m.text),
+      (m.name || m.contact) && h('p', { class: 'hint' }, [m.name, m.contact].filter(Boolean).join(' · ')),
+      m.url && h('a', { href: m.url, target: '_blank', rel: 'noopener' }, shown(m.url)),
+      m.context && !parseFix(m.context) && h('details', null, h('summary', null, 'What was on screen'), h('pre', null, m.context)),
+      m.status === 'new'
+        ? h('button', { type: 'button', class: 'btn ghost small', onclick: () => setStatus(m, 'done') }, '✓ Done')
+        : h('button', { type: 'button', class: 'btn ghost small', onclick: () => setStatus(m, 'new') }, '↩ Mark as new'));
+    return h('section', { class: 'settings messages' }, h('b', null, `📨 Messages: ${fresh.length} new`),
+      fresh.length === 0 && h('p', { class: 'hint' }, 'No new messages.'),
       fixes.length > 0 && h('div', { class: 'fixbar' },
-        h('span', null, `✎ ${fixes.length} suggested fixes from the review page`),
-        h('button', { type: 'button', class: 'btn primary small', onclick: copyFixes }, '📋 Copy all fixes (JSON)')),
-      messages.map((m) => h('div', { class: 'msg' },
-        h('small', null, `${KINDS[m.kind] ?? m.kind} · ${new Date(m.at).toLocaleString()} · ${m.lang}`),
-        (() => {
-          const f = parseFix(m.context ?? '');
-          return f && h('div', { class: 'fixmsg' }, h('code', null, f.path),
-            h('p', null, h('del', null, f.current || '—')), h('p', null, h('ins', null, f.proposed || '—')));
-        })(),
-        m.text && m.text !== '-' && m.text !== 'Suggested fix' && h('p', null, m.text),
-        (m.name || m.contact) && h('p', { class: 'hint' }, [m.name, m.contact].filter(Boolean).join(' · ')),
-        m.url && h('a', { href: m.url, target: '_blank', rel: 'noopener' }, shown(m.url)),
-        m.context && !parseFix(m.context) && h('details', null, h('summary', null, 'What was on screen'), h('pre', null, m.context)),
-        h('button', { type: 'button', class: 'btn ghost small', onclick: async () => {
-          const token = await d.token();
-          if (!token) return;
-          try {
-            await deleteMessage(token, m.id);
-            messages = messages!.filter((x) => x.id !== m.id);
-            screen();
-          } catch {
-            d.toast('Could not remove it. Try again.');
-          }
-        } }, '✓ Done'))));
+        h('span', null, `✎ ${fixes.length} new suggested fixes from the review page`),
+        h('button', { type: 'button', class: 'btn primary small', onclick: copyFixes }, '📋 Copy new fixes (JSON)')),
+      fresh.map(card),
+      done.length > 0 && h('details', { class: 'donelist' }, h('summary', null, `✓ Done (${done.length})`), done.map(card)));
   }
+
 
   const BLOCKED = 'This browser blocked the connection to GoatCounter, so the token could not be checked. Tracker blocking does this (Safari\'s Advanced Tracking Protection, Brave, Firefox, ad blockers). Turn it off for this page or open #admin in another browser.';
 
