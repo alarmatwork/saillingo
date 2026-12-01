@@ -433,9 +433,10 @@ function levelCard() {
 function rankDetails() {
   const r = st.rank;
   if (!rankOpen || !r || r.players < MIN_PLAYERS) return null;
-  const standing = (top: number, next: number | null | undefined) => [
-    h('span', { class: 'para' }, t('rankPlace', { top })),
-    h('span', { class: 'para' }, next === null || next === undefined ? t('rankFirst') : t('rankNext', { xp: next - r.xp + 1 }))];
+  // first place: just say so; with few players "top 15 %" next to "the most XP" reads as a contradiction
+  const standing = (top: number, next: number | null | undefined) => next === null || next === undefined
+    ? [h('span', { class: 'para' }, t('rankFirst'))]
+    : [h('span', { class: 'para' }, t('rankPlace', { top })), h('span', { class: 'para' }, t('rankNext', { xp: next - r.xp + 1 }))];
   // the same among the players who learn the terms in the same language (only once enough of them have a score)
   const lang = r.lang && r.lang.code === st.learn ? r.lang : null;
   return h('div', { class: 'quote rankdetails' },
