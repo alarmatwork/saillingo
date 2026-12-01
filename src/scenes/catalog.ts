@@ -23,7 +23,20 @@ export function catalog(id: SceneId, bg: string, items: [TermId, string][], card
       return `<g transform="translate(${x} ${y})"><rect width="${cw}" height="${ch}" rx="20" fill="${card}" stroke="#c9d6e2" stroke-width="2"/><rect class="t-${term} zone" width="${cw}" height="${ch}" rx="20"/>${art}<rect class="cardhit" data-term="${term}" width="${cw}" height="${ch}" rx="20" fill="transparent"/></g>`;
     })
     .join('');
-  return { id, size: [800, 740], art: `${defs}<rect width="800" height="740" fill="${bg}"/>${cards}`, spots };
+  const shuffled = () => catalog(id, bg, mixed(items), card, defs, layout);
+  return { id, size: [800, 740], art: `${defs}<rect width="800" height="740" fill="${bg}"/>${cards}`, spots, shuffled };
+}
+
+/** A random order that moves at least one card (with two or more cards). */
+export function mixed<T>(items: readonly T[], rng: () => number = Math.random): T[] {
+  for (let tries = 0; ; tries++) {
+    const a = [...items];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.length < 2 || tries > 20 || a.some((x, i) => x !== items[i])) return a;
+  }
 }
 
 const ROPE = '#e3c074';

@@ -5,6 +5,7 @@ import { h } from '../dom.ts';
 import { FALLBACK, LANGS, LANG_LIST } from '../i18n/index.ts';
 import { plain, type UiKey } from '../i18n/types.ts';
 import { SCENES } from '../scenes/index.ts';
+import type { Scene } from '../scenes/types.ts';
 import { sceneView } from '../sceneView.ts';
 import { situationView } from '../situationView.ts';
 import { loadLive, type LiveBackend } from './backend.ts';
@@ -133,6 +134,13 @@ export function createLive(d: LiveDeps) {
     return q.kind === 'define' ? [prompt, media] : [media, prompt];
   }
   /** The question as shown on every device: what is asked, and the picture or description. */
+  // card pictures in a new order per question, kept while the question is redrawn (answer, reveal)
+  const mixedScenes = new Map<TermId, Scene>();
+  const mixedScene = (term: TermId): Scene => {
+    let sc = mixedScenes.get(term);
+    if (!sc) { const base = SCENES[sceneOf(term)]; mixedScenes.set(term, (sc = base.shuffled?.() ?? base)); }
+    return sc;
+  };
   function questionParts(q: Question, t: ReturnType<typeof text>, descLang: string) {
     const situation = isSituation(q.term);
     if (q.kind === 'define') {
@@ -141,7 +149,7 @@ export function createLive(d: LiveDeps) {
     }
     const media = situation
       ? situationView(q.term).el
-      : sceneView(SCENES[sceneOf(q.term)], { highlight: [q.term], detail: q.term, pins: [{ id: q.term, state: 'target' }] }).el;
+      : sceneView(mixedScene(q.term), { highlight: [q.term], detail: q.term, pins: [{ id: q.term, state: 'target' }] }).el;
     return { prompt: situation ? t('qRule') : t('qPick'), media };
   }
 

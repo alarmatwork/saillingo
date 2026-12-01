@@ -13,4 +13,6 @@ export interface Scene {
   size: [number, number];
   art: string;
   spots: Partial<Record<TermId, [number, number]>>;
+  /** card pictures only: the same cards in a new random order, so a quiz can't be answered by position */
+  shuffled?: () => Scene;
 }

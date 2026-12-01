@@ -820,15 +820,18 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
     return { el, reveal };
   };
 
-  const picture = (term: TermId, highlighted: boolean): SceneHandle =>
-    sceneView(SCENES[sceneOf(term)], highlighted ? { highlight: [term], detail: term, pins: [{ id: term, state: 'target' }] } : {});
+  // in questions the cards of a card picture come in a new order each time,
+  // so the answer is remembered by what is on the card, not by where it sits
+  const quizScene = (term: TermId) => { const sc = SCENES[sceneOf(term)]; return sc.shuffled?.() ?? sc; };
+  const picture = (term: TermId, highlighted: boolean, mix = true): SceneHandle =>
+    sceneView(mix ? quizScene(term) : SCENES[sceneOf(term)], highlighted ? { highlight: [term], detail: term, pins: [{ id: term, state: 'target' }] } : {});
 
   function render(e: Exercise) {
     options = [];
     body.className = `ex ${e.kind}`;
     switch (e.kind) {
       case 'intro': {
-        body.replaceChildren(isSituation(e.term) ? situationView(e.term, { mark: true }).el : picture(e.term, true).el, termCard(e.term, t('newTerm')));
+        body.replaceChildren(isSituation(e.term) ? situationView(e.term, { mark: true }).el : picture(e.term, true, false).el, termCard(e.term, t('newTerm')));
         foot.className = 'foot';
         const b = button(t('gotIt'), () => done(e, true));
         foot.replaceChildren(b);
@@ -857,7 +860,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
       }
       case 'find': {
         let locked = false;
-        const view = sceneView(SCENES[sceneOf(e.term)], {
+        const view = sceneView(quizScene(e.term), {
           pins: e.pins.map((id) => ({ id })),
           onPin: (id) => {
             if (locked) return;
