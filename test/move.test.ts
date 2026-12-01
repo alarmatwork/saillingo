@@ -69,3 +69,11 @@ test('word diff shows what a fix changes', async () => {
   assert.deepEqual(d.filter((p) => p.op !== 'same'), [{ text: 'stänger', op: 'del' }, { text: 'avslutar', op: 'ins' }]);
   assert.equal(d.filter((p) => p.op !== 'ins').map((p) => p.text).join(''), 'Den plana ytan som stänger skrovet.');
 });
+
+test('a fix whose name was applied with the old name kept counts as applied', async () => {
+  const { fixState } = await import('../src/review.ts');
+  const f = { path: 'sv.terms.pulpit.name', current: 'pulpit', proposed: 'förpulpit' };
+  assert.deepEqual(fixState(f, 'förpulpit · pulpit'), { state: 'applied', label: '✓ applied, other names: pulpit' });
+  assert.equal(fixState(f, 'pulpit').state, 'open');
+  assert.equal(fixState({ path: 'sv.terms.transom.desc', current: 'a', proposed: 'b' }, 'c').state, 'other');
+});

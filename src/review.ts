@@ -52,6 +52,28 @@ export function textAt(path: string): string | null {
   }
 }
 
+/**
+ * How a fix stands against the app's text now: applied as proposed, applied with other
+ * names added or dropped (name fields show "name · other names"), not changed yet, or
+ * changed some other way.
+ */
+export function fixState(f: Fix, now: string | null): { state: 'gone' | 'applied' | 'open' | 'other'; label: string } {
+  const norm = (s: string) => s.trim().replace(/\s+/g, ' ');
+  if (now === null) return { state: 'gone', label: 'no longer in the app' };
+  if (norm(now) === norm(f.proposed)) return { state: 'applied', label: '✓ applied as proposed' };
+  if (norm(now) === norm(f.current)) return { state: 'open', label: 'not changed yet' };
+  if (/\.name$/.test(f.path)) {
+    const parts = (s: string) => s.split('·').map(norm).filter(Boolean);
+    const [want, ...wantAlt] = parts(f.proposed);
+    const [name, ...alt] = parts(now);
+    if (want && want === name) {
+      const added = alt.filter((a) => !wantAlt.includes(a));
+      return { state: 'applied', label: added.length ? `✓ applied, other names: ${added.join(', ')}` : '✓ applied as proposed' };
+    }
+  }
+  return { state: 'other', label: 'changed differently' };
+}
+
 /** One reviewable text: where it is in the language pack, and how to read it from a pack. */
 interface Field { path: string; label: string; get(p: LanguagePack): string }
 

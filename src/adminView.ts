@@ -6,7 +6,7 @@ import { RANKS } from './levels.ts';
 import { Forbidden, VisitsBlocked, VisitsRefused, setMessageStatus, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
 import { shown } from './address.ts';
-import { parseFix, textAt } from './review.ts';
+import { fixState, parseFix, textAt } from './review.ts';
 import { diffWords } from './diff.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
@@ -353,11 +353,8 @@ export function createAdmin(d: AdminDeps) {
       rows.length > 0 && h('div', { class: 'fixtable' },
         h('div', { class: 'fixhead' }, h('span', null, 'Text'), h('span', null, 'Proposed (vs. was)'), h('span', null, 'Now in the app (vs. was)'), h('span', null, '')),
         rows.map(({ m, f, now }) => {
-          const same = (a: string | null, b: string) => (a ?? '').trim() === b.trim();
-          const state = now === null ? ['gone', 'no longer in the app']
-            : same(now, f.proposed) ? ['applied', '✓ applied as proposed']
-            : same(now, f.current) ? ['open', 'not changed yet']
-            : ['other', 'changed differently'];
+          const fs = fixState(f, now);
+          const state = [fs.state, fs.label];
           return h('div', { class: `fixrow ${m.status}` },
             h('div', { class: 'fixmeta' }, h('code', null, f.path),
               h('small', null, `${m.name || 'No name'} · ${new Date(m.at).toLocaleDateString()}`),
