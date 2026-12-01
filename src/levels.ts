@@ -2,7 +2,8 @@
 import type { State } from './store.ts';
 
 /** XP needed for each rank; the names are the ui texts lvl0, lvl1, ... */
-export const RANKS = [0, 100, 300, 700, 1500, 3000, 6000] as const;
+// Kapten stays at 3000 XP, so nobody who already reached a rank loses it
+export const RANKS = [0, 100, 300, 700, 1100, 1600, 2200, 3000, 4500, 6500, 9000, 12000] as const;
 
 export interface Level {
   /** index into RANKS */
