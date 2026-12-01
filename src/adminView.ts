@@ -31,7 +31,7 @@ interface Mark { at: number; label: string; kind: 'median' | 'mean' }
 function rowChart(title: string, data: Bucket[], marks: Mark[] = []) {
   const max = Math.max(1, ...data.map((b) => b.value));
   const total = data.reduce((n, b) => n + b.value, 0);
-  const W = 320, row = 20, top = 4, labelW = 78, numW = 30, barW = W - labelW - numW;
+  const W = 320, row = 20, top = 4, labelW = 116, numW = 30, barW = W - labelW - numW;
   const H = top + data.length * row + 4;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -251,7 +251,7 @@ export function createAdmin(d: AdminDeps) {
           code === 'all' ? 'All' : code || '?'))),
       h('div', { class: 'stats' }, tile(shown.length, 'players'), tile(median, 'median XP'), tile(mean, 'average XP')),
       rowChart('Players by XP', xpDistribution(shown).map((b) => ({ ...b, label: `${b.label} XP` })), refs(XP_BINS)),
-      barChart('Players by rank (1–12)', xpDistribution(shown, RANKS, rankNames.map((n, i) => `${i + 1}. ${n} (${RANKS[i]}+ XP)`)), false, -1),
+      rowChart('Players by rank', xpDistribution(shown, RANKS, rankNames.map((n, i) => `${n} (${RANKS[i]}+)`))),
     ];
   }
 
