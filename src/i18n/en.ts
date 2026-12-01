@@ -241,7 +241,7 @@ export const en: LanguagePack = {
       name: 'fairway',
       alt: ['channel'],
       forms: [],
-      desc: 'A marked safe route for vessels, e.g. into a harbour. Its edges are shown by lateral marks: coming in from the sea, red on the left and green on the right.',
+      desc: 'A marked safe route for vessels, e.g. into a harbour. Its edges are shown by lateral marks: coming in from the sea, red on the left and green on the right. In the Americas, Japan, South Korea and the Philippines (IALA B) it is the other way round: red on the right.',
     },
     top: {
       name: 'masthead',
@@ -297,7 +297,7 @@ export const en: LanguagePack = {
     dayshapes: { name: 'Day shapes', desc: 'The black balls, cones and diamonds that say the same thing by day' },
     combos: { name: 'Night and day', desc: 'See a vessel by night and by day and say what she is' },
     lightchars: { name: 'Light characters', desc: 'How the lights of buoys and lighthouses flash, and the abbreviations on the chart' },
-    buoys: { name: 'Buoys and beacons (IALA A)', desc: 'Lateral and cardinal marks and the other marks that show the safe way' },
+    buoys: { name: 'Buoys and beacons (IALA A)', desc: 'Lateral and cardinal marks and the other marks that show the safe way. In the Americas the lateral colours are swapped (IALA B)' },
     flags: { name: 'Signal flags', desc: 'The code flags a small-boat sailor is most likely to meet' },
   },
   lessons: {
@@ -513,9 +513,9 @@ export const en: LanguagePack = {
     lq: { name: 'quick-flashing light', accept: ['quick flashing light', 'quick light', 'Q'], desc: 'Abbreviation Q. Continuous quick flashes, about 60 a minute.' },
     lgrq: { name: 'group quick-flashing light', accept: ['group quick flashing light', 'Q(3)'], desc: 'Abbreviation e.g. Q(3). A group of quick flashes, for example three, then darkness.' },
 
-    fairway: { name: 'fairway', alt: ['channel', 'navigation channel'], desc: 'The marked safe route that vessels follow, e.g. into a harbour. Coming in from the sea, its edges are shown by red marks on the left and green on the right.' },
-    bport: { name: 'port lateral mark', alt: ['port hand mark'], desc: 'Red, with a red can-shaped topmark.\nComing from seaward, keep it on your left. Light: red, e.g. Fl R 3s.' },
-    bstarboard: { name: 'starboard lateral mark', alt: ['starboard hand mark'], desc: 'Green, with a green cone pointing up.\nComing from seaward, keep it on your right. Light: green, e.g. Fl G 3s.' },
+    fairway: { name: 'fairway', alt: ['channel', 'navigation channel'], desc: 'The marked safe route that vessels follow, e.g. into a harbour. Coming in from the sea, its edges are shown by red marks on the left and green on the right.\nIn the Americas, Japan, South Korea and the Philippines (IALA B) it is the other way round: red on the right ("red right returning").' },
+    bport: { name: 'port lateral mark', alt: ['port hand mark'], accept: ['can', 'can buoy', 'port mark'], desc: 'Red, with a red can-shaped topmark.\nComing from seaward, keep it on your left. Light: red, e.g. Fl R 3s.\nIn the Americas, Japan, South Korea and the Philippines (IALA B) the colours are swapped: there this mark is green, with a green light. In the US it is called a can.' },
+    bstarboard: { name: 'starboard lateral mark', alt: ['starboard hand mark'], accept: ['nun', 'nun buoy', 'starboard mark'], desc: 'Green, with a green cone pointing up.\nComing from seaward, keep it on your right. Light: green, e.g. Fl G 3s.\nIn the Americas, Japan, South Korea and the Philippines (IALA B) the colours are swapped: there this mark is red, with a red light ("red right returning"). In the US it is called a nun.' },
     bsafewater: { name: 'safe water mark', desc: 'Red and white vertical stripes with a red ball on top.\nThere is safe water all around, e.g. the middle of a channel. Light: white LFl W 10s.' },
     bisolated: { name: 'isolated danger mark', desc: 'Black with a broad red band and two black balls on top.\nMarks a small danger with safe water all around it. Light: white Fl(2) W.' },
     bspecial: { name: 'special mark', desc: 'Yellow with a yellow X on top.\nMarks a special area such as a cable or a racing area. Light: yellow Fl Y.' },

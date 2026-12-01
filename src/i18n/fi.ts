@@ -247,7 +247,7 @@ export const fi: LanguagePack = {
       name: 'väylä',
       alt: ['kulkuväylä'],
       forms: [],
-      desc: 'Merkitty turvallinen reitti aluksille, esim. satamaan. Sen reunat näytetään lateraalimerkeillä: mereltä tultaessa punaiset vasemmalla ja vihreät oikealla.',
+      desc: 'Merkitty turvallinen reitti aluksille, esim. satamaan. Sen reunat näytetään lateraalimerkeillä: mereltä tultaessa punaiset vasemmalla ja vihreät oikealla. Amerikassa, Japanissa, Etelä-Koreassa ja Filippiineillä (IALA B) toisin päin: punaiset oikealla.',
     },
     top: {
       name: 'toppi',
@@ -302,7 +302,7 @@ export const fi: LanguagePack = {
     dayshapes: { name: 'Päivämerkit', desc: 'Mustat pallot, kartiot ja kaksoiskartiot, jotka kertovat saman päivällä' },
     combos: { name: 'Yö ja päivä', desc: 'Näe alus yöllä ja päivällä ja kerro, mikä se on' },
     lightchars: { name: 'Valotunnukset', desc: 'Miten poijujen ja majakoiden valot vilkkuvat, ja lyhenteet merikartalla' },
-    buoys: { name: 'Viitat ja merimerkit (IALA A)', desc: 'Lateraali- ja kardinaalimerkit sekä muut merkit, jotka näyttävät turvallisen reitin' },
+    buoys: { name: 'Viitat ja merimerkit (IALA A)', desc: 'Lateraali- ja kardinaalimerkit sekä muut merkit, jotka näyttävät turvallisen reitin. Amerikassa lateraalimerkkien värit ovat toisin päin (IALA B)' },
     flags: { name: 'Viestiliput', desc: 'Kansainvälisen viestikirjan liput, joihin veneilijä todennäköisimmin törmää' },
   },
   lessons: {
@@ -518,9 +518,9 @@ export const fi: LanguagePack = {
     lq: { name: 'pikavilkku', alt: ['jatkuva pikavilkku'], accept: ['Q', 'pikavilkkuvalo'], desc: 'Lyhenne Q. Jatkuvia nopeita vilkkuja, noin 60 minuutissa.' },
     lgrq: { name: 'ryhmäpikavilkku', accept: ['Q(3)', 'ryhmäpikavilkkuvalo'], desc: 'Lyhenne esim. Q(3). Ryhmä nopeita vilkkuja, esimerkiksi kolme, ja sen jälkeen pimeää.' },
 
-    fairway: { name: 'väylä', alt: ['kulkuväylä', 'laivaväylä'], accept: ['väylät'], desc: 'Merkitty turvallinen reitti, jota alukset kulkevat esim. satamaan. Mereltä tultaessa sen reunat näkyvät vasemmalla punaisina ja oikealla vihreinä merkkeinä.' },
-    bport: { name: 'vasemman puolen viitta', alt: ['vasen lateraalimerkki'], accept: ['vasen viitta'], desc: 'Punainen, huippumerkkinä punainen lieriö.\nVäylän kulkusuuntaan (yleensä mereltä tultaessa) jätetään vasemmalle. Valo: punainen, esim. Fl R 3s.' },
-    bstarboard: { name: 'oikean puolen viitta', alt: ['oikea lateraalimerkki'], accept: ['oikea viitta'], desc: 'Vihreä, huippumerkkinä vihreä kartio kärki ylöspäin.\nVäylän kulkusuuntaan (yleensä mereltä tultaessa) jätetään oikealle. Valo: vihreä, esim. Fl G 3s.' },
+    fairway: { name: 'väylä', alt: ['kulkuväylä', 'laivaväylä'], accept: ['väylät'], desc: 'Merkitty turvallinen reitti, jota alukset kulkevat esim. satamaan. Mereltä tultaessa sen reunat näkyvät vasemmalla punaisina ja oikealla vihreinä merkkeinä.\nAmerikassa, Japanissa, Etelä-Koreassa ja Filippiineillä (IALA B) toisin päin: punaiset merkit ovat oikealla.' },
+    bport: { name: 'vasemman puolen viitta', alt: ['vasen lateraalimerkki'], accept: ['vasen viitta'], desc: 'Punainen, huippumerkkinä punainen lieriö.\nVäylän kulkusuuntaan (yleensä mereltä tultaessa) jätetään vasemmalle. Valo: punainen, esim. Fl R 3s.\nAmerikassa, Japanissa, Etelä-Koreassa ja Filippiineillä (IALA B) värit ovat toisin päin: siellä tämä merkki on vihreä ja sen valo vihreä.' },
+    bstarboard: { name: 'oikean puolen viitta', alt: ['oikea lateraalimerkki'], accept: ['oikea viitta'], desc: 'Vihreä, huippumerkkinä vihreä kartio kärki ylöspäin.\nVäylän kulkusuuntaan (yleensä mereltä tultaessa) jätetään oikealle. Valo: vihreä, esim. Fl G 3s.\nAmerikassa, Japanissa, Etelä-Koreassa ja Filippiineillä (IALA B) värit ovat toisin päin: siellä tämä merkki on punainen ja sen valo punainen (englanniksi "red right returning").' },
     bsafewater: { name: 'turvavesimerkki', desc: 'Punavalkoiset pystyraidat, huipussa punainen pallo.\nMerkin ympärillä on turvallista vettä, esim. väylän keskellä. Valo: valkoinen LFl W 10s.' },
     bisolated: { name: 'karimerkki', alt: ['erillisen vaaran merkki'], desc: 'Musta, leveä punainen vaakaraita ja huipussa kaksi mustaa palloa.\nMerkitsee pientä vaaraa, jonka ympärillä on turvallista vettä. Valo: valkoinen Fl(2) W.' },
     bspecial: { name: 'erikoismerkki', desc: 'Keltainen, huipussa keltainen X.\nMerkitsee erityisaluetta, kuten kaapelia tai kilpailualuetta. Valo: keltainen Fl Y.' },

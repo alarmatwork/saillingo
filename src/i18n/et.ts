@@ -19,7 +19,7 @@ export const et: LanguagePack = {
       name: 'faarvaater',
       alt: ['laevatee'],
       forms: ['faarvaater', 'faarvaatri', 'faarvaatrit', 'faarvaatris', 'faarvaatrist', 'faarvaatrisse', 'faarvaatrile', 'faarvaatril', 'faarvaatrid', 'faarvaatreid', 'faarvaatrite', 'faarvaatritel'],
-      desc: 'Tähistatud ohutu sõidutee laevadele, näiteks sadamasse. Selle servi näitavad külgmärgid: merelt tulles vasakul punased ja paremal rohelised.',
+      desc: 'Tähistatud ohutu sõidutee laevadele, näiteks sadamasse. Selle servi näitavad külgmärgid: merelt tulles vasakul punased ja paremal rohelised. Ameerikas, Jaapanis, Lõuna-Koreas ja Filipiinidel (IALA B) on see vastupidi: punased paremal.',
     },
     top: {
       name: 'topp',
@@ -301,7 +301,7 @@ export const et: LanguagePack = {
     dayshapes: { name: 'Päevamärgid', desc: 'Mustad kerad, koonused ja rombid, mis ütlevad sama asja päeval' },
     combos: { name: 'Öösel ja päeval', desc: 'Vaata laeva tulesid öösel ja märke päeval ning ütle, mis laev see on' },
     lightchars: { name: 'Tulede iseloom', desc: 'Kuidas poide ja tuletornide tuled vilguvad ning millised on nende lühendid kaardil' },
-    buoys: { name: 'Poid ja toodrid (IALA A)', desc: 'Külje- ja kardinaalmärgid ning teised märgid, mis näitavad ohutut teed' },
+    buoys: { name: 'Poid ja toodrid (IALA A)', desc: 'Külje- ja kardinaalmärgid ning teised märgid, mis näitavad ohutut teed. Ameerikas on küljemärkide värvid vahetuses (IALA B)' },
     flags: { name: 'Signaallipud', desc: 'Koodlipud, millega väikelaevajuht kõige tõenäolisemalt kokku puutub' },
   },
   lessons: {
@@ -517,9 +517,9 @@ export const et: LanguagePack = {
     lq: { name: 'sage plinktuli', accept: ['Q'], desc: 'Lühend Q. Pidevad sagedad sähvatused, umbes 60 minutis.' },
     lgrq: { name: 'sage koguplinktuli', accept: ['Q(3)'], desc: 'Lühend nt Q(3). Sagedate sähvatuste rühm, näiteks kolm, ja seejärel pimedus.' },
 
-    fairway: { name: 'faarvaater', alt: ['laevatee'], accept: ['faarvaatrid', 'sissesõidutee'], desc: 'Tähistatud ohutu sõidutee, mida mööda laevad liiguvad, näiteks sadamasse. Merelt tulles näitavad selle servi vasakul punased ja paremal rohelised märgid.' },
-    bport: { name: 'vasaku külje märk', alt: ['vasakkülje märk'], accept: ['vasaku külje poi', 'vasakkülje poi', 'vasakkülje tooder'], desc: 'Punane, tipus punane silindrikujuline märk.\nMerelt tulles jääb see sinust vasakule. Tuli: punane, nt Fl R 3s.' },
-    bstarboard: { name: 'parema külje märk', alt: ['paremkülje märk'], accept: ['parema külje poi', 'paremkülje poi', 'paremkülje tulepoi'], desc: 'Roheline, tipus roheline koonus tipuga üles.\nMerelt tulles jääb see sinust paremale. Tuli: roheline, nt Fl G 3s.' },
+    fairway: { name: 'faarvaater', alt: ['laevatee'], accept: ['faarvaatrid', 'sissesõidutee'], desc: 'Tähistatud ohutu sõidutee, mida mööda laevad liiguvad, näiteks sadamasse. Merelt tulles näitavad selle servi vasakul punased ja paremal rohelised märgid.\nAmeerikas, Jaapanis, Lõuna-Koreas ja Filipiinidel (IALA B) on see vastupidi: punased märgid on paremal.' },
+    bport: { name: 'vasaku külje märk', alt: ['vasakkülje märk'], accept: ['vasaku külje poi', 'vasakkülje poi', 'vasakkülje tooder'], desc: 'Punane, tipus punane silindrikujuline märk.\nMerelt tulles jääb see sinust vasakule. Tuli: punane, nt Fl R 3s.\nAmeerikas, Jaapanis, Lõuna-Koreas ja Filipiinidel (IALA B) on värvid vahetuses: seal on see märk roheline ja rohelise tulega.' },
+    bstarboard: { name: 'parema külje märk', alt: ['paremkülje märk'], accept: ['parema külje poi', 'paremkülje poi', 'paremkülje tulepoi'], desc: 'Roheline, tipus roheline koonus tipuga üles.\nMerelt tulles jääb see sinust paremale. Tuli: roheline, nt Fl G 3s.\nAmeerikas, Jaapanis, Lõuna-Koreas ja Filipiinidel (IALA B) on värvid vahetuses: seal on see märk punane ja punase tulega (inglise keeles „red right returning“).' },
     bsafewater: { name: 'teljemärk', accept: ['ohutu vee märk'], desc: 'Punase-valge püsttriibuline, tipus punane kera.\nÜmberringi on ohutu vesi, nt laevatee keskel. Tuli: valge, LFl W 10s.' },
     bisolated: { name: 'ohumärk', accept: ['üksikohu märk', 'eraldiseisva ohu märk', 'üksikohumärk'], desc: 'Must laia punase vöödiga, tipus kaks musta kera.\nPaigaldatakse väikese ohu kohale, mille ümber on ohutu vesi. Tuli: valge, Fl(2) W.' },
     bspecial: { name: 'erimärk', desc: 'Kollane, tipus kollane rist.\nTähistab erilist ala, nt kaablit või võistlusrada. Tuli: kollane, Fl Y.' },
