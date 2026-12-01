@@ -613,3 +613,5 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .reviewlayer .reportcard input { width: 100%; box-sizing: border-box; }
 .msg.done { opacity: 0.75; }
 .donelist > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.fixauthor { display: flex; align-items: center; gap: 6px; }
+.fixauthor select { max-width: 220px; }

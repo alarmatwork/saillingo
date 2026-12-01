@@ -135,6 +135,8 @@ export function createAdmin(d: AdminDeps) {
   let visitsError: unknown = null;
   /** null when they could not be read (e.g. the rules do not allow it yet) */
   let messages: MessageRow[] | null = null;
+  /** whose new fixes "Copy" takes: '' = everyone */
+  let fixAuthor = '';
   /** every player's score, signed in or anonymous (null if it could not be read) */
   let scores: ScoreRow[] | null = null;
   /** learned language shown in the XP charts: 'all', a code, or '' for not recorded */
@@ -269,10 +271,16 @@ export function createAdmin(d: AdminDeps) {
       const f = parseFix(m.context ?? '');
       return f ? [{ ...f, comment: m.text === 'Suggested fix' ? '' : m.text, name: m.name, at: new Date(m.at).toISOString(), id: m.id }] : [];
     });
+    // the reviewers who sent new fixes, most fixes first ('' = no name given)
+    const authors = [...fixes.reduce((m, f) => m.set(f.name ?? '', (m.get(f.name ?? '') ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+    const NONE = '(none)';
+    const key = (a: string) => a || NONE;
+    if (fixAuthor && !authors.some(([a]) => key(a) === fixAuthor)) fixAuthor = '';
+    const chosen = fixAuthor ? fixes.filter((f) => key(f.name ?? '') === fixAuthor) : fixes;
     const copyFixes = async () => {
       try {
-        await navigator.clipboard.writeText(JSON.stringify(fixes, null, 1));
-        d.toast(`${fixes.length} fixes copied`);
+        await navigator.clipboard.writeText(JSON.stringify(chosen, null, 1));
+        d.toast(`${chosen.length} fixes copied`);
       } catch {
         d.toast('Could not copy. Open the fixes below instead.');
       }
@@ -309,7 +317,11 @@ export function createAdmin(d: AdminDeps) {
       fresh.length === 0 && h('p', { class: 'hint' }, 'No new messages.'),
       fixes.length > 0 && h('div', { class: 'fixbar' },
         h('span', null, `✎ ${fixes.length} new suggested fixes from the review page`),
-        h('button', { type: 'button', class: 'btn primary small', onclick: copyFixes }, '📋 Copy new fixes (JSON)')),
+        h('label', { class: 'fixauthor' }, h('small', null, 'From'),
+          h('select', { onchange: (e: Event) => { fixAuthor = (e.target as HTMLSelectElement).value; screen(); } },
+            h('option', { value: '', selected: !fixAuthor }, `All authors (${fixes.length})`),
+            authors.map(([a, n]) => h('option', { value: key(a), selected: fixAuthor === key(a) }, `${a || 'No name'} (${n})`)))),
+        h('button', { type: 'button', class: 'btn primary small', onclick: copyFixes }, `📋 Copy ${chosen.length} new fixes (JSON)`)),
       fresh.map(card),
       done.length > 0 && h('details', { class: 'donelist' }, h('summary', null, `✓ Done (${done.length})`), done.map(card)));
   }
