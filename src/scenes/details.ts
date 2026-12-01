@@ -126,6 +126,19 @@ export const DETAILS: Partial<Record<TermId, string>> = {
     <ellipse cx="100" cy="116" rx="40" ry="10" fill="none" stroke="${ROPE}" stroke-width="9"/>
     <path d="M138 116 L200 86" stroke="${ROPE}" stroke-width="9" stroke-linecap="round"/>`,
 
+  // the aft end of the boom: end cap, the clew of the mainsail with the outhaul,
+  // and the mainsheet block hanging below
+  boomend: `${SKY}
+    <path d="M100 98 L200 -40 V98 Z" fill="#ffffff" stroke="#8aa2b8" stroke-width="3"/>
+    <rect x="76" y="98" width="124" height="24" rx="4" fill="#a7b3bf" stroke="#4c5d6e" stroke-width="3"/>
+    <rect x="60" y="94" width="22" height="32" rx="6" fill="${DARK}"/>
+    <circle cx="102" cy="94" r="7" fill="${LIGHT}" stroke="${DARK}" stroke-width="3"/>
+    <path d="M95 94 Q78 92 72 100" fill="none" stroke="${ROPE}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M122 122 V136" stroke="${DARK}" stroke-width="4"/>
+    <rect x="110" y="134" width="24" height="30" rx="10" fill="${LIGHT}" stroke="${DARK}" stroke-width="3"/>
+    <circle cx="122" cy="149" r="5" fill="${DARK}"/>
+    <path d="M116 164 L104 200 M128 164 L140 200" stroke="${ROPE}" stroke-width="4"/>`,
+
   vang: `${SKY}
     <rect x="150" y="0" width="24" height="200" fill="#a7b3bf" stroke="#4c5d6e" stroke-width="3"/>
     <rect x="0" y="36" width="150" height="18" rx="5" fill="#a7b3bf" stroke="#4c5d6e" stroke-width="3"/>
