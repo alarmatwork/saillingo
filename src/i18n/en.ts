@@ -256,6 +256,14 @@ export const en: LanguagePack = {
       forms: [],
       desc: 'The very top of the mast, where the stays and the halyard blocks are fixed, with the masthead light and the wind indicator.',
     },
+    // the unit of speed; "knot" is also a tied knot, so only [marked] places in texts link here
+    speedknot: {
+      name: 'knot',
+      alt: ['kn', 'kt'],
+      forms: [],
+      marked: true,
+      desc: 'A unit of speed at sea: one nautical mile (1852 m) per hour, about 1.85 km/h. A boat sailing at 6 knots covers 6 nautical miles in an hour.',
+    },
     backbone: {
       name: 'keel timber',
       alt: ['backbone'],

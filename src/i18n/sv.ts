@@ -257,6 +257,14 @@ export const sv: LanguagePack = {
       forms: [],
       desc: 'Mastens översta del, där stagen och fallens block sitter fast; där sitter ofta också ett ljus och vindvisaren.',
     },
+    // the unit of speed; "knot" is also a tied knot, so only [marked] places in texts link here
+    speedknot: {
+      name: 'knop',
+      alt: ['kn'],
+      forms: [],
+      marked: true,
+      desc: 'Hastighetsenhet till sjöss: en sjömil (1852 m) i timmen, ungefär 1,85 km/h. En båt som gör 6 knop tillryggalägger 6 sjömil på en timme.',
+    },
     backbone: {
       name: 'köl',
       forms: [],

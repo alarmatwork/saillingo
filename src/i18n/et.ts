@@ -28,6 +28,14 @@ export const et: LanguagePack = {
       desc: 'Masti kõige ülemine osa. Sinna kinnituvad staagid ja vallide plokid, seal on topituli ja tuulelipp.',
     },
     // EKI ühendsõnastik / merenduse terminikogu: „emapuu võib olla kiil, aga kiil mitte alati emapuu"
+    // the unit of speed; "knot" is also a tied knot, so only [marked] places in texts link here
+    speedknot: {
+      name: 'sõlm',
+      alt: ['kn'],
+      forms: [],
+      marked: true,
+      desc: 'Kiiruse ühik merel: üks meremiil (1852 m) tunnis, umbes 1,85 km/h. Kui paat sõidab 6 sõlme, läbib ta tunniga 6 meremiili.',
+    },
     backbone: {
       name: 'emapuu',
       forms: ['emapuu', 'emapuud', 'emapuuks', 'emapuuga', 'emapuule', 'emapuus', 'emapuust', 'emapuid', 'emapuude'],

@@ -262,6 +262,14 @@ export const fi: LanguagePack = {
       forms: [],
       desc: 'Maston ylin kohta, johon harukset ja fallien pylpyrät kiinnittyvät; siellä ovat mastovalo ja tuuliviiri.',
     },
+    // the unit of speed; "knot" is also a tied knot, so only [marked] places in texts link here
+    speedknot: {
+      name: 'solmu',
+      alt: ['kn'],
+      forms: [],
+      marked: true,
+      desc: 'Nopeuden yksikkö merellä: yksi meripeninkulma (1852 m) tunnissa, noin 1,85 km/h. Kuuden solmun vauhdilla vene kulkee tunnissa 6 meripeninkulmaa.',
+    },
     backbone: {
       name: 'kölipuu',
       forms: [],
