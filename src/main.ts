@@ -434,8 +434,8 @@ function rankDetails() {
   const r = st.rank;
   if (!rankOpen || !r || r.players < MIN_PLAYERS) return null;
   return h('div', { class: 'quote rankdetails' },
-    t('rankPlace', { top: r.top }), ' ',
-    r.nextXp === null || r.nextXp === undefined ? t('rankFirst') : t('rankNext', { xp: r.nextXp - r.xp + 1 }));
+    h('span', { class: 'para' }, t('rankPlace', { top: r.top })),
+    h('span', { class: 'para' }, r.nextXp === null || r.nextXp === undefined ? t('rankFirst') : t('rankNext', { xp: r.nextXp - r.xp + 1 })));
 }
 
 // ---- messages to the developer -------------------------------------------------------
