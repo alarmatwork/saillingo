@@ -17,6 +17,7 @@ import { sendMessage } from './cloud/messages.ts';
 import { liveAvailable, liveOnHome } from './live/backend.ts';
 import { createLive } from './live/ui.ts';
 import { createAdmin } from './adminView.ts';
+import { createReview } from './review.ts';
 import { GOALS, RANKS, goalOf, levelOf, todayXp } from './levels.ts';
 import { pretty } from './address.ts';
 import { MOVE_LIVE, moveLink, onOldAddress, takeMoved } from './move.ts';
@@ -612,7 +613,7 @@ const tidy = (s: string) => s.replace(/⚑/g, '').replace(/[ \t]+/g, ' ').replac
  * screen, in a party game or on the admin page.
  */
 function addReportFlag(screen: HTMLElement) {
-  if (screen.matches('.live.game, .live.bigscreen, .admin')) return;
+  if (screen.matches('.live.game, .live.bigscreen, .admin, .reviewpage')) return;
   const report = () => openReport(tidy(screen.innerText));
   const bar = screen.querySelector(':scope > .topbar');
   if (bar) bar.append(h('button', { type: 'button', class: 'flag', title: t('report'), 'aria-label': t('report'), onclick: report }, '⚑'));
@@ -729,6 +730,7 @@ function route() {
     if (q.has('party')) return live.hub();
   }
   if (q.has('admin') && account.available) return admin.screen();
+  if (q.has('review')) return review.screen(q.get('review'));
   if (q.has('search')) return searchScreen(q.get('search') ?? '');
   if (q.has('changelog')) return changelog();
   if (q.has('support') && supportEnabled()) return supportScreen();
@@ -741,6 +743,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
+const review = createReview({ show, goHome, toast });
 const admin = createAdmin({ show, goHome, toast, signIn: () => navigate('signin'), user: () => account.user, expectsUser: () => Boolean(st.account) && !account.user && account.status !== 'error', token: () => account.token() });
 const live = createLive({ show, toast, goHome, navigate, track, ui: () => st.ui, setUi: (lang) => { st.ui = lang; saveState(st); }, learn: () => st.learn, topics: () => st.topics });
 

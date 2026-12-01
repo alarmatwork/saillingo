@@ -48,3 +48,10 @@ test('the address is written SailLingo.com for people', async () => {
   assert.equal(shown('https://saillingo.com/#game=123456'), 'SailLingo.com/#game=123456');
   assert.equal(pretty('https://alarmatwork.github.io/saillingo/'), 'https://alarmatwork.github.io/saillingo/');
 });
+
+test('a suggested fix survives the trip through a message', async () => {
+  const { fixNote, parseFix } = await import('../src/review.ts');
+  const f = { path: 'sv.terms.bow.desc', current: 'Båtens främre ände.', proposed: 'Båtens främre del.\nMed två rader.' };
+  assert.deepEqual(parseFix(fixNote(f)), f);
+  assert.equal(parseFix('[bow]\nsomething else'), null);
+});

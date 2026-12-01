@@ -585,3 +585,29 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .admin .chart text.median { fill: var(--ok); }
 .admin .chart text.mean { fill: #e9772e; }
 .rankdetails .rankhead { margin-top: 0.9em; }
+
+/* review page (#review): all texts side by side, each with a fix button */
+.screen.reviewpage { box-sizing: border-box; }
+.reviewsec > summary { font-weight: 800; font-size: 1.1rem; cursor: pointer; padding: 8px 0; }
+.reviewgroup h3.section { margin: 14px 0 6px; }
+.reviewrow { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; margin-bottom: 8px; }
+.reviewrow .rid { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--muted); }
+.rfield { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.rfield .rlabel { grid-column: 1 / -1; color: var(--muted); font-size: 0.75rem; }
+.rcell { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px 30px; overflow-wrap: anywhere; }
+.rcell .rlang { display: block; color: var(--muted); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.rcell.missing span { color: #b3261e; font-style: italic; }
+.rcell.sent { border-color: var(--ok); background: var(--ok-soft); }
+.rcell.sent::after { content: '✓ sent'; position: absolute; left: 8px; bottom: 6px; font-size: 0.75rem; color: var(--ok); font-weight: 700; }
+.fixbtn { position: absolute; right: 6px; bottom: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--brand); border-radius: 99px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+@media (max-width: 640px) { .rfield { grid-template-columns: 1fr; } }
+.fixbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.fixmsg code { font-size: 0.8rem; color: var(--muted); }
+.fixmsg p { margin: 4px 0; }
+.fixmsg del { color: #b3261e; }
+.fixmsg ins { color: var(--ok); text-decoration: none; font-weight: 700; }
+#app:has(> .screen.reviewpage) { max-width: 1400px; }
+.reviewlayer { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; padding: 16px; }
+.reviewlayer .reportcard { width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--card); border-radius: 18px; padding: 16px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.3); }
+.reviewlayer .reportcard label { display: grid; gap: 4px; }
+.reviewlayer .reportcard input { width: 100%; box-sizing: border-box; }

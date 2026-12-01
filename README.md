@@ -282,3 +282,12 @@ SXK and Båtunionen material; and Swedish chandlers (Watski, Biltema, Hjertmans,
 Seldén) for gear names. The sources of each term, and the few that still need a
 Swedish sailor's check, are in `src/i18n/sources.ts`; `docs/terms.md` shows all
 languages side by side (`node --experimental-strip-types scripts/terms-table.mjs`).
+
+## Reviewing the texts
+
+`https://SailLingo.com/#review` shows every text in all languages side by side (terms, descriptions,
+topics, questions and the interface), each with a ✎ Fix button. Choose the languages to show and the
+address follows, e.g. `#review=en,sv`, so a link can be sent to a reviewer for exactly those languages.
+Suggested fixes are stored as messages (kind `term`, with a `FIX <lang>.<path>` note) and listed on the
+admin page, where "Copy all fixes (JSON)" copies them for applying in one go.
+
