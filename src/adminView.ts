@@ -7,6 +7,7 @@ import { Forbidden, VisitsBlocked, VisitsRefused, setMessageStatus, installFunne
 import { h } from './dom.ts';
 import { shown } from './address.ts';
 import { parseFix, textAt } from './review.ts';
+import { diffWords } from './diff.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
 export interface AdminDeps {
@@ -137,6 +138,10 @@ export function createAdmin(d: AdminDeps) {
   let messages: MessageRow[] | null = null;
   /** whose new fixes "Copy" takes: '' = everyone */
   let fixAuthor = '';
+  /** which page: the statistics (#admin) or the suggested fixes (#fixes) */
+  let view: 'stats' | 'fixes' = 'stats';
+  /** the fixes page shows new, done or all fixes */
+  let fixStatus: 'new' | 'done' | 'all' = 'new';
   /** every player's score, signed in or anonymous (null if it could not be read) */
   let scores: ScoreRow[] | null = null;
   /** learned language shown in the XP charts: 'all', a code, or '' for not recorded */
@@ -171,13 +176,20 @@ export function createAdmin(d: AdminDeps) {
 
   function draw() {
     if (!document.querySelector('.admin')) return;
-    screen();
+    render();
   }
 
-  function screen() {
+  /** #admin: the statistics and messages */
+  function screen() { view = 'stats'; render(); }
+  /** #fixes: the suggested fixes from the review page, on a wide page with the changes marked */
+  function fixes() { view = 'fixes'; render(); }
+
+  function render() {
     const user = d.user();
-    const top = h('div', { class: 'topbar' }, h('button', { type: 'button', class: 'icon', onclick: d.goHome }, '←'), h('h2', null, '📊 Admin'));
-    const page = (...body: (Node | string | null | false)[]) => d.show(h('div', { class: 'screen admin' }, top, ...body.filter((x): x is Node | string => Boolean(x))));
+    const top = view === 'fixes'
+      ? h('div', { class: 'topbar' }, h('button', { type: 'button', class: 'icon', onclick: () => { location.hash = 'admin'; } }, '←'), h('h2', null, '✎ Suggested fixes'))
+      : h('div', { class: 'topbar' }, h('button', { type: 'button', class: 'icon', onclick: d.goHome }, '←'), h('h2', null, '📊 Admin'));
+    const page = (...body: (Node | string | null | false)[]) => d.show(h('div', { class: `screen admin${view === 'fixes' ? ' fixespage' : ''}` }, top, ...body.filter((x): x is Node | string => Boolean(x))));
     if (!user) {
       return page(d.expectsUser() ? h('p', { class: 'hint' }, '…') : h('div', { class: 'quote' }, 'Sign in with your admin account to see the statistics.'),
         !d.expectsUser() && h('button', { type: 'button', class: 'btn primary', onclick: d.signIn }, 'Sign in'));
@@ -192,7 +204,8 @@ export function createAdmin(d: AdminDeps) {
         h('p', { class: 'hint' }, 'To make this account an admin, add its id to the isAdmin() list in the Firestore rules:'), h('code', { class: 'uid' }, user.uid)));
     }
     if (state === 'error' || !users || !games) return page(h('div', { class: 'quote' }, 'Could not load the statistics. Check the connection and try again.'),
-      h('button', { type: 'button', class: 'btn primary', onclick: () => { state = 'idle'; loadedFor = ''; screen(); } }, 'Try again'));
+      h('button', { type: 'button', class: 'btn primary', onclick: () => { state = 'idle'; loadedFor = ''; render(); } }, 'Try again'));
+    if (view === 'fixes') return page(...fixesPage());
 
     const now = Date.now();
     const s = summarize(users, games, days, now);
@@ -200,7 +213,7 @@ export function createAdmin(d: AdminDeps) {
     const visitsBy = visits ? visitorsBy(s.empty, visits, days === 1, now) : null;
     const tokenInput = h('input', { type: 'password', placeholder: 'GoatCounter API token', autocomplete: 'off' });
     page(
-      h('div', { class: 'seg' }, PERIODS.map((p) => h('button', { type: 'button', class: p === days ? 'on' : '', onclick: () => { days = p; screen(); } }, p === 1 ? 'Today' : p === 365 ? '1 year' : `${p} d`))),
+      h('div', { class: 'seg' }, PERIODS.map((p) => h('button', { type: 'button', class: p === days ? 'on' : '', onclick: () => { days = p; render(); } }, p === 1 ? 'Today' : p === 365 ? '1 year' : `${p} d`))),
       !visits && tokenCard(tokenInput, now),
       visitsBy && h('div', { class: 'stats hero' }, tile(visitsBy.reduce((n, b) => n + b.value, 0), 'visitors (everyone)')),
       h('div', { class: 'stats' },
@@ -216,7 +229,7 @@ export function createAdmin(d: AdminDeps) {
         h('p', { class: 'hint' }, statsOff()
           ? 'Not counted: your visits and actions on this device are not sent to GoatCounter or Google Analytics, also when you play signed out. Open #admin once on each of your other devices to stop counting them too.'
           : 'Counted like any player\'s device.'),
-        h('button', { type: 'button', class: 'btn ghost small', onclick: () => { setStatsOff(!statsOff()); screen(); } },
+        h('button', { type: 'button', class: 'btn ghost small', onclick: () => { setStatsOff(!statsOff()); render(); } },
           statsOff() ? 'Count this device again' : 'Stop counting this device')),
       visits && h('section', { class: 'settings' }, h('b', null, '📲 Home screen app (last 12 months)'),
         h('table', null, installFunnel(visits.events).map((r) => h('tr', null, h('td', null, r.label, r.ways && h('small', null, ` (${r.ways})`)), h('td', null, String(r.count))))),
@@ -226,7 +239,7 @@ export function createAdmin(d: AdminDeps) {
       h('section', { class: 'settings' },
         h('b', null, 'Notes'),
         h('p', { class: 'hint' }, 'Accounts are players who signed in. "Active" counts an account on the day it last saved progress, so one account appears once. Sign-up dates are recorded from version 59 on; older accounts are only in the total. Visitors come from GoatCounter: everyone who opened SailLingo, counted once per day, signed in or not.'),
-        h('button', { type: 'button', class: 'btn ghost small', onclick: () => { loadedFor = ''; screen(); } }, '↻ Refresh')));
+        h('button', { type: 'button', class: 'btn ghost small', onclick: () => { loadedFor = ''; render(); } }, '↻ Refresh')));
   }
 
   const langName = (code: string) => (code ? `${LANGS[code]?.name ?? code} (${code})` : 'not recorded yet');
@@ -251,7 +264,7 @@ export function createAdmin(d: AdminDeps) {
           langs.map((l) => h('tr', null, h('td', null, langName(l.learn)), h('td', null, String(l.all)), h('td', null, String(l.active)), h('td', null, String(l.median))))),
         h('p', { class: 'hint' }, 'Every player with XP, signed in or not. The language is recorded from version 127 on, the next time a player earns XP; older scores are "not recorded yet" until then. "Active" means the score changed within the chosen period.')),
       h('div', { class: 'seg' }, ['all', ...langs.map((l) => l.learn)].map((code) =>
-        h('button', { type: 'button', class: code === langFilter ? 'on' : '', onclick: () => { langFilter = code; screen(); } },
+        h('button', { type: 'button', class: code === langFilter ? 'on' : '', onclick: () => { langFilter = code; render(); } },
           code === 'all' ? 'All' : code || '?'))),
       h('div', { class: 'stats' }, tile(shown.length, 'players'), tile(median, 'median XP'), tile(mean, 'average XP')),
       rowChart('Players by XP', xpDistribution(shown).map((b) => ({ ...b, label: `${b.label} XP` })), refs(XP_BINS)),
@@ -261,80 +274,103 @@ export function createAdmin(d: AdminDeps) {
 
   const KINDS: Record<string, string> = { issue: '⚑ Problem', term: '🔤 Term', partner: '🤝 Partner' };
   /** Problem reports and other messages from players; "Done" removes one. */
+  /** Done only changes the status (new <-> done); the message itself is kept. */
+  async function setStatus(m: MessageRow, status: 'new' | 'done') {
+    const token = await d.token();
+    if (!token) return;
+    try {
+      await setMessageStatus(token, m.id, status);
+      m.status = status;
+      m.doneAt = status === 'done' ? Date.now() : 0;
+      render();
+    } catch {
+      d.toast('Could not change the status. Check that the Firestore rules allow it (see the README), then try again.');
+    }
+  }
+  const statusButton = (m: MessageRow) => m.status === 'new'
+    ? h('button', { type: 'button', class: 'btn ghost small', onclick: () => setStatus(m, 'done') }, '✓ Done')
+    : h('button', { type: 'button', class: 'btn ghost small', onclick: () => setStatus(m, 'new') }, '↩ Mark as new');
+
+  /** Messages other than suggested fixes (problem reports, partners, terms); fixes have their own page. */
   function messageList() {
     if (!messages) return h('section', { class: 'settings' }, h('b', null, '📨 Messages'),
       h('p', { class: 'hint' }, 'Could not read the messages. Check that the Firestore rules let admins read them (messages: allow read: if isAdmin()).'));
-    const fresh = messages.filter((m) => m.status === 'new');
-    const done = messages.filter((m) => m.status === 'done').sort((a, b) => b.doneAt - a.doneAt);
-    // suggested fixes from the review page (#review) that are still new, as one list to hand over for applying
-    const fixes = fresh.flatMap((m) => {
-      const f = parseFix(m.context ?? '');
-      return f ? [{ ...f, comment: m.text === 'Suggested fix' ? '' : m.text, name: m.name, at: new Date(m.at).toISOString(), id: m.id }] : [];
-    });
-    // the reviewers who sent new fixes, most fixes first ('' = no name given)
-    const authors = [...fixes.reduce((m, f) => m.set(f.name ?? '', (m.get(f.name ?? '') ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
-    const NONE = '(none)';
-    const key = (a: string) => a || NONE;
-    if (fixAuthor && !authors.some(([a]) => key(a) === fixAuthor)) fixAuthor = '';
-    const chosen = fixAuthor ? fixes.filter((f) => key(f.name ?? '') === fixAuthor) : fixes;
-    const copyFixes = async () => {
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(chosen, null, 1));
-        d.toast(`${chosen.length} fixes copied`);
-      } catch {
-        d.toast('Could not copy. Open the fixes below instead.');
-      }
-    };
-    /** Done only changes the status (new -> done); the message is kept and can be reopened. */
-    const setStatus = async (m: MessageRow, status: 'new' | 'done') => {
-      const token = await d.token();
-      if (!token) return;
-      try {
-        await setMessageStatus(token, m.id, status);
-        m.status = status;
-        m.doneAt = status === 'done' ? Date.now() : 0;
-        screen();
-      } catch {
-        d.toast('Could not change the status. Check that the Firestore rules allow it (see the README), then try again.');
-      }
-    };
+    const plain = messages.filter((m) => !parseFix(m.context ?? ''));
+    const fresh = plain.filter((m) => m.status === 'new');
+    const done = plain.filter((m) => m.status === 'done').sort((a, b) => b.doneAt - a.doneAt);
+    const newFixes = messages.filter((m) => m.status === 'new' && parseFix(m.context ?? '')).length;
     const card = (m: MessageRow) => h('div', { class: `msg${m.status === 'done' ? ' done' : ''}` },
       h('small', null, `${KINDS[m.kind] ?? m.kind} · ${new Date(m.at).toLocaleString()} · ${m.lang}`,
         m.status === 'done' && ` · ✓ done ${m.doneAt ? new Date(m.doneAt).toLocaleDateString() : ''}`),
-      (() => {
-        const f = parseFix(m.context ?? '');
-        if (!f) return null;
-        // what the app says now: shows whether the fix has been applied, and how
-        const now = textAt(f.path);
-        const same = (a: string | null, b: string) => (a ?? '').trim() === b.trim();
-        const state = now === null ? ['gone', 'no longer in the app']
-          : same(now, f.proposed) ? ['applied', '✓ applied as proposed']
-          : same(now, f.current) ? ['open', 'not changed yet']
-          : ['other', 'changed differently'];
-        return h('div', { class: 'fixmsg' }, h('code', null, f.path),
-          h('p', null, h('small', null, 'Was '), h('del', null, f.current || '—')),
-          h('p', null, h('small', null, 'Proposed '), h('ins', null, f.proposed || '—')),
-          h('p', { class: `fixnow ${state[0]}` }, h('small', null, 'Now in the app '), h('b', null, now ?? '—'), h('span', { class: 'fixstate' }, state[1])));
-      })(),
-      m.text && m.text !== '-' && m.text !== 'Suggested fix' && h('p', null, m.text),
+      m.text && m.text !== '-' && h('p', null, m.text),
       (m.name || m.contact) && h('p', { class: 'hint' }, [m.name, m.contact].filter(Boolean).join(' · ')),
       m.url && h('a', { href: m.url, target: '_blank', rel: 'noopener' }, shown(m.url)),
-      m.context && !parseFix(m.context) && h('details', null, h('summary', null, 'What was on screen'), h('pre', null, m.context)),
-      m.status === 'new'
-        ? h('button', { type: 'button', class: 'btn ghost small', onclick: () => setStatus(m, 'done') }, '✓ Done')
-        : h('button', { type: 'button', class: 'btn ghost small', onclick: () => setStatus(m, 'new') }, '↩ Mark as new'));
+      m.context && h('details', null, h('summary', null, 'What was on screen'), h('pre', null, m.context)),
+      statusButton(m));
     return h('section', { class: 'settings messages' }, h('b', null, `📨 Messages: ${fresh.length} new`),
+      h('div', { class: 'fixbar' }, h('span', null, `✎ ${newFixes} new suggested fixes from the review page`),
+        h('a', { class: 'btn primary small', href: '#fixes' }, 'Review the fixes →')),
       fresh.length === 0 && h('p', { class: 'hint' }, 'No new messages.'),
-      fixes.length > 0 && h('div', { class: 'fixbar' },
-        h('span', null, `✎ ${fixes.length} new suggested fixes from the review page`),
-        h('label', { class: 'fixauthor' }, h('small', null, 'From'),
-          h('select', { onchange: (e: Event) => { fixAuthor = (e.target as HTMLSelectElement).value; screen(); } },
-            h('option', { value: '', selected: !fixAuthor }, `All authors (${fixes.length})`),
-            authors.map(([a, n]) => h('option', { value: key(a), selected: fixAuthor === key(a) }, `${a || 'No name'} (${n})`)))),
-        h('button', { type: 'button', class: 'btn primary small', onclick: copyFixes }, `📋 Copy ${chosen.length} new fixes (JSON)`)),
       fresh.map(card),
       done.length > 0 && h('details', { class: 'donelist' }, h('summary', null, `✓ Done (${done.length})`), done.map(card)));
   }
+
+  /** The #fixes page: one row per suggested fix with the changes marked word by word. */
+  function fixesPage(): (Node | false | null)[] {
+    if (!messages) return [h('p', { class: 'hint' }, 'Could not read the messages.')];
+    const all = messages.flatMap((m) => {
+      const f = parseFix(m.context ?? '');
+      return f ? [{ m, f, now: textAt(f.path) }] : [];
+    });
+    const NONE = '(none)';
+    const key = (a: string) => a || NONE;
+    const byStatus = all.filter((x) => fixStatus === 'all' || x.m.status === fixStatus);
+    const authors = [...byStatus.reduce((m, x) => m.set(x.m.name, (m.get(x.m.name) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+    if (fixAuthor && !authors.some(([a]) => key(a) === fixAuthor)) fixAuthor = '';
+    const rows = byStatus.filter((x) => !fixAuthor || key(x.m.name) === fixAuthor);
+    const copy = async () => {
+      const list = rows.map(({ m, f }) => ({ ...f, comment: m.text === 'Suggested fix' ? '' : m.text, name: m.name, status: m.status, at: new Date(m.at).toISOString(), id: m.id }));
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(list, null, 1));
+        d.toast(`${list.length} fixes copied`);
+      } catch {
+        d.toast('Could not copy.');
+      }
+    };
+    const diff = (a: string, b: string, show: 'del' | 'ins') => h('span', { class: 'diff' },
+      diffWords(a, b).filter((p) => p.op === 'same' || p.op === show).map((p) => p.op === 'same' ? p.text : h(show === 'del' ? 'del' : 'ins', null, p.text)));
+    const counts = { new: all.filter((x) => x.m.status === 'new').length, done: all.filter((x) => x.m.status === 'done').length, all: all.length };
+    return [
+      h('div', { class: 'fixtools' },
+        h('div', { class: 'seg' }, (['new', 'done', 'all'] as const).map((st) =>
+          h('button', { type: 'button', class: st === fixStatus ? 'on' : '', onclick: () => { fixStatus = st; render(); } }, `${st === 'new' ? 'New' : st === 'done' ? 'Done' : 'All'} (${counts[st]})`))),
+        h('label', { class: 'fixauthor' }, h('small', null, 'From'),
+          h('select', { onchange: (e: Event) => { fixAuthor = (e.target as HTMLSelectElement).value; render(); } },
+            h('option', { value: '', selected: !fixAuthor }, `All authors (${byStatus.length})`),
+            authors.map(([a, n]) => h('option', { value: key(a), selected: fixAuthor === key(a) }, `${a || 'No name'} (${n})`)))),
+        h('button', { type: 'button', class: 'btn primary small', onclick: copy }, `📋 Copy ${rows.length} fixes (JSON)`)),
+      rows.length === 0 && h('p', { class: 'hint' }, 'No fixes here.'),
+      rows.length > 0 && h('div', { class: 'fixtable' },
+        h('div', { class: 'fixhead' }, h('span', null, 'Text'), h('span', null, 'Proposed (vs. was)'), h('span', null, 'Now in the app (vs. was)'), h('span', null, '')),
+        rows.map(({ m, f, now }) => {
+          const same = (a: string | null, b: string) => (a ?? '').trim() === b.trim();
+          const state = now === null ? ['gone', 'no longer in the app']
+            : same(now, f.proposed) ? ['applied', '✓ applied as proposed']
+            : same(now, f.current) ? ['open', 'not changed yet']
+            : ['other', 'changed differently'];
+          return h('div', { class: `fixrow ${m.status}` },
+            h('div', { class: 'fixmeta' }, h('code', null, f.path),
+              h('small', null, `${m.name || 'No name'} · ${new Date(m.at).toLocaleDateString()}`),
+              m.text && m.text !== 'Suggested fix' && h('p', { class: 'fixcomment' }, `💬 ${m.text}`)),
+            h('div', { class: 'fixcol' }, h('small', { class: 'colname' }, 'Proposed'), diff(f.current, f.proposed, 'ins'),
+              h('small', { class: 'was' }, 'Was: ', diff(f.current, f.proposed, 'del'))),
+            h('div', { class: `fixcol fixnow ${state[0]}` }, h('small', { class: 'colname' }, 'Now in the app'), now === null ? '—' : diff(f.current, now, 'ins'),
+              h('span', { class: 'fixstate' }, state[1])),
+            h('div', { class: 'fixact' }, statusButton(m), m.status === 'done' && h('small', null, `done ${m.doneAt ? new Date(m.doneAt).toLocaleDateString() : ''}`)));
+        })),
+    ];
+  }
+
 
 
   const BLOCKED = 'This browser blocked the connection to GoatCounter, so the token could not be checked. Tracker blocking does this (Safari\'s Advanced Tracking Protection, Brave, Firefox, ad blockers). Turn it off for this page or open #admin in another browser.';
@@ -356,7 +392,7 @@ export function createAdmin(d: AdminDeps) {
             await saveVisitToken(token, value);
             goatToken = value;
             loadedFor = '';
-            screen();
+            render();
           } catch (e) {
             d.toast(e instanceof VisitsBlocked ? BLOCKED
               : e instanceof VisitsRefused && e.status === 429 ? 'GoatCounter is busy (too many requests). Try again in a minute.'
@@ -365,5 +401,5 @@ export function createAdmin(d: AdminDeps) {
         } }, tokenInput, h('button', { type: 'submit', class: 'btn primary small' }, 'Save')));
   }
 
-  return { screen, draw };
+  return { screen, fixes, draw };
 }

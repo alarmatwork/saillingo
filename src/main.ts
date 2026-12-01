@@ -730,6 +730,7 @@ function route() {
     if (q.has('party')) return live.hub();
   }
   if (q.has('admin') && account.available) return admin.screen();
+  if (q.has('fixes') && account.available) return admin.fixes();
   if (q.has('review')) return review.screen(q.get('review'));
   if (q.has('search')) return searchScreen(q.get('search') ?? '');
   if (q.has('changelog')) return changelog();

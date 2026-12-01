@@ -62,3 +62,10 @@ test('the admin page reads the text that is in the app now', async () => {
   assert.equal(textAt('sv.topics.rightofway.name'), 'Vem väjer?');
   assert.equal(textAt('xx.terms.bow.name'), null);
 });
+
+test('word diff shows what a fix changes', async () => {
+  const { diffWords } = await import('../src/diff.ts');
+  const d = diffWords('Den plana ytan som stänger skrovet.', 'Den plana ytan som avslutar skrovet.');
+  assert.deepEqual(d.filter((p) => p.op !== 'same'), [{ text: 'stänger', op: 'del' }, { text: 'avslutar', op: 'ins' }]);
+  assert.equal(d.filter((p) => p.op !== 'ins').map((p) => p.text).join(''), 'Den plana ytan som stänger skrovet.');
+});

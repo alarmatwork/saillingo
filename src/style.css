@@ -621,3 +621,28 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .fixnow.applied { border-color: var(--ok); } .fixnow.applied .fixstate { color: var(--ok); }
 .fixnow.other { border-color: #e9772e; } .fixnow.other .fixstate { color: #b85a1d; }
 .fixnow.open .fixstate, .fixnow.gone .fixstate { color: var(--muted); }
+
+/* #fixes: suggested fixes on a wide page, changes marked word by word */
+#app:has(> .screen.fixespage) { max-width: 1400px; }
+.fixtools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fixtable { display: grid; gap: 8px; }
+.fixhead, .fixrow { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr 2fr auto; gap: 12px; align-items: start; }
+.fixhead { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 0 10px; }
+.fixrow { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px; }
+.fixrow.done { opacity: 0.7; }
+.fixmeta { display: grid; gap: 4px; min-width: 0; }
+.fixmeta code { font-size: 0.8rem; overflow-wrap: anywhere; }
+.fixcomment { margin: 0; font-size: 0.9rem; }
+.fixcol { min-width: 0; overflow-wrap: anywhere; }
+.fixcol .colname { display: none; color: var(--muted); }
+.fixcol .was { display: block; margin-top: 6px; color: var(--muted); }
+.diff ins { background: #c9f2d4; color: #0f5223; text-decoration: none; border-radius: 3px; padding: 0 2px; }
+.diff del { background: #fbd3cf; color: #8a1c13; border-radius: 3px; padding: 0 2px; }
+.fixcol.fixnow { border-left: 4px solid var(--line); padding-left: 8px; }
+.fixact { display: grid; gap: 4px; justify-items: end; }
+@media (max-width: 800px) {
+  .fixhead { display: none; }
+  .fixrow { grid-template-columns: 1fr; }
+  .fixcol .colname { display: block; }
+  .fixact { justify-items: start; }
+}
