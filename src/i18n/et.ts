@@ -581,6 +581,6 @@ export const et: LanguagePack = {
     gennaker: { name: 'gennaker', accept: ['genaker', 'gennakker'], desc: 'Suur ebasümmeetriline taganttuulepuri, mis kinnitatakse vööri või pukspriidi külge ilma spinnakeripoomita: spinnakeri ja genua vahepealne.' },
 
     spinnakertype: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge sümmeetriline õhupallikujuline taganttuulepuri, mille pealtuulenurk hoitakse väljas spinnakeripoomiga. Gennaker on selle ebasümmeetriline ja poomita sugulane.' },
-    vhf: { name: 'raadiojaam', alt: ['raadiotelefon'], accept: ['VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
+    vhf: { name: 'raadiosaatja', alt: ['raadiojaam', 'raadiotelefon'], accept: ['raadiosaatjad', 'VHF-raadiosaatja', 'VHF raadiosaatja', 'VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
   },
 };
