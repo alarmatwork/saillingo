@@ -1,6 +1,6 @@
 // Screens of the party quiz: the hub (create or join), and one running game seen
 // as the host, a player, or the big screen. The rules live in core.ts.
-import { TOPICS, isSituation, sceneOf, type TermId, type TopicId } from '../data/model.ts';
+import { TOPICS, isActivity, isSituation, sceneOf, type TermId, type TopicId } from '../data/model.ts';
 import { h } from '../dom.ts';
 import { FALLBACK, LANGS, LANG_LIST } from '../i18n/index.ts';
 import { plain, type UiKey } from '../i18n/types.ts';
@@ -151,7 +151,7 @@ export function createLive(d: LiveDeps) {
     const media = situation
       ? situationView(q.term).el
       : sceneView(mixedScene(q.term), { highlight: [q.term], detail: q.term, pins: [{ id: q.term, state: 'target' }] }).el;
-    return { prompt: situation ? t('qRule') : t('qPick'), media };
+    return { prompt: situation ? t('qRule') : isActivity(q.term) ? t('qPickAction') : t('qPick'), media };
   }
 
   const confetti = () =>

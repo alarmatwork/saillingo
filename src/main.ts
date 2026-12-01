@@ -3,7 +3,7 @@ import { initAnalytics, track } from './analytics.ts';
 import { createAccount } from './cloud/account.ts';
 import { PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
-import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isSituation, sceneOf, sceneOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
+import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isSituation, sceneOf, sceneOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import { FALLBACK, LANGS, LANG_LIST, detectLang, langFromLink } from './i18n/index.ts';
 import type { UiKey } from './i18n/types.ts';
 import { SCENES } from './scenes/index.ts';
@@ -901,7 +901,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         if (situation) list.el.classList.add('wide');
         const view = e.kind === 'pick' ? (situation ? situationView(e.term) : picture(e.term, true)) : null;
         const prompt = e.kind === 'pick'
-          ? [h('h2', null, situation ? t('qRule') : t('qPick'))]
+          ? [h('h2', null, situation ? t('qRule') : isActivity(e.term) ? t('qPickAction') : t('qPick'))]
           : e.by === 'translation'
             ? [h('h2', null, t('qTranslate', { lang: LEARN().name })), h('div', { class: 'quote big' }, termHint(e.term))]
             : [h('h2', null, t('qDefine')), learnDesc(e.term)];
@@ -931,7 +931,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         body.replaceChildren(view.el,
           h('div', { class: `quote big${situation ? ' rule' : ''}` }, termName(e.term),
             !situation && h('small', { class: 'finddesc' }, linkWords(LEARN().terms[e.term].desc.split('\n')[0], LEARN(), t('wordExplained')))),
-          h('h2', null, situation ? t('qFindRule') : t('qFind')));
+          h('h2', null, situation ? t('qFindRule') : isActivity(e.term) ? t('qFindAction') : t('qFind')));
         noButton();
         break;
       }
@@ -946,7 +946,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         };
         input.addEventListener('input', () => { check.disabled = !input.value.trim(); });
         // like every exercise: the picture, then the question, then the task and the answer
-        body.replaceChildren(picture(e.term, true).el, h('h2', null, t('qType')),
+        body.replaceChildren(picture(e.term, true).el, h('h2', null, isActivity(e.term) ? t('qTypeAction') : t('qType')),
           bilingual() ? h('div', { class: 'quote' }, `${UI().name}: ${termHint(e.term)}`) : h('div', { class: 'quote' }, termDesc(e.term)),
           input, button(t('skip'), () => submit(true), 'btn link'));
         const check = checkButton(() => submit());

@@ -21,6 +21,8 @@ export const TERM_IDS = [
   'closehauled', 'beamreach', 'broadreach', 'running', 'tacking', 'gybing', 'luffing',
   // who gives way?
   'rovertaking', 'rpowersail', 'rcrossing', 'rheadon', 'rporttack', 'rwindward', 'rnarrow',
+  // activities (verbs)
+  'beat', 'reef', 'trim', 'rig', 'lash', 'moor', 'anchoring', 'navigate', 'warp', 'hoist', 'bunker',
   // advanced: anchoring & harbour
   'anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth',
   'quay', 'bollard', 'lighthouse', 'breakwater', 'buoy',
@@ -72,6 +74,7 @@ export const TOPICS = [
   { id: 'rightofway', scene: 'rightofway', typing: false },
   { id: 'safety', scene: 'safety', typing: true },
   { id: 'harbour', scene: 'harbour', typing: true },
+  { id: 'activities', scene: 'activities', typing: true },
   { id: 'buoys', scene: 'buoys', typing: false },
   { id: 'hardware', scene: 'hardware', typing: true },
   { id: 'onboard', scene: 'onboard', typing: true },
@@ -106,6 +109,8 @@ const LESSON_LIST = [
   { id: 'row2', topic: 'rightofway', terms: ['rporttack', 'rwindward', 'rnarrow'] },
   { id: 'harbour1', topic: 'harbour', terms: ['anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth'] },
   { id: 'harbour2', topic: 'harbour', terms: ['quay', 'bollard', 'lighthouse', 'breakwater', 'buoy'] },
+  { id: 'activities1', topic: 'activities', terms: ['hoist', 'trim', 'beat', 'reef', 'rig'] },
+  { id: 'activities2', topic: 'activities', terms: ['moor', 'warp', 'anchoring', 'lash', 'navigate', 'bunker'] },
   { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] },
   { id: 'downwind1', topic: 'downwind', terms: ['spinnaker', 'spinnakerpole', 'guy', 'spinsheet'] },
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },
@@ -193,6 +198,9 @@ export const LIGHTS_SHOWN: Partial<Record<TermId, LightId[]>> = {
 
 const lessonByTerm = new Map<TermId, Lesson>();
 for (const l of LESSONS) for (const t of l.terms) lessonByTerm.set(t, l);
+
+/** The activities topic names actions, not parts: its questions are worded for that. */
+export const isActivity = (term: TermId) => lessonByTerm.get(term)?.topic === 'activities';
 
 export function lessonOf(term: TermId): Lesson {
   return lessonByTerm.get(term)!;
