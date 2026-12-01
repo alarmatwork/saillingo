@@ -11,22 +11,22 @@ const PREVIEW = {
   en: {
     locale: 'en_GB',
     title: 'SailLingo – learn the language of sailing',
-    desc: 'Boat parts, gear, lights and rules with pictures and short exercises. Free, in Estonian, English, Finnish and Swedish. Party quiz on the big screen.',
-    image: 'share-en.png?v=2',
+    desc: 'The boat and crew, knots, lights, sea marks and rules, with pictures and short exercises. Free, in Estonian, English, Finnish and Swedish. Party quiz on the big screen.',
+    image: 'share-en.png?v=3',
     alt: 'SailLingo: learn the language of sailing. A picture of a sailing boat.',
   },
   fi: {
     locale: 'fi_FI',
     title: 'SailLingo – opi purjehduksen kieli',
-    desc: 'Veneen osat, varusteet, valot ja säännöt kuvien ja lyhyiden harjoitusten avulla. Ilmainen, viroksi, englanniksi, suomeksi ja ruotsiksi. Tietovisa isolla näytöllä.',
-    image: 'share-fi.png?v=2',
+    desc: 'Vene ja miehistö, solmut, valot, merimerkit ja säännöt kuvien ja lyhyiden harjoitusten avulla. Ilmainen, viroksi, englanniksi, suomeksi ja ruotsiksi. Tietovisa isolla näytöllä.',
+    image: 'share-fi.png?v=3',
     alt: 'SailLingo: opi purjehduksen kieli. Kuva purjeveneestä.',
   },
   sv: {
     locale: 'sv_SE',
     title: 'SailLingo – lär dig seglingens språk',
-    desc: 'Båtens delar, utrustning, ljus och regler med bilder och korta övningar. Gratis, på svenska, engelska, finska och estniska. Frågesport på stor skärm.',
-    image: 'share-sv.png?v=1',
+    desc: 'Båten och besättningen, knopar, ljus, sjömärken och regler med bilder och korta övningar. Gratis, på svenska, engelska, finska och estniska. Frågesport på stor skärm.',
+    image: 'share-sv.png?v=2',
     alt: 'SailLingo: lär dig seglingens språk. Bild av en segelbåt.',
   },
 };

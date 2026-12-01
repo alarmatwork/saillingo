@@ -24,10 +24,10 @@ const flag = (code) => `<span style="display:inline-flex;width:44px;height:28px;
 const langs = LANGS.map(([c, n]) => `<span style="display:inline-flex;align-items:center;gap:12px">${flag(c)}${n}</span>`).join('');
 
 const TEXT = {
-  et: { file: 'share.png', title: 'Õpi purjetamise keelt', sub: 'Paadi osad, varustus, tuled ja reeglid<br>piltide ja lühikeste harjutustega', free: 'Tasuta', party: 'Seltskonnamäng' },
-  en: { file: 'share-en.png', title: 'Learn the language of sailing', size: 40, sub: 'Boat parts, gear, lights and rules<br>with pictures and short exercises', free: 'Free', party: 'Party quiz' },
-  sv: { file: 'share-sv.png', title: 'Lär dig seglingens språk', sub: 'Båtens delar, utrustning, ljus och regler<br>med bilder och korta övningar', free: 'Gratis', party: 'Frågesport' },
-  fi: { file: 'share-fi.png', title: 'Opi purjehduksen kieli', sub: 'Veneen osat, varusteet, valot ja säännöt<br>kuvien ja lyhyiden harjoitusten avulla', free: 'Ilmainen', party: 'Tietovisa' },
+  et: { file: 'share.png', title: 'Õpi purjetamise keelt', sub: 'Paat ja meeskond, sõlmed, tuled,<br>meremärgid ja reeglid', free: 'Tasuta', party: 'Seltskonnamäng' },
+  en: { file: 'share-en.png', title: 'Learn the language of sailing', size: 40, sub: 'The boat and crew, knots, lights,<br>sea marks and rules', free: 'Free', party: 'Party quiz' },
+  sv: { file: 'share-sv.png', title: 'Lär dig seglingens språk', sub: 'Båten och besättningen, knopar, ljus,<br>sjömärken och regler', free: 'Gratis', party: 'Frågesport' },
+  fi: { file: 'share-fi.png', title: 'Opi purjehduksen kieli', sub: 'Vene ja miehistö, solmut, valot,<br>merimerkit ja säännöt', free: 'Ilmainen', party: 'Tietovisa' },
 };
 const page = (x) => `<style>${css}</style><body style="margin:0;width:1200px;height:630px;display:flex;align-items:center;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#2b83c9,#0b4f8a 55%,#0a2f57)">
 <div style="flex:1;padding:0 20px 0 70px">
