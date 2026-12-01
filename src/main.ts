@@ -815,7 +815,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
     };
     const also = term ? (LEARN().terms[term].alt ?? []).slice(0, 2) : [];
     // after naming a highlighted part, its description says what it is for (it would have given the answer away before)
-    const explain = Boolean(term) && (result === 'bad' || e.kind === 'pick');
+    const explain = Boolean(term) && (result === 'bad' || (e.kind === 'pick' && !isActivity(term!)));
     // other names and a description are worth a moment longer on screen
     const wait = AUTO_NEXT_MS + (also.length ? 1000 : 0) + (explain && result === 'ok' ? 2000 : 0);
     const next = button(t('next'), go, result === 'ok' ? 'btn primary auto' : 'btn primary');
@@ -905,7 +905,8 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         if (situation) list.el.classList.add('wide');
         const view = e.kind === 'pick' ? (situation ? situationView(e.term) : picture(e.term, true)) : null;
         const prompt = e.kind === 'pick'
-          ? [h('h2', null, situation ? t('qRule') : isActivity(e.term) ? t('qPickAction') : t('qPick'))]
+          // activities are learned from the picture and the description together, so it is shown right away
+          ? isActivity(e.term) ? [h('h2', null, t('qPickAction')), learnDesc(e.term)] : [h('h2', null, situation ? t('qRule') : t('qPick'))]
           : e.by === 'translation'
             ? [h('h2', null, t('qTranslate', { lang: LEARN().name })), h('div', { class: 'quote big' }, termHint(e.term))]
             : [h('h2', null, t('qDefine')), learnDesc(e.term)];
@@ -950,9 +951,13 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         };
         input.addEventListener('input', () => { check.disabled = !input.value.trim(); });
         // like every exercise: the picture, then the question, then the task and the answer
+        const hints: HTMLElement[] = [];
+        // activities: the description in the language learned, as in their other questions
+        if (isActivity(e.term)) hints.push(learnDesc(e.term));
+        if (bilingual()) hints.push(h('div', { class: 'quote' }, `${UI().name}: ${termHint(e.term)}`));
+        else if (!isActivity(e.term)) hints.push(h('div', { class: 'quote' }, termDesc(e.term)));
         body.replaceChildren(picture(e.term, true).el, h('h2', null, isActivity(e.term) ? t('qTypeAction') : t('qType')),
-          bilingual() ? h('div', { class: 'quote' }, `${UI().name}: ${termHint(e.term)}`) : h('div', { class: 'quote' }, termDesc(e.term)),
-          input, button(t('skip'), () => submit(true), 'btn link'));
+          ...hints, input, button(t('skip'), () => submit(true), 'btn link'));
         const check = checkButton(() => submit());
         if (matchMedia('(pointer: fine)').matches) input.focus();
         break;
