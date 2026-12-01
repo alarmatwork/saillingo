@@ -10,7 +10,7 @@ import { SCENES } from '../src/scenes/index.ts';
 const css = readFileSync(new URL('../dist/app.css', import.meta.url), 'utf8');
 const sc = SCENES.profile;
 const [w, hgt] = sc.size;
-const LOGO = `<svg viewBox="0 0 64 64" width="120" height="120"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M33 10 V44 H13 Q24 30 33 10Z" fill="#0b6fb8"/><path d="M37 16 Q50 30 52 44 H37Z" fill="#ffb703"/><path d="M10 48 H54 L48 56 H16Z" fill="#0b6fb8"/></svg>`;
+const LOGO = `<svg viewBox="0 0 64 64" width="104" height="104"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M33 10 V44 H13 Q24 30 33 10Z" fill="#0b6fb8"/><path d="M37 16 Q50 30 52 44 H37Z" fill="#ffb703"/><path d="M10 48 H54 L48 56 H16Z" fill="#0b6fb8"/></svg>`;
 
 // flags drawn as SVG, so they look the same everywhere (emoji flags don't show on Windows)
 const FLAG = {
@@ -31,7 +31,7 @@ const TEXT = {
 };
 const page = (x) => `<style>${css}</style><body style="margin:0;width:1200px;height:630px;display:flex;align-items:center;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#2b83c9,#0b4f8a 55%,#0a2f57)">
 <div style="flex:1;padding:0 20px 0 70px">
-  <div style="display:flex;align-items:center;gap:26px">${LOGO}<div style="font-size:104px;font-weight:900;letter-spacing:-2px">SailLingo</div></div>
+  <div style="display:flex;align-items:center;gap:26px">${LOGO}<div style="font-size:92px;font-weight:900;letter-spacing:-2px;white-space:nowrap">SailLingo<span style="font-size:52px;font-weight:800;letter-spacing:0;opacity:.75">.com</span></div></div>
   <div style="font-size:${x.size ?? 46}px;font-weight:800;margin-top:30px;line-height:1.15;white-space:nowrap">${x.title}</div>
   <div style="font-size:30px;margin-top:12px;opacity:.92;line-height:1.3">${x.sub}</div>
   <div style="display:flex;gap:20px;margin-top:28px;font-size:24px;font-weight:700">${langs}</div>

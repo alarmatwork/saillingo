@@ -41,3 +41,10 @@ test('a link names its language as ?lang=en or the short ?en', async () => {
   assert.equal(langFromLink('?lang=xx'), null);
   assert.equal(langFromLink(''), null);
 });
+
+test('the address is written SailLingo.com for people', async () => {
+  const { pretty, shown } = await import('../src/address.ts');
+  assert.equal(pretty('https://saillingo.com/?lang=en'), 'https://SailLingo.com/?lang=en');
+  assert.equal(shown('https://saillingo.com/#game=123456'), 'SailLingo.com/#game=123456');
+  assert.equal(pretty('https://alarmatwork.github.io/saillingo/'), 'https://alarmatwork.github.io/saillingo/');
+});

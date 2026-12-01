@@ -205,7 +205,7 @@ export const fi: LanguagePack = {
     reportPlaceholder: 'Mikä on vialla? (vapaaehtoinen)',
     reportSend: 'Lähetä',
     reportThanks: 'Kiitos! 🙌 Jokainen ilmoitus tekee SailLingosta paremman kaikille purjehtijoille. Tämä on yhteisön voima: yhdessä korjaamme asiat, joita yksi ihminen ei yksin koskaan huomaisi. ⛵',
-    moveTitle: 'SailLingolla on nyt oma osoite: saillingo.com',
+    moveTitle: 'SailLingolla on nyt oma osoite: SailLingo.com',
     moveText: 'Siirry sinne edistymisesi kanssa. Tämäkin osoite toimii edelleen.',
     moveButton: 'Siirry edistymisen kanssa',
     moved: 'Edistymisesi on nyt täällä: {xp} XP ⛵',

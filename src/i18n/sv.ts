@@ -200,7 +200,7 @@ export const sv: LanguagePack = {
     reportPlaceholder: 'Vad är fel? (valfritt)',
     reportSend: 'Skicka',
     reportThanks: 'Tack! 🙌 Varje rapport gör SailLingo bättre för alla seglare. Det är gemenskapens styrka: tillsammans rättar vi till sådant som en ensam person aldrig skulle märka. ⛵',
-    moveTitle: 'SailLingo har en egen adress: saillingo.com',
+    moveTitle: 'SailLingo har en egen adress: SailLingo.com',
     moveText: 'Flytta dit med dina framsteg. Den här adressen fungerar också i fortsättningen.',
     moveButton: 'Flytta med mina framsteg',
     moved: 'Dina framsteg finns här nu: {xp} XP ⛵',

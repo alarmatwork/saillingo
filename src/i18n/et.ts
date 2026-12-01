@@ -251,7 +251,7 @@ export const et: LanguagePack = {
     reportPlaceholder: 'Mis on valesti? (vabatahtlik)',
     reportSend: 'Saada',
     reportThanks: 'Aitäh! 🙌 Iga teade teeb SailLingo kõigi meresõitjate jaoks paremaks. See on kogukonna jõud: koos parandame asju, mida üks inimene üksi kunagi ei märkaks. ⛵',
-    moveTitle: 'SailLingol on nüüd oma aadress: saillingo.com',
+    moveTitle: 'SailLingol on nüüd oma aadress: SailLingo.com',
     moveText: 'Koli sinna koos oma edenemisega. See aadress töötab ka edasi.',
     moveButton: 'Koli koos edenemisega',
     moved: 'Sinu edenemine on nüüd siin: {xp} XP ⛵',

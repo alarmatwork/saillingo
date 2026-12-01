@@ -5,6 +5,7 @@ import { LANGS } from './i18n/index.ts';
 import { RANKS } from './levels.ts';
 import { Forbidden, VisitsBlocked, VisitsRefused, deleteMessage, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
+import { shown } from './address.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
 export interface AdminDeps {
@@ -266,7 +267,7 @@ export function createAdmin(d: AdminDeps) {
         h('small', null, `${KINDS[m.kind] ?? m.kind} · ${new Date(m.at).toLocaleString()} · ${m.lang}`),
         m.text && m.text !== '-' && h('p', null, m.text),
         (m.name || m.contact) && h('p', { class: 'hint' }, [m.name, m.contact].filter(Boolean).join(' · ')),
-        m.url && h('a', { href: m.url, target: '_blank', rel: 'noopener' }, m.url.replace(/^https?:\/\//, '')),
+        m.url && h('a', { href: m.url, target: '_blank', rel: 'noopener' }, shown(m.url)),
         m.context && h('details', null, h('summary', null, 'What was on screen'), h('pre', null, m.context)),
         h('button', { type: 'button', class: 'btn ghost small', onclick: async () => {
           const token = await d.token();

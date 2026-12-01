@@ -18,6 +18,7 @@ import { liveAvailable, liveOnHome } from './live/backend.ts';
 import { createLive } from './live/ui.ts';
 import { createAdmin } from './adminView.ts';
 import { GOALS, RANKS, goalOf, levelOf, todayXp } from './levels.ts';
+import { pretty } from './address.ts';
 import { MOVE_LIVE, moveLink, onOldAddress, takeMoved } from './move.ts';
 import { installWay, isStandalone, onInstallChange, onInstalled, promptInstall } from './install.ts';
 import { MASTERED, boxOf, currentStreak, defaultState, lessonStars, loadState, openTopic, practiceTerms, progressOf, recordSession, recordTest, saveState, unlockNext , hasSavedState } from './store.ts';
@@ -752,7 +753,7 @@ function toast(message: string, action?: { label: string; run: () => void }) {
 }
 
 async function share(target: string, title: string) {
-  const base = location.href.split('#')[0];
+  const base = pretty(location.href.split('#')[0]);
   const url = target ? `${base}#${linkTo(target)}` : base;
   if (navigator.share) {
     try {

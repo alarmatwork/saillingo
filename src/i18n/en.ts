@@ -194,7 +194,7 @@ export const enUi = {
   reportPlaceholder: 'What is wrong? (optional)',
   reportSend: 'Send',
   reportThanks: 'Thank you! 🙌 Every report makes SailLingo better for all sailors. This is the power of a community: together we fix things that one person alone would never notice. ⛵',
-  moveTitle: 'SailLingo has its own address: saillingo.com',
+  moveTitle: 'SailLingo has its own address: SailLingo.com',
   moveText: 'Move there with your progress. This address keeps working too.',
   moveButton: 'Move with my progress',
   moved: 'Your progress is here now: {xp} XP ⛵',

@@ -5,6 +5,7 @@ import { h } from '../dom.ts';
 import { FALLBACK, LANGS, LANG_LIST } from '../i18n/index.ts';
 import { plain, type UiKey } from '../i18n/types.ts';
 import { SCENES } from '../scenes/index.ts';
+import { pretty, shown } from '../address.ts';
 import type { Scene } from '../scenes/types.ts';
 import { sceneView } from '../sceneView.ts';
 import { situationView } from '../situationView.ts';
@@ -40,7 +41,7 @@ export function createLive(d: LiveDeps) {
     return s;
   };
   const btn = (label: string, onclick: () => void, cls = 'btn primary', disabled = false) => h('button', { type: 'button', class: cls, onclick, disabled }, label);
-  const base = () => location.href.split('#')[0];
+  const base = () => pretty(location.href.split('#')[0]);
   const copy = async (url: string, t: ReturnType<typeof text>) => {
     try {
       await navigator.clipboard.writeText(url);
@@ -358,7 +359,7 @@ export function createLive(d: LiveDeps) {
             h('h1', null, `🎉 ${t('liveTitle')}`),
             h('div', { class: 'invite' },
               h('div', { class: 'qr', html: qr(joinUrl) }),
-              h('div', null, h('small', null, t('liveJoinAt')), h('b', { class: 'url' }, joinUrl.replace(/^https?:\/\//, '')),
+              h('div', null, h('small', null, t('liveJoinAt')), h('b', { class: 'url' }, shown(joinUrl)),
                 h('small', null, t('liveWithCode')), h('div', { class: 'bigcode' }, `${code.slice(0, 3)} ${code.slice(3)}`))),
             roster,
           ];
@@ -462,7 +463,7 @@ export function createLive(d: LiveDeps) {
         h('section', { class: 'settings' },
           h('b', null, `1. 📺 ${t('liveScreenTitle')}`),
           h('p', { class: 'hint' }, t('liveScreenHint')),
-          h('code', { class: 'url' }, screenUrl.replace(/^https?:\/\//, '')),
+          h('code', { class: 'url' }, shown(screenUrl)),
           h('div', { class: 'actions' },
             btn(t('liveCopy'), () => void copy(screenUrl, t), 'btn ghost small'),
             btn(t('liveOpenScreen'), () => window.open(screenUrl, '_blank'), 'btn ghost small'),
@@ -491,7 +492,7 @@ export function createLive(d: LiveDeps) {
       if (asScreen) {
         const full = ph.phase === 'lobby' && document.fullscreenEnabled && !document.fullscreenElement
           && h('button', { type: 'button', class: 'fullscreen', title: 'Fullscreen', 'aria-label': 'Fullscreen', onclick: () => { void document.documentElement.requestFullscreen().catch(() => {}); } }, '⛶');
-        return root.replaceChildren(...[full, h('div', { class: 'corner' }, `🎉 ${joinUrl.replace(/^https?:\/\//, '')}`), ...screenBody(ph)].filter((x): x is HTMLElement => Boolean(x)));
+        return root.replaceChildren(...[full, h('div', { class: 'corner' }, `🎉 ${shown(joinUrl)}`), ...screenBody(ph)].filter((x): x is HTMLElement => Boolean(x)));
       }
       let body: (Node | false | null | undefined)[];
       if (isHost() && ph.phase === 'lobby') body = hostLobby();
