@@ -415,7 +415,7 @@ export const et: LanguagePack = {
     winch: { name: 'vints', desc: 'Trummel, mille ümber keeratakse [ots], et seda suurema jõuga tõmmata.' },
     cleat: { name: 'knaap', accept: ['klamp'], desc: 'Kahe sarvega kinnitus, mille külge seotakse [ots].' },
     traveler: { name: 'grootsoodi kelk', alt: ['grootsoodi tallas'], accept: ['soodikelk', 'traveller', 'traveler'], desc: 'Siin koos liuguriga, millega nihutatakse suure purje soodi kinnituskohta ühelt pardalt teisele.' },
-    fender: { name: 'vender', desc: 'Pehme padi, mis riputatakse üle parda, et kaitsta keret kai ääres.' },
+    fender: { name: 'vender', alt: ['fender'], accept: ['vendrid', 'fendrid'], desc: 'Pehme padi, mis riputatakse üle parda, et kaitsta keret kai ääres.' },
     wheel: { name: 'rooliratas', accept: ['rooli ratas', 'tüüriratas'], desc: 'Suurema paadi kokpitis olev ratas, millega roolilehte pööratakse ja paati juhitakse. Väiksematel paatidel on selle asemel roolipinn.' },
     mooringline: { name: 'kinnitusots', accept: ['kinnitustross', 'kinnitusotsad', 'otsad', 'ots'], desc: '[Ots], millega paat seotakse kai külge.' },
 
