@@ -88,4 +88,13 @@ export const activities = catalog('activities', '#e8eef7', [
     <path d="M4 214 H96 Q90 236 76 238 H18 Q8 236 4 214 Z" fill="${HULL}" stroke="${DARK}" stroke-width="2.5" stroke-linejoin="round"/>
     <rect x="44" y="204" width="16" height="10" rx="2" fill="${DARK}"/>
     <path d="M52 196 V202" stroke="#e9b949" stroke-width="4" stroke-linecap="round"/>`],
+  // weighing anchor: the chain is hauled in and the anchor comes up off the bottom
+  ['weigh', `<rect x="0" y="96" width="187" height="194" fill="${SEA}"/>
+    <path d="M0 96 q16 -8 31 0 t31 0 t31 0 t31 0 t31 0 t31 0" fill="none" stroke="#1e88c9" stroke-width="4"/>
+    <path d="M8 86 H112 Q106 104 92 106 H22 Q12 104 8 86 Z" fill="${HULL}" stroke="${DARK}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M60 86 V34" stroke="${DARK}" stroke-width="4"/>
+    <rect x="0" y="262" width="187" height="28" fill="#e2c48d"/>
+    <path d="M108 96 Q116 140 120 176" fill="none" stroke="${DARK}" stroke-width="4" stroke-dasharray="7 4"/>
+    <path d="M120 176 V200 M106 192 Q120 210 134 192" fill="none" stroke="${DARK}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M160 236 V150" stroke="${ARROW}" stroke-width="5" stroke-linecap="round"/><path d="M160 136 l-10 16 h20 Z" fill="${ARROW}"/>`],
 ], '#ffffff', '', { cols: 4, w: 187, h: 232, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });

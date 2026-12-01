@@ -466,6 +466,7 @@ export const en: LanguagePack = {
     warp: { name: 'warp', accept: ['warping'], desc: 'To move the boat along the quay by hand or with a winch by pulling on her lines, without using the engine.' },
     hoist: { name: 'hoist', alt: ['raise'], accept: ['hoisting', 'hoist the sails', 'raise the sails'], desc: 'To pull a sail or a flag up the mast with its halyard.' },
     bunker: { name: 'bunker', alt: ['refuel', 'take on fuel'], accept: ['bunkering', 'refuelling', 'refueling'], desc: 'To fill the boat\'s fuel tank, e.g. at the fuel berth in a harbour.' },
+    weigh: { name: 'weigh anchor', alt: ['raise the anchor'], accept: ['weigh', 'weighing anchor', 'up anchor', 'raise anchor'], desc: 'To break the hook out of the bottom and bring it up on board, by hand or with the windlass.' },
     anchorchain: { name: 'anchor chain', alt: ['anchor cable', 'anchor rode', 'rode', 'chain'], desc: 'The row of metal links that joins the hook on the bottom to the boat.' },
     fluke: { name: 'fluke', alt: ['anchor fluke', 'palm'], desc: 'The pointed blade of an anchor that digs into the bottom.' },
     windlass: { name: 'windlass', alt: ['anchor windlass', 'anchor winch'], desc: 'The winch on the foredeck that raises and lowers the anchor.' },

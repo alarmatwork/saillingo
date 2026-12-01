@@ -471,6 +471,7 @@ export const fi: LanguagePack = {
     warp: { name: 'varpata', accept: ['varppaus', 'varpata vene'], desc: 'Siirtää venettä laiturin vieressä köysien avulla käsin tai vinssillä, ilman konetta.' },
     hoist: { name: 'nostaa purje', accept: ['nostaa', 'nostaa purjeet', 'purjeen nosto'], desc: 'Vetää purje tai lippu ylös mastoon fallilla.' },
     bunker: { name: 'bunkrata', alt: ['tankata'], accept: ['bunkraus'], desc: 'Täyttää veneen polttoainetankki, esimerkiksi sataman tankkauslaiturilla.' },
+    weigh: { name: 'nostaa ankkuri', accept: ['nostaa ankkurin', 'ankkurin nosto', 'ankkurin nostaminen'], desc: 'Irrottaa ankkuri pohjasta ja vetää se ylös veneeseen käsin tai ankkurivinssillä.' },
     anchorchain: { name: 'ankkuriketju', accept: ['ketju'], desc: 'Metallilenkeistä koostuva ketju, joka yhdistää pohjassa olevan koukun veneeseen.' },
     fluke: { name: 'ankkurin kynsi', alt: ['kynsi', 'lapa'], desc: 'Ankkurin terävä lapa, joka kaivautuu pohjaan.' },
     windlass: { name: 'ankkurivinssi', alt: ['ankkurivintturi'], desc: 'Keulakannen vinssi, jolla ankkuri nostetaan ja lasketaan.' },

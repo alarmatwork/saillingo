@@ -22,7 +22,7 @@ export const TERM_IDS = [
   // who gives way?
   'rovertaking', 'rpowersail', 'rcrossing', 'rheadon', 'rporttack', 'rwindward', 'rnarrow',
   // activities (verbs)
-  'beat', 'reef', 'trim', 'rig', 'lash', 'moor', 'anchoring', 'navigate', 'warp', 'hoist', 'bunker',
+  'beat', 'reef', 'trim', 'rig', 'lash', 'moor', 'anchoring', 'navigate', 'warp', 'hoist', 'bunker', 'weigh',
   // advanced: anchoring & harbour
   'anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth',
   'quay', 'bollard', 'lighthouse', 'breakwater', 'buoy',
@@ -110,7 +110,7 @@ const LESSON_LIST = [
   { id: 'harbour1', topic: 'harbour', terms: ['anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth'] },
   { id: 'harbour2', topic: 'harbour', terms: ['quay', 'bollard', 'lighthouse', 'breakwater', 'buoy'] },
   { id: 'activities1', topic: 'activities', terms: ['hoist', 'trim', 'beat', 'reef', 'rig'] },
-  { id: 'activities2', topic: 'activities', terms: ['moor', 'warp', 'anchoring', 'lash', 'navigate', 'bunker'] },
+  { id: 'activities2', topic: 'activities', terms: ['moor', 'warp', 'anchoring', 'weigh', 'lash', 'navigate', 'bunker'] },
   { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] },
   { id: 'downwind1', topic: 'downwind', terms: ['spinnaker', 'spinnakerpole', 'guy', 'spinsheet'] },
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },

@@ -468,6 +468,7 @@ export const sv: LanguagePack = {
     warp: { name: 'varpa', alt: ['förhala'], accept: ['varpning'], desc: 'Att flytta båten längs kajen med hjälp av linorna, för hand eller med vinsch, utan motor.' },
     hoist: { name: 'hissa', accept: ['hissning', 'hissa segel', 'hissa seglen'], desc: 'Att dra upp ett segel eller en flagga i masten med fallet.' },
     bunker: { name: 'bunkra', alt: ['tanka'], accept: ['bunkring'], desc: 'Att fylla båtens bränsletank, till exempel vid bränslebryggan i en hamn.' },
+    weigh: { name: 'lätta ankar', alt: ['ta upp ankaret'], accept: ['lätta', 'lättar ankar', 'ankarlättning'], desc: 'Att bryta loss ankaret från botten och ta upp det ombord, för hand eller med ankarspelet.' },
     anchorchain: { name: 'ankarkätting', alt: ['kätting'], accept: ['ankarkättingen', 'ankarkättingar', 'ankarkättingarna', 'kättingen'], desc: 'Raden av metallänkar som förbinder kroken på botten med båten.' },
     fluke: { name: 'fly', accept: ['flyet', 'flyn'], desc: 'Ankarets spetsiga blad som gräver sig ner i botten.' },
     windlass: { name: 'ankarspel', accept: ['ankarspelet', 'ankarspelen'], desc: 'Vinschen på fördäcket som hissar upp och firar ner ankaret.' },
