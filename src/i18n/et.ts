@@ -561,7 +561,7 @@ export const et: LanguagePack = {
 
     bowline: { name: 'paalisõlm', alt: ['paalsteek'], accept: ['paalsõlm', 'paalsteegid'], desc: 'Teeb [otsa] lõppu kinnise aasa, mis ei libise ega tõmbu koomale. Sellega seotakse soot purje külge või visatakse aas pollarile; teda kutsutakse sõlmede kuningaks.' },
     figure8: { name: 'kaheksasõlm', accept: ['kaheksa', 'kaheksane sõlm'], desc: 'Paks sõlm [otsa] lõpus, et see ei jookseks plokist või stopperist välja; seotakse näiteks soodide otstesse.' },
-    clovehitch: { name: 'veeblingusõlm', alt: ['veebling', 'seasõrg'], accept: ['veeblingsõlm', 'veeblingusõlmed'], desc: 'Kiire sõlm ümber posti, reelingutoe või toru: kaks käiku, mis lõikuvad. Sellega riputatakse näiteks fendrid reelingu külge.' },
+    clovehitch: { name: 'veeblingusõlm', alt: ['veebling', 'seasõrg'], accept: ['veeblingsõlm', 'veeblingusõlmed'], desc: 'Kiire sõlm ümber posti, reelingutoe või toru: kaks käiku, mis lõikuvad. Sellega riputatakse näiteks vendrid reelingu külge.' },
     reefknot: { name: 'õigesõlm', alt: ['rehvisõlm'], accept: ['rehvsõlm'], desc: 'Seob kokku sama [otsa] kaks lõppu, näiteks rehvnipleid ümber kokku pandud purje alumise osa. Erineva jämedusega otste ühendamiseks see ei sobi.' },
     sheetbend: { name: 'soodisõlm', accept: ['soodsõlm'], desc: 'Ühendab kaks erineva jämedusega [otsa]: peenem seotakse ümber jämedama aasa.' },
     anchorbend: { name: 'kalurisõlm', alt: ['ankrusõlm', 'kalamehesõlm'], desc: 'Kinnitab [otsa] rõnga külge, näiteks ankru või poi rõngasse: täiskäik ümber rõnga ja poolsõlm läbi selle. Peab ka siis, kui [ots] tõmbleb.' },
