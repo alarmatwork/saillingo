@@ -207,4 +207,13 @@ export const onboard = catalog('onboard', '#e3f1e6', [
     <path d="M150 40 q0 -14 14 -14" fill="none" stroke="#9aa6b2" stroke-width="12" stroke-linecap="round"/>
     <path d="M172 26 q8 8 4 18 M178 20 q12 10 6 26" fill="none" stroke="${SEA}" stroke-width="4" stroke-linecap="round"/>
     <path d="M80 166 H104" stroke="#d62828" stroke-width="6" stroke-linecap="round"/>`],
+  // an open logbook with ruled columns (time, course, log, weather) and a pen
+  ['logbook', `<path d="M93 92 Q60 78 18 86 V236 Q60 228 93 242 Q126 228 168 236 V86 Q126 78 93 92 Z" fill="#1d4e89" stroke="#12263a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M93 98 Q62 86 26 92 V226 Q62 220 93 232 Z" fill="#fbf7ec" stroke="#b9ad8f" stroke-width="2"/>
+    <path d="M93 98 Q124 86 160 92 V226 Q124 220 93 232 Z" fill="#fbf7ec" stroke="#b9ad8f" stroke-width="2"/>
+    <path d="M93 98 V232" stroke="#9c8f70" stroke-width="2"/>
+    <g stroke="#9fb3c8" stroke-width="1.5"><path d="M32 118 H86 M32 136 H86 M32 154 H86 M32 172 H86 M32 190 H86 M32 208 H86"/><path d="M100 118 H154 M100 136 H154 M100 154 H154 M100 172 H154 M100 190 H154 M100 208 H154"/></g>
+    <path d="M50 104 V214 M68 104 V214 M118 104 V214 M136 104 V214" stroke="#d98b8b" stroke-width="1.2"/>
+    <g stroke="#33414d" stroke-width="2" stroke-linecap="round" fill="none"><path d="M36 128 h8 M54 128 h9 M72 128 h10 M36 146 h8 M54 146 h10 M72 146 h7 M36 164 h8 M54 164 h8 M72 164 h11 M104 128 h8 M122 128 h9 M140 128 h8 M104 146 h8 M122 146 h6"/></g>
+    <path d="M150 210 L112 154" stroke="#e4572e" stroke-width="7" stroke-linecap="round"/><path d="M112 154 l-5 -9 l9 4 Z" fill="#33414d"/>`],
 ], '#ffffff', '', { cols: 4, w: 187, h: 232, gapX: 10.5, gapY: 10, x0: 10, y0: 12 });

@@ -553,6 +553,7 @@ export const fi: LanguagePack = {
     berth: { name: 'punkka', alt: ['koija', 'pritsi'], accept: ['punkat'], desc: 'Kapea makuupaikka veneessä tai laivassa.' },
     bilge: { name: 'pilssi', accept: ['pilssit'], desc: 'Rungon sisäpuolen alin tila lattian alla, johon veneeseen päässyt vesi kerääntyy.' },
     bilgepump: { name: 'pilssipumppu', alt: ['lenssipumppu'], accept: ['pilssipumput', 'tyhjennyspumppu'], desc: 'Pumppu, joka poistaa rungon pohjalle kertyneen veden.' },
+    logbook: { name: 'lokikirja', alt: ['laivapäiväkirja'], accept: ['lokikirjat', 'loki'], desc: 'Kirja, johon matkan tiedot kirjataan: kellonajat, kurssi, nopeus, sää ja kaikki tärkeät tapahtumat aluksella.' },
 
     captain: { name: 'kapteeni', alt: ['päällikkö', 'kippari'], accept: ['laivan päällikkö'], desc: 'Laivan johtaja, joka vastaa aluksesta, miehistöstä ja matkustajista; hänen sanansa on laivalla viimeinen.' },
     mate: { name: 'perämies', alt: ['yliperämies'], accept: ['vahtiperämies', 'perämiehet'], desc: 'Kapteenin apuna toimiva päällystön jäsen: pitää vahtia, navigoi ja johtaa laivaa kapteenin sijasta.' },

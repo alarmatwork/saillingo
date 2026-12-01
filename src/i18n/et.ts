@@ -552,6 +552,7 @@ export const et: LanguagePack = {
     berth: { name: 'koi', alt: ['magamiskoi'], accept: ['koid'], desc: 'Kitsas magamisase paadis või laevas.' },
     bilge: { name: 'pilss', alt: ['nõru'], accept: ['pilsid', 'pils'], desc: 'Kere kõige madalam osa põrandalaudade all, kuhu koguneb paati sattunud vesi.' },
     bilgepump: { name: 'pilsipump', alt: ['lensipump'], accept: ['nõrupump', 'pilsipumbad', 'lensipumbad', 'pilssipump'], desc: 'Pump, mis pumpab kere põhja kogunenud vee üle parda.' },
+    logbook: { name: 'logiraamat', alt: ['laevapäevik'], accept: ['logiraamatud', 'logi', 'laevapäevikud'], desc: 'Raamat, kuhu kirjutatakse üles reisi andmed: kellaajad, kurss, kiirus, ilm ja kõik olulised sündmused pardal.' },
 
     captain: { name: 'kapten', alt: ['laevakapten', 'kipper'], accept: ['kaptenid'], desc: 'Laeva juht, kes vastutab laeva, meeskonna ja reisijate eest; tema sõna on pardal viimane.' },
     mate: { name: 'tüürimees', alt: ['vanemtüürimees', 'vahitüürimees'], accept: ['tüürimehed'], desc: 'Laevajuhtimise ohvitser ja kapteni abi: peab vahti, navigeerib ja juhib laeva kapteni asemel.' },

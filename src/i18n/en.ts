@@ -548,6 +548,7 @@ export const en: LanguagePack = {
     berth: { name: 'berth', alt: ['bunk'], desc: 'A narrow bed on a boat or a ship.' },
     bilge: { name: 'bilge', alt: ['bilges'], desc: 'The lowest space inside the hull, below the floor, where any water that gets in collects.' },
     bilgepump: { name: 'bilge pump', alt: ['bilgepump'], desc: 'The pump that removes the water that collects at the bottom of the hull.' },
+    logbook: { name: 'logbook', alt: ['log', 'log book', 'ship\'s log'], accept: ['logbooks', 'logs', 'deck log'], desc: 'The book where the voyage is written down: times, course, speed, weather and anything important that happens on board.' },
 
     captain: { name: 'captain', alt: ['skipper', 'master'], desc: 'The person in command of the ship, responsible for the vessel, the crew and the passengers; their word is final on board.' },
     mate: { name: 'mate', alt: ['first mate', 'chief mate', 'chief officer'], desc: 'The officer who stands watches, navigates and takes command when the captain is away.' },

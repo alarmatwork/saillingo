@@ -472,6 +472,7 @@ export const sv: LanguagePack = {
     berth: { name: 'koj', accept: ['kojen', 'kojer', 'kojerna'], desc: 'En smal säng på en båt eller ett fartyg.' },
     bilge: { name: 'kölsvin', accept: ['kölsvinet', 'bilge', 'bilgen'], desc: 'Det lägsta utrymmet inne i skrovet, under durken, där vatten som kommer in samlas.' },
     bilgepump: { name: 'länspump', accept: ['länspumpen', 'länspumpar', 'länspumparna'], desc: 'Pumpen som tar bort vattnet som samlas i skrovets botten.' },
+    logbook: { name: 'loggbok', alt: ['skeppsdagbok'], accept: ['loggboken', 'loggböcker', 'skeppsdagboken'], desc: 'Boken där resan skrivs ner: tider, kurs, fart, väder och allt viktigt som händer ombord.' },
     captain: { name: 'kapten', alt: ['befälhavare', 'skeppare'], accept: ['kaptenen', 'kaptener', 'befälhavaren', 'skepparen'], desc: 'Personen som för befäl ombord och ansvarar för fartyget, besättningen och passagerarna; det är hen som har sista ordet.' },
     mate: { name: 'styrman', accept: ['styrmannen', 'styrmän', 'styrmännen'], desc: 'Den som går vakt, navigerar och tar över befälet när kaptenen inte är där.' },
     bosun: { name: 'båtsman', accept: ['båtsmannen', 'båtsmän', 'båtsmännen'], desc: 'Chefen för däcksbesättningen: leder matroserna och sköter däcksarbetet, linorna och ankarutrustningen.' },

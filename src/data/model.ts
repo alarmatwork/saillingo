@@ -31,7 +31,7 @@ export const TERM_IDS = [
   'block', 'shackle', 'turnbuckle', 'carabiner', 'clutch', 'winchhandle', 'fairlead', 'tackle',
   // advanced: everyday words on board
   'bowsprit', 'gunwale', 'porthole', 'propeller', 'outboard',
-  'boathook', 'galley', 'berth', 'bilge', 'bilgepump',
+  'boathook', 'galley', 'berth', 'bilge', 'bilgepump', 'logbook',
   // advanced: who works on a ship
   'captain', 'mate', 'bosun', 'seaman', 'deckboy',
   'cook', 'engineer', 'helmsman', 'pilot', 'shipowner',
@@ -112,7 +112,7 @@ const LESSON_LIST = [
   { id: 'hardware1', topic: 'hardware', terms: ['block', 'shackle', 'turnbuckle', 'carabiner'] },
   { id: 'hardware2', topic: 'hardware', terms: ['clutch', 'winchhandle', 'fairlead', 'tackle'] },
   { id: 'onboard1', topic: 'onboard', terms: ['bowsprit', 'gunwale', 'porthole', 'propeller', 'outboard'] },
-  { id: 'onboard2', topic: 'onboard', terms: ['boathook', 'galley', 'berth', 'bilge', 'bilgepump'] },
+  { id: 'onboard2', topic: 'onboard', terms: ['boathook', 'galley', 'berth', 'bilge', 'bilgepump', 'logbook'] },
   { id: 'crew1', topic: 'crew', terms: ['captain', 'mate', 'bosun', 'seaman', 'deckboy'] },
   { id: 'crew2', topic: 'crew', terms: ['cook', 'engineer', 'helmsman', 'pilot', 'shipowner'] },
   { id: 'knots1', topic: 'knots', terms: ['bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend'] },
