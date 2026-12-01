@@ -16,15 +16,17 @@ const LOGO = `<svg viewBox="0 0 64 64" width="120" height="120"><circle cx="32" 
 const FLAG = {
   et: `<svg viewBox="0 0 33 21"><rect width="33" height="7" fill="#0072ce"/><rect y="7" width="33" height="7" fill="#000"/><rect y="14" width="33" height="7" fill="#fff"/></svg>`,
   en: `<svg viewBox="0 0 60 30"><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></svg>`,
+  sv: `<svg viewBox="0 0 16 10"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg>`,
   fi: `<svg viewBox="0 0 18 11"><rect width="18" height="11" fill="#fff"/><rect x="5" width="3" height="11" fill="#002f6c"/><rect y="4" width="18" height="3" fill="#002f6c"/></svg>`,
 };
-const LANGS = [['et', 'Eesti'], ['en', 'English'], ['fi', 'Suomi']];
+const LANGS = [['et', 'Eesti'], ['en', 'English'], ['fi', 'Suomi'], ['sv', 'Svenska']];
 const flag = (code) => `<span style="display:inline-flex;width:44px;height:28px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 2px #fff8">${FLAG[code].replace('<svg ', '<svg width="44" height="28" preserveAspectRatio="none" ')}</span>`;
 const langs = LANGS.map(([c, n]) => `<span style="display:inline-flex;align-items:center;gap:12px">${flag(c)}${n}</span>`).join('');
 
 const TEXT = {
   et: { file: 'share.png', title: 'Õpi purjetamise keelt', sub: 'Paadi osad, varustus, tuled ja reeglid<br>piltide ja lühikeste harjutustega', free: 'Tasuta', party: 'Seltskonnamäng' },
   en: { file: 'share-en.png', title: 'Learn the language of sailing', size: 40, sub: 'Boat parts, gear, lights and rules<br>with pictures and short exercises', free: 'Free', party: 'Party quiz' },
+  sv: { file: 'share-sv.png', title: 'Lär dig seglingens språk', sub: 'Båtens delar, utrustning, ljus och regler<br>med bilder och korta övningar', free: 'Gratis', party: 'Frågesport' },
   fi: { file: 'share-fi.png', title: 'Opi purjehduksen kieli', sub: 'Veneen osat, varusteet, valot ja säännöt<br>kuvien ja lyhyiden harjoitusten avulla', free: 'Ilmainen', party: 'Tietovisa' },
 };
 const page = (x) => `<style>${css}</style><body style="margin:0;width:1200px;height:630px;display:flex;align-items:center;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#2b83c9,#0b4f8a 55%,#0a2f57)">
@@ -32,7 +34,7 @@ const page = (x) => `<style>${css}</style><body style="margin:0;width:1200px;hei
   <div style="display:flex;align-items:center;gap:26px">${LOGO}<div style="font-size:104px;font-weight:900;letter-spacing:-2px">SailLingo</div></div>
   <div style="font-size:${x.size ?? 46}px;font-weight:800;margin-top:30px;line-height:1.15;white-space:nowrap">${x.title}</div>
   <div style="font-size:30px;margin-top:12px;opacity:.92;line-height:1.3">${x.sub}</div>
-  <div style="display:flex;gap:28px;margin-top:28px;font-size:27px;font-weight:700">${langs}</div>
+  <div style="display:flex;gap:20px;margin-top:28px;font-size:24px;font-weight:700">${langs}</div>
   <div style="display:flex;gap:12px;margin-top:24px;font-size:25px;font-weight:700;flex-wrap:wrap">
     <span style="background:#ffd166;color:#12263a;border-radius:99px;padding:8px 20px">${x.free}</span>
     <span style="background:#ffffff26;border-radius:99px;padding:8px 20px">🎉 ${x.party}</span>

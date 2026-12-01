@@ -11,16 +11,23 @@ const PREVIEW = {
   en: {
     locale: 'en_GB',
     title: 'SailLingo – learn the language of sailing',
-    desc: 'Boat parts, gear, lights and rules with pictures and short exercises. Free, in Estonian, English and Finnish. Party quiz on the big screen.',
-    image: 'share-en.png?v=1',
+    desc: 'Boat parts, gear, lights and rules with pictures and short exercises. Free, in Estonian, English, Finnish and Swedish. Party quiz on the big screen.',
+    image: 'share-en.png?v=2',
     alt: 'SailLingo: learn the language of sailing. A picture of a sailing boat.',
   },
   fi: {
     locale: 'fi_FI',
     title: 'SailLingo – opi purjehduksen kieli',
-    desc: 'Veneen osat, varusteet, valot ja säännöt kuvien ja lyhyiden harjoitusten avulla. Ilmainen, viroksi, englanniksi ja suomeksi. Tietovisa isolla näytöllä.',
-    image: 'share-fi.png?v=1',
+    desc: 'Veneen osat, varusteet, valot ja säännöt kuvien ja lyhyiden harjoitusten avulla. Ilmainen, viroksi, englanniksi, suomeksi ja ruotsiksi. Tietovisa isolla näytöllä.',
+    image: 'share-fi.png?v=2',
     alt: 'SailLingo: opi purjehduksen kieli. Kuva purjeveneestä.',
+  },
+  sv: {
+    locale: 'sv_SE',
+    title: 'SailLingo – lär dig seglingens språk',
+    desc: 'Båtens delar, utrustning, ljus och regler med bilder och korta övningar. Gratis, på svenska, engelska, finska och estniska. Frågesport på stor skärm.',
+    image: 'share-sv.png?v=1',
+    alt: 'SailLingo: lär dig seglingens språk. Bild av en segelbåt.',
   },
 };
 

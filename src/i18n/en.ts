@@ -80,7 +80,7 @@ export const enUi = {
   rankTitle: 'Where your XP stands among all players with a saved score. Tap for more.',
   search: 'Search',
   searchPlaceholder: 'Search for a term, e.g. tiller',
-  searchHint: 'Search in English, Estonian or Finnish. Small typos are fine.',
+  searchHint: 'Search in English, Estonian, Finnish or Swedish. Small typos are fine.',
   searchNone: 'No term matches "{q}" yet.',
   showInMyLanguage: 'Show in my language',
   wordExplained: 'Word explained',

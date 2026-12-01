@@ -13,7 +13,7 @@ A free game for learning the language of sailing (boat parts, gear, wind and man
 style of a language-learning app. It teaches a few terms at a time on a
 picture and keeps drilling until you know them.
 
-- Languages: **Estonian**, **English** and **Finnish** (more can be added, see below).
+- Languages: **Estonian**, **English**, **Finnish** and **Swedish** (more can be added, see below).
   You choose the language you speak and the language whose terms you want to
   learn separately, so it works for learning the vocabulary in your own
   language as well as in a foreign one.
@@ -271,3 +271,14 @@ Translated from English and checked against: the Finnish text of the COLREGs
 Traficom's chart legend and light list (Loistokirja) for light characters and
 marks; the Purjehduksen sanakirja and course material from SPV and Finnish
 sailing clubs for the parts of the boat and sailing terms.
+
+## Sources for the Swedish terms
+
+Every Swedish term was checked against at least two independent Swedish sources
+where they exist: Transportstyrelsen's sea traffic rules (TSFS 2009:44, the Swedish
+COLREGs) and sea-mark rules for lights, day shapes, marks and the steering rules;
+Swedish Wikipedia; sailing schools' and Scouterna's glossaries; Svensk Segling,
+SXK and Båtunionen material; and Swedish chandlers (Watski, Biltema, Hjertmans,
+Seldén) for gear names. The sources of each term, and the few that still need a
+Swedish sailor's check, are in `src/i18n/sources.ts`; `docs/terms.md` shows all
+languages side by side (`node --experimental-strip-types scripts/terms-table.mjs`).

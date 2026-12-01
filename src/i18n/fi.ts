@@ -91,7 +91,7 @@ export const fi: LanguagePack = {
     rankTitle: 'Missä XP:si on kaikkien tallennettujen pelaajien joukossa. Napauta saadaksesi lisätietoja.',
     search: 'Haku',
     searchPlaceholder: 'Hae termiä, esim. peräsin',
-    searchHint: 'Hae suomeksi, englanniksi tai viroksi. Pienet kirjoitusvirheet eivät haittaa.',
+    searchHint: 'Hae suomeksi, ruotsiksi, englanniksi tai viroksi. Pienet kirjoitusvirheet eivät haittaa.',
     searchNone: 'Hakua "{q}" vastaavaa termiä ei vielä ole.',
     showInMyLanguage: 'Näytä omalla kielelläni',
     wordExplained: 'Sanan selitys',
