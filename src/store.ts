@@ -25,7 +25,7 @@ export interface State {
   /** set while the player is signed in, so the next visit reconnects */
   account?: { name: string };
   /** last worked-out "TOP x %", kept for offline use */
-  rank?: { top: number; place?: number; nextXp?: number | null; change?: number; players: number; xp: number; at: number };
+  rank?: { top: number; place?: number; nextXp?: number | null; change?: number; players: number; xp: number; at: number; lang?: { code: string; top: number; nextXp: number | null; players: number } };
   /** the player closed the "sign in to keep your score" banner */
   loginDismissed?: boolean;
   /** the player closed the "add to home screen" note */

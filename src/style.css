@@ -584,3 +584,4 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .admin .chart line.mean { stroke: #e9772e; }
 .admin .chart text.median { fill: var(--ok); }
 .admin .chart text.mean { fill: #e9772e; }
+.rankdetails .rankhead { margin-top: 0.9em; }

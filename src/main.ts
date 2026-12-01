@@ -374,9 +374,9 @@ function rankTile() {
   if (!account.available || st.xp <= 0) return null;
   const r = st.rank;
   // refresh when the XP changed or the figure is older than ten minutes
-  if (!rankLoading && (!r || r.xp !== st.xp || Date.now() - r.at > 10 * 60_000)) {
+  if (!rankLoading && (!r || r.xp !== st.xp || (r.lang && r.lang.code !== st.learn) || Date.now() - r.at > 10 * 60_000)) {
     rankLoading = true;
-    fetchRank(st.xp, account.scored)
+    fetchRank(st.xp, account.scored, st.learn)
       .then((fresh) => {
         if (!fresh) return;
         // remember whether the standing went up or down, to show it as an arrow
@@ -433,9 +433,16 @@ function levelCard() {
 function rankDetails() {
   const r = st.rank;
   if (!rankOpen || !r || r.players < MIN_PLAYERS) return null;
+  const standing = (top: number, next: number | null | undefined) => [
+    h('span', { class: 'para' }, t('rankPlace', { top })),
+    h('span', { class: 'para' }, next === null || next === undefined ? t('rankFirst') : t('rankNext', { xp: next - r.xp + 1 }))];
+  // the same among the players who learn the terms in the same language (only once enough of them have a score)
+  const lang = r.lang && r.lang.code === st.learn ? r.lang : null;
   return h('div', { class: 'quote rankdetails' },
-    h('span', { class: 'para' }, t('rankPlace', { top: r.top })),
-    h('span', { class: 'para' }, r.nextXp === null || r.nextXp === undefined ? t('rankFirst') : t('rankNext', { xp: r.nextXp - r.xp + 1 })));
+    h('b', { class: 'para' }, t('rankAll')),
+    ...standing(r.top, r.nextXp),
+    lang && h('b', { class: 'para rankhead' }, t('rankLang', { lang: LANGS[lang.code]?.name ?? lang.code })),
+    lang && (lang.players >= MIN_PLAYERS ? standing(lang.top, lang.nextXp) : h('span', { class: 'para' }, t('rankLangFew'))));
 }
 
 // ---- messages to the developer -------------------------------------------------------

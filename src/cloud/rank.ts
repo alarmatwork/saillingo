@@ -19,7 +19,11 @@ export interface Rank {
   /** the XP the rank was worked out for */
   xp: number;
   at: number;
+  /** the same among the players who learn the terms in the same language */
+  lang?: LangRank;
 }
+
+export interface LangRank { code: string; top: number; nextXp: number | null; players: number }
 
 /** below this many players a percentage says nothing */
 export const MIN_PLAYERS = 5;
@@ -60,12 +64,40 @@ async function count(xpAbove: number | null): Promise<number> {
 }
 
 /**
+ * Where the XP stands among the players learning the same language. All their scores
+ * are read (only `xp`): a filter on the language and a count above an XP together
+ * would need a composite index in Firestore.
+ */
+async function langRank(xp: number, learn: string, counted: boolean): Promise<LangRank> {
+  const res = await fetch(endpoint('runQuery'), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: {
+      from: [{ collectionId: 'scores' }], select: { fields: [{ fieldPath: 'xp' }] },
+      where: { fieldFilter: { field: { fieldPath: 'learn' }, op: 'EQUAL', value: { stringValue: learn } } },
+    } }),
+  });
+  if (!res.ok) throw new Error(`query failed: ${res.status}`);
+  const rows = (await res.json()) as { document?: { fields?: { xp?: { integerValue?: string } } } }[];
+  const xs = rows.filter((r) => r.document).map((r) => Number(r.document!.fields?.xp?.integerValue ?? 0));
+  return langStanding(xp, xs, learn, counted);
+}
+
+/** TOP % and the next XP to reach among these scores (`counted`: the player's own score is one of them). */
+export function langStanding(xp: number, xs: number[], code: string, counted: boolean): LangRank {
+  const above = xs.filter((x) => x > xp);
+  const players = xs.length + (counted && xs.includes(xp) ? 0 : 1);
+  return { code, top: Math.max(1, Math.ceil(((above.length + 1) / players) * 100)), nextXp: above.length ? Math.min(...above) : null, players };
+}
+
+/**
  * @param xp       the player's XP
  * @param counted  true when the player's own score is already in the list (signed in)
  */
-export async function fetchRank(xp: number, counted: boolean): Promise<Rank | null> {
+export async function fetchRank(xp: number, counted: boolean, learn?: string): Promise<Rank | null> {
   if (!FIREBASE_CONFIG) return null;
-  const [total, higher, nextXp] = await Promise.all([count(null), count(xp), nextAbove(xp)]);
+  const [total, higher, nextXp, lang] = await Promise.all([count(null), count(xp), nextAbove(xp),
+    learn ? langRank(xp, learn, counted).catch(() => undefined) : undefined]);
   const players = total + (counted ? 0 : 1);
-  return { top: Math.max(1, Math.ceil(((higher + 1) / players) * 100)), place: higher + 1, nextXp, players, xp, at: Date.now() };
+  return { top: Math.max(1, Math.ceil(((higher + 1) / players) * 100)), place: higher + 1, nextXp, players, xp, at: Date.now(), lang };
 }

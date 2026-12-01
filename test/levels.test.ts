@@ -40,3 +40,11 @@ test('admin: a value is placed inside its XP range on the chart', async () => {
   assert.equal(barPosition(450, [0, 100, 300]), 2.5);
   assert.equal(barPosition(5000, [0, 100, 300]), 3);
 });
+
+test('rank among the players of one language', async () => {
+  const { langStanding } = await import('../src/cloud/rank.ts');
+  // own score (50) is among the five
+  assert.deepEqual(langStanding(50, [10, 50, 70, 90, 200], 'et', true), { code: 'et', top: 80, nextXp: 70, players: 5 });
+  // not saved yet: counted as one more
+  assert.deepEqual(langStanding(300, [10, 50, 70, 90], 'et', false), { code: 'et', top: 20, nextXp: null, players: 5 });
+});
