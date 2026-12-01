@@ -575,3 +575,5 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .lvinfo li:not(.now):not(.past) .lvbadge { background: var(--line); color: var(--muted); box-shadow: none; }
 .lvbadge.small { width: 24px; height: 24px; font-size: 0.8rem; box-shadow: inset 0 0 0 2px #ffd166; }
 .lvinfo p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.langtable th { text-align: left; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.langtable td:not(:first-child), .langtable th:not(:first-child) { text-align: right; }

@@ -19,3 +19,14 @@ test('the daily goal counts today only and reports reaching it once', () => {
   assert.equal(todayXp(s, day), 90);
   assert.equal(todayXp(s, new Date(2026, 11, 2, 10)), 0);
 });
+
+test('admin: players are counted per XP range and per language', async () => {
+  const { xpDistribution, byLanguage } = await import('../src/admin.ts');
+  const bars = xpDistribution([{ xp: 0 }, { xp: 24 }, { xp: 25 }, { xp: 9000 }]);
+  assert.equal(bars[0].value, 2);
+  assert.equal(bars[1].value, 1);
+  assert.equal(bars[bars.length - 1].value, 1);
+  assert.equal(bars[bars.length - 1].label, '6000+');
+  const langs = byLanguage([{ xp: 10, learn: 'et', updated: 5 }, { xp: 30, learn: 'et', updated: 1 }, { xp: 7, learn: '', updated: 9 }], 4);
+  assert.deepEqual(langs[0], { learn: 'et', all: 2, active: 1, median: 30 });
+});

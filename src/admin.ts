@@ -9,6 +9,8 @@ const GOATCOUNTER_API = `${new URL(GOATCOUNTER_ENDPOINT).origin}/api/v0`;
 import { FIREBASE_CONFIG } from './cloud/config.ts';
 
 export interface UserRow { created: number; updated: number; xp: number }
+/** one player's score (signed in or anonymous); `learn` is '' for scores saved before it was recorded */
+export interface ScoreRow { xp: number; learn: string; updated: number }
 export interface GameRow { code: string; created: number; started: boolean; players: number }
 export interface Bucket { start: number; label: string; value: number }
 export interface MessageRow { id: string; kind: string; text: string; name: string; contact: string; lang: string; url: string; context: string; at: number }
@@ -41,6 +43,35 @@ const select = (...fields: string[]) => ({ fields: fields.map((fieldPath) => ({ 
 export async function loadUsers(token: string): Promise<UserRow[]> {
   const rows = (await call(`${docs()}:runQuery`, token, { structuredQuery: { from: [{ collectionId: 'users' }], select: select('created', 'updated', 'xp') } })) as Row[];
   return rows.filter((r) => r.document).map((r) => ({ created: num(r.document!.fields?.created), updated: num(r.document!.fields?.updated), xp: num(r.document!.fields?.xp) }));
+}
+
+export async function loadScores(token: string): Promise<ScoreRow[]> {
+  const rows = (await call(`${docs()}:runQuery`, token, { structuredQuery: { from: [{ collectionId: 'scores' }], select: select('xp', 'learn', 'updated') } })) as Row[];
+  return rows.filter((r) => r.document).map((r) => ({ xp: num(r.document!.fields?.xp), learn: r.document!.fields?.learn?.stringValue ?? '', updated: num(r.document!.fields?.updated) }));
+}
+
+/** XP ranges for the distribution chart: finer where most players are */
+export const XP_BINS = [0, 25, 50, 100, 200, 300, 500, 700, 1000, 1500, 3000, 6000];
+
+/** Players per XP range, as chart bars (`start` is the range's index, not a time). */
+export function xpDistribution(scores: { xp: number }[], edges: readonly number[] = XP_BINS, names?: string[]): Bucket[] {
+  const bars = edges.map((from, i) => ({ start: i, label: names?.[i] ?? (edges[i + 1] === undefined ? `${from}+` : `${from}–${edges[i + 1] - 1}`), value: 0 }));
+  for (const s of scores) {
+    let i = 0;
+    while (i + 1 < edges.length && s.xp >= edges[i + 1]) i++;
+    bars[i].value++;
+  }
+  return bars;
+}
+
+/** Players per learned language: all of them, and those active since `since`; most first. */
+export function byLanguage(scores: ScoreRow[], since: number): { learn: string; all: number; active: number; median: number }[] {
+  const groups = new Map<string, ScoreRow[]>();
+  for (const s of scores) groups.set(s.learn, [...(groups.get(s.learn) ?? []), s]);
+  return [...groups].map(([learn, rows]) => {
+    const xs = rows.map((r) => r.xp).sort((a, b) => a - b);
+    return { learn, all: rows.length, active: rows.filter((r) => r.updated >= since).length, median: xs[Math.floor(xs.length / 2)] };
+  }).sort((a, b) => b.all - a.all);
 }
 
 /** Party games created since `since`, each with its number of players (for the newest 80). */

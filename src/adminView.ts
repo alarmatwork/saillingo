@@ -1,5 +1,8 @@
 // The admin page (#admin): simple numbers and bar charts for a chosen period.
 // English only: it is seen by the site's owner, not by players.
+import { byLanguage, loadScores, xpDistribution, type ScoreRow } from './admin.ts';
+import { LANGS } from './i18n/index.ts';
+import { RANKS } from './levels.ts';
 import { Forbidden, VisitsBlocked, VisitsRefused, deleteMessage, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
@@ -85,6 +88,10 @@ export function createAdmin(d: AdminDeps) {
   let visitsError: unknown = null;
   /** null when they could not be read (e.g. the rules do not allow it yet) */
   let messages: MessageRow[] | null = null;
+  /** every player's score, signed in or anonymous (null if it could not be read) */
+  let scores: ScoreRow[] | null = null;
+  /** learned language shown in the XP charts: 'all', a code, or '' for not recorded */
+  let langFilter = 'all';
   let goatToken: string | null = null;
   let state: 'idle' | 'loading' | 'forbidden' | 'error' = 'idle';
   let loadedFor = '';
@@ -99,8 +106,8 @@ export function createAdmin(d: AdminDeps) {
     try {
       const since = Date.now() - 366 * 86_400_000;
       // everything for the longest period is fetched once; changing the period only recounts
-      [users, games, goatToken, messages] = await Promise.all([loadUsers(token), loadGames(token, since), goatToken ?? loadVisitToken(token),
-        loadMessages(token).catch(() => null)]);
+      [users, games, goatToken, messages, scores] = await Promise.all([loadUsers(token), loadGames(token, since), goatToken ?? loadVisitToken(token),
+        loadMessages(token).catch(() => null), loadScores(token).catch(() => null)]);
       state = 'idle';
       loadedFor = d.user()!.uid;
       // the admin's own visits would only skew the numbers: stop counting this device
@@ -154,6 +161,7 @@ export function createAdmin(d: AdminDeps) {
       barChart('New sign-ups', s.signupsBy, weekly),
       barChart('Active accounts (by last activity)', s.activeBy, weekly),
       barChart('Party games created', s.gamesBy, weekly),
+      ...learners(now - days * 86_400_000),
       messageList(),
       h('section', { class: 'settings' }, h('b', null, '🙈 This device'),
         h('p', { class: 'hint' }, statsOff()
@@ -170,6 +178,32 @@ export function createAdmin(d: AdminDeps) {
         h('b', null, 'Notes'),
         h('p', { class: 'hint' }, 'Accounts are players who signed in. "Active" counts an account on the day it last saved progress, so one account appears once. Sign-up dates are recorded from version 59 on; older accounts are only in the total. Visitors come from GoatCounter: everyone who opened SailLingo, counted once per day, signed in or not.'),
         h('button', { type: 'button', class: 'btn ghost small', onclick: () => { loadedFor = ''; screen(); } }, '↻ Refresh')));
+  }
+
+  const langName = (code: string) => (code ? `${LANGS[code]?.name ?? code} (${code})` : 'not recorded yet');
+
+  /** Who learns which language, and how XP is spread among the players (all scores, signed in or anonymous). */
+  function learners(since: number): Node[] {
+    if (!scores) return [h('section', { class: 'settings' }, h('b', null, '🌍 Learners'), h('p', { class: 'hint' }, 'Could not read the scores.'))];
+    const langs = byLanguage(scores, since);
+    const shown = langFilter === 'all' ? scores : scores.filter((s) => s.learn === langFilter);
+    const xs = shown.map((s) => s.xp).sort((a, b) => a - b);
+    const median = xs.length ? xs[Math.floor(xs.length / 2)] : 0;
+    const mean = xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0;
+    const rankNames = RANKS.map((_, i) => LANGS.en.ui[`lvl${i}` as keyof typeof LANGS.en.ui]);
+    return [
+      h('section', { class: 'settings' }, h('b', null, '🌍 Learners by term language'),
+        h('table', { class: 'langtable' },
+          h('tr', null, h('th', null, 'Learns'), h('th', null, 'Players'), h('th', null, 'Active in period'), h('th', null, 'Median XP')),
+          langs.map((l) => h('tr', null, h('td', null, langName(l.learn)), h('td', null, String(l.all)), h('td', null, String(l.active)), h('td', null, String(l.median))))),
+        h('p', { class: 'hint' }, 'Every player with XP, signed in or not. The language is recorded from version 127 on, the next time a player earns XP; older scores are "not recorded yet" until then. "Active" means the score changed within the chosen period.')),
+      h('div', { class: 'seg' }, ['all', ...langs.map((l) => l.learn)].map((code) =>
+        h('button', { type: 'button', class: code === langFilter ? 'on' : '', onclick: () => { langFilter = code; screen(); } },
+          code === 'all' ? 'All' : code || '?'))),
+      h('div', { class: 'stats' }, tile(shown.length, 'players'), tile(median, 'median XP'), tile(mean, 'average XP')),
+      barChart('Players by XP', xpDistribution(shown), false, -1),
+      barChart('Players by rank', xpDistribution(shown, RANKS, rankNames), false, -1),
+    ];
   }
 
   const KINDS: Record<string, string> = { issue: '⚑ Problem', term: '🔤 Term', partner: '🤝 Partner' };
