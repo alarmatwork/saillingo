@@ -483,8 +483,8 @@ export const et: LanguagePack = {
     breakwater: { name: 'lainemurdja', alt: ['kaitsemuul', 'muul'], desc: 'Merre ehitatud kivivall, mis kaitseb sadamat lainete eest.' },
     buoy: { name: 'poi', accept: ['meremärk'], desc: 'Ujuv märk, mis on vette ankurdatud ja näitab ohutut faarvaatrit või ohtu.' },
 
-    spinnaker: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge õhupallikujuline puri, mida kantakse paadi ees taganttuules.' },
-    spinnakerpole: { name: 'spinnakerpoom', alt: ['spinnipoom'], accept: ['spinnakeripoom', 'spinnakeri poom'], desc: 'Peel, mis hoiab õhupallikujulise purje üht alumist nurka mastist eemal.' },
+    spinnaker: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge pallikujuline puri, mida kantakse paadi ees taganttuules.' },
+    spinnakerpole: { name: 'spinnakerpoom', alt: ['spinnipoom'], accept: ['spinnakeripoom', 'spinnakeri poom'], desc: 'Peel, mis hoiab pallikujulise purje üht alumist nurka mastist eemal.' },
     guy: { name: 'spinnakerbrass', alt: ['brass', 'spinnibrass'], accept: ['bras', 'spinnakeribrass'], desc: '[Ots], millega juhitakse peele otsa ja suure taganttuulepurje pealtuulenurka.' },
     spinsheet: { name: 'spinnakersoot', accept: ['spinnakerisoot', 'spinnisoot', 'spinnakeri soot'], desc: '[Ots], millega trimmitakse suure taganttuulepurje vaba, alltuulepoolset nurka.' },
     masthead: { name: 'mastitopp', alt: ['topp'], accept: ['mastitipp'], desc: 'Masti kõige ülemine ots.' },
@@ -610,7 +610,7 @@ export const et: LanguagePack = {
     drifter: { name: 'drifter', accept: ['drifterpuri'], desc: 'Väga kerge ja suur genua kõige nõrgema tuule jaoks.' },
     gennaker: { name: 'gennaker', accept: ['genaker', 'gennakker'], desc: 'Suur ebasümmeetriline taganttuulepuri, mis kinnitatakse vööri või pukspriidi külge ilma spinnakeripoomita: spinnakeri ja genua vahepealne.' },
 
-    spinnakertype: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge sümmeetriline õhupallikujuline taganttuulepuri, mille pealtuulenurk hoitakse väljas spinnakeripoomiga. Gennaker on selle ebasümmeetriline ja poomita sugulane.' },
+    spinnakertype: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge sümmeetriline pallikujuline taganttuulepuri, mille pealtuulenurk hoitakse väljas spinnakeripoomiga. Gennaker on selle ebasümmeetriline ja poomita sugulane.' },
     vhf: { name: 'raadiosaatja', alt: ['raadiojaam', 'raadiotelefon'], accept: ['raadiosaatjad', 'VHF-raadiosaatja', 'VHF raadiosaatja', 'VHF-raadiojaam', 'VHF raadiojaam', 'VHF-raadio', 'VHF', 'raadio', 'laevaraadiojaam'], desc: 'Seade, millega räägitakse teiste laevade ja päästeteenistusega.' },
   },
 };
