@@ -472,6 +472,7 @@ export const et: LanguagePack = {
     fairlead: { name: 'poolklüüs', alt: ['juhtaas'], accept: ['kiip', 'trossijuhik'], desc: 'Juhik, mis suunab [otsa] õiges suunas ega lase sel hõõrduda.' },
     tackle: { name: 'tali', alt: ['liitplokk'], accept: ['talid'], desc: 'Mitmest plokist läbi veetud [ots], mis teeb tõmbe mitu korda tugevamaks.' },
 
+    seaanchor: { name: 'tormiankur', alt: ['triivankur'], accept: ['tormiankrud', 'triivankrud', 'meriankur'], desc: 'Tugevast riidest koonus või langevari, mis lastakse tormis pika [otsa] küljes vette. See pidurdab paadi triivi ja hoiab vööri või ahtri lainete poole.' },
     lifejacket: { name: 'päästevest', desc: 'Vest, mis hoiab inimest vee peal.' },
     lifebuoy: { name: 'päästerõngas', desc: 'Ujuv rõngas, mis visatakse üle parda kukkunud inimesele.' },
     harness: { name: 'julgestusvöö', alt: ['päästevöö'], accept: ['turvarakmed', 'turvavöö', 'turvaliin'], desc: 'Rihmad ja liin, millega meeskonnaliige kinnitab end paadi külge.' },

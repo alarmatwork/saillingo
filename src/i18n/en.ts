@@ -468,6 +468,7 @@ export const en: LanguagePack = {
     fairlead: { name: 'fairlead', alt: ['fair lead', 'chock'], desc: 'The fitting that guides a rope in the right direction and stops it chafing.' },
     tackle: { name: 'tackle', alt: ['block and tackle', 'purchase'], desc: 'A rope run through several pulleys so that a pull becomes several times stronger.' },
 
+    seaanchor: { name: 'sea anchor', alt: ['drogue'], accept: ['sea anchors', 'drogues', 'storm drogue', 'seaanchor'], desc: 'A cone or parachute of strong fabric put out on a long line in a storm. It slows the boat\'s drift and holds her bow or stern to the waves.' },
     lifejacket: { name: 'lifejacket', alt: ['life jacket', 'life vest', 'PFD'], desc: 'The vest that keeps a person afloat in the water.' },
     lifebuoy: { name: 'lifebuoy', alt: ['life buoy', 'life ring', 'lifering'], desc: 'The floating ring thrown to a person who has fallen overboard.' },
     harness: { name: 'safety harness', alt: ['harness', 'tether', 'safety line'], desc: 'The straps and line that clip a crew member to the boat.' },

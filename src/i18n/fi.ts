@@ -473,6 +473,7 @@ export const fi: LanguagePack = {
     fairlead: { name: 'köysiohjain', alt: ['kiipi'], accept: ['ohjain'], desc: 'Ohjain, joka johtaa köyden oikeaan suuntaan ja estää sitä hankautumasta.' },
     tackle: { name: 'talja', alt: ['väkitalja'], accept: ['taljat'], desc: 'Useiden pyörien läpi kulkeva köysi, joka tekee vedosta moninkertaisen.' },
 
+    seaanchor: { name: 'meriankkuri', alt: ['drogi'], accept: ['meriankkurit', 'drogit', 'jarruankkuri'], desc: 'Vahvasta kankaasta tehty kartio tai varjo, joka lasketaan myrskyssä pitkän köyden varassa veteen. Se hidastaa veneen ajelehtimista ja pitää keulan tai perän aaltoja kohti.' },
     lifejacket: { name: 'pelastusliivi', alt: ['pelastusliivit'], accept: ['kelluntaliivi'], desc: 'Liivi, joka pitää ihmisen pinnalla vedessä.' },
     lifebuoy: { name: 'pelastusrengas', accept: ['pelastuspoiju'], desc: 'Kelluva rengas, joka heitetään yli laidan pudonneelle.' },
     harness: { name: 'turvavaljaat', alt: ['valjaat'], desc: 'Hihnat ja liina, joilla miehistön jäsen kiinnitetään veneeseen.' },

@@ -116,7 +116,19 @@ export const safety = catalog('safety', '#fdebd3', [
     <g fill="#8a97a5"><circle cx="80" cy="162" r="6"/><circle cx="94" cy="162" r="6"/><circle cx="108" cy="162" r="6"/><circle cx="80" cy="182" r="6"/><circle cx="94" cy="182" r="6"/><circle cx="108" cy="182" r="6"/></g>
     <g stroke="#8a97a5" stroke-width="3" stroke-linecap="round"><path d="M78 210 H110 M78 222 H110 M78 234 H110"/></g>
     <rect x="104" y="80" width="16" height="18" rx="4" fill="#d62828"/>`],
-]);
+  // sea anchor / drogue in the water: the line from the boat, a swivel, the bridle
+  // to the rim of a fabric cone, and the thin tripping line from its tip
+  ['seaanchor', `
+    <path d="M0 46 q16 -10 31 0 t31 0 t31 0 t31 0 t31 0 t31 0" fill="none" stroke="#1e88c9" stroke-width="5" stroke-linecap="round"/>
+    <path d="M93 8 V90" stroke="${ROPE}" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="93" cy="97" r="7" fill="#ffffff" stroke="${STEEL}" stroke-width="4"/>
+    <path d="M40 150 L82 244 Q93 254 104 244 L146 150 Z" fill="#f77f00" stroke="#9a4a00" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M66 160 L88 244 M120 160 L98 244" stroke="#9a4a00" stroke-width="2" opacity="0.55"/>
+    <ellipse cx="93" cy="150" rx="54" ry="13" fill="#a84f00" stroke="#7a3a00" stroke-width="3"/>
+    <path d="M93 104 L40 150 M93 104 L93 162 M93 104 L146 150" stroke="${ROPE}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="93" cy="255" r="6" fill="none" stroke="${STEEL}" stroke-width="3"/>
+    <path d="M93 261 Q98 282 150 274" fill="none" stroke="${ROPE}" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>`],
+], '#ffffff', '', GRID_3X3);
 
 const WOOD = '#b07a43';
 const HULLC = '#f4f6f8';

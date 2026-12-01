@@ -41,7 +41,7 @@ export const TERM_IDS = [
   'bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend',
   'rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn',
   // advanced: safety equipment
-  'lifejacket', 'lifebuoy', 'harness', 'liferaft', 'flare', 'extinguisher', 'firstaid', 'vhf',
+  'lifejacket', 'lifebuoy', 'harness', 'liferaft', 'flare', 'extinguisher', 'firstaid', 'vhf', 'seaanchor',
   // signals: navigation lights (sectors)
   'mastheadlight', 'sidelights', 'sternlight', 'allroundlight',
   // signals: what a vessel shows at night
@@ -118,7 +118,7 @@ const LESSON_LIST = [
   { id: 'knots1', topic: 'knots', terms: ['bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend'] },
   { id: 'knots2', topic: 'knots', terms: ['rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn'] },
   { id: 'safety1', topic: 'safety', terms: ['lifejacket', 'lifebuoy', 'harness', 'liferaft'] },
-  { id: 'safety2', topic: 'safety', terms: ['flare', 'extinguisher', 'firstaid', 'vhf'] },
+  { id: 'safety2', topic: 'safety', terms: ['flare', 'extinguisher', 'firstaid', 'vhf', 'seaanchor'] },
   { id: 'lights1', topic: 'lights', terms: ['mastheadlight', 'sidelights', 'sternlight', 'allroundlight'] },
   { id: 'night1', topic: 'nightsignals', terms: ['nsailing', 'npower', 'nanchor', 'naground'] },
   { id: 'night2', topic: 'nightsignals', terms: ['nnotcommand', 'nrestricted', 'nfishing', 'ntowing'] },
