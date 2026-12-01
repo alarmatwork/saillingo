@@ -453,7 +453,7 @@ export const et: LanguagePack = {
     block: { name: 'plokk', desc: 'Ratas kestas, millest [ots] läbi jookseb ja suunda muudab.' },
     shackle: { name: 'seekel', desc: 'U-kujuline metallaas, mis suletakse poldiga ja millega ühendatakse asju omavahel.' },
     turnbuckle: { name: 'talrep', alt: ['kruvipinguti'], accept: ['talrepid', 'vandikruvi', 'kruvitalrep'], desc: 'Keermetega pinguti, millega pingutatakse masti hoidvaid vaiereid.' },
-    carabiner: { name: 'karabiiner', alt: ['lõksseekel'], accept: ['karabiin', 'karabiinhaak'], desc: 'Vedruga sulguv haak, mis käib kiiresti kinni ja lahti.' },
+    carabiner: { name: 'karabiin', alt: ['karabiiner', 'lõksseekel'], accept: ['karabiinhaak'], desc: 'Vedruga sulguv haak, mis käib kiiresti kinni ja lahti.' },
     clutch: { name: 'stopper', accept: ['otsastopper'], desc: 'Hoovaga seade, mis haarab [otsa] ja hoiab seda kinni, kuni hoob üles tõstetakse.' },
     winchhandle: { name: 'vintsivänt', accept: ['vintsikäepide', 'vintsi käepide', 'vintsi vänt'], desc: 'Eemaldatav vänt, millega keeratakse [otsa] sisse tõmbavat trumlit.' },
     fairlead: { name: 'poolklüüs', alt: ['juhtaas'], accept: ['kiip', 'trossijuhik'], desc: 'Juhik, mis suunab [otsa] õiges suunas ega lase sel hõõrduda.' },
