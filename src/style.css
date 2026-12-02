@@ -664,6 +664,6 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .tabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
 .tabs .done { color: var(--ok); }
 .tabs button.on .done { color: #fff; }
-.helpers { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
-.helpers li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.helpers { list-style: none; margin: 10px 0 28px; padding: 0; display: grid; gap: 6px; }
+.helpers li { font-size: 1.08rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .helpers small { color: var(--muted); }
