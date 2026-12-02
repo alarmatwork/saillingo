@@ -42,6 +42,9 @@ Fixes come from #fixes on the admin page as JSON (`path` like `sv.terms.bow.name
 ## Reporting changes to the owner
 
 When you add or change something the owner can see, end the report with a direct link to it on the
-live site, e.g. `https://saillingo.com/#lesson=emergency3&learn=et`, `#explore=geography&part=1&learn=et`,
-`#support`, `#review`, `#fixes`. Use the lesson, test or explore link that opens the new thing itself,
-in Estonian (`learn=et`) unless the change is about another language.
+live site. Prefer the overview, where everything can be checked at once:
+- a topic or its terms: the explore page, e.g. `https://saillingo.com/#explore=emergency&learn=et`
+  (a tab of a topic with several pictures: `&part=2`; one term: `&term=latitude`);
+- other pages: `#support`, `#review`, `#fixes`, `#search=...`, `#changelog`.
+Add a lesson link (`#lesson=emergency3&learn=et`) only when the change is in the exercises themselves.
+Use Estonian (`learn=et`) unless the change is about another language.
