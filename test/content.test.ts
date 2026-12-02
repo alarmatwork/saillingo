@@ -1,7 +1,7 @@
 // Checks that the course content, pictures and language packs fit together.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { GROUPS, LESSONS, TERM_IDS, TOPICS, sceneOf } from '../src/data/model.ts';
+import { GROUPS, LESSONS, TERM_IDS, TOPICS, sceneOf, scenesOfTopic } from '../src/data/model.ts';
 import { LANG_LIST } from '../src/i18n/index.ts';
 import { en } from '../src/i18n/en.ts';
 import { DETAILS } from '../src/scenes/details.ts';
@@ -39,9 +39,10 @@ for (const lang of LANG_LIST) {
   });
 
   test(`language pack "${lang.code}": names are unique within a picture`, () => {
-    for (const topic of TOPICS) {
-      const names = LESSONS.filter((l) => l.topic === topic.id).flatMap((l) => l.terms.map((t) => lang.terms[t].name.toLowerCase()));
-      assert.equal(new Set(names).size, names.length, `duplicate name in topic ${topic.id}`);
+    // (a topic can have several pictures: a Bermuda and a gaff cutter are both "kutter" in Estonian)
+    for (const topic of TOPICS) for (const { scene, terms } of scenesOfTopic(topic.id)) {
+      const names = terms.map((t) => lang.terms[t].name.toLowerCase());
+      assert.equal(new Set(names).size, names.length, `duplicate name in topic ${topic.id}, picture ${scene}`);
     }
   });
 }
@@ -103,4 +104,10 @@ test('explained words: found by the search, and every form used in the texts tur
     for (const text of texts)
       for (const [, word] of text.matchAll(/\[([^[\]]+)\]/g)) assert.ok(forms.has(word.toLowerCase()), `${pack.code}: [${word}] is not an explained word`);
   }
+});
+
+test('a topic merged into another stays open: the Bermuda and gaff rigs are now one topic', async () => {
+  const { inOrder } = await import('../src/store.ts');
+  assert.deepEqual(inOrder(['hull', 'gaffrigs', 'bermudarigs']), ['hull', 'rigs']);
+  assert.deepEqual(scenesOfTopic('rigs').map((p) => p.scene), ['bermudarigs', 'gaffrigs']);
 });

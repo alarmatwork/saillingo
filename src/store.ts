@@ -1,5 +1,5 @@
 // Everything the game remembers lives in localStorage in the browser.
-import { LESSONS, START_OPEN, TOPICS, type Lesson, type TermId, type TopicId } from './data/model.ts';
+import { LESSONS, RENAMED_TOPICS, START_OPEN, TOPICS, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import type { Item } from './session.ts';
 import { addToday } from './levels.ts';
 
@@ -281,7 +281,8 @@ export function practiceTerms(s: State, max = 8, now = Date.now()): TermId[] {
 
 /** Known topic ids only, without duplicates, in course order. */
 export function inOrder(ids: readonly unknown[]): TopicId[] {
-  return TOPICS.map((t) => t.id).filter((id) => ids.includes(id));
+  const all = ids.map((id) => (typeof id === 'string' && RENAMED_TOPICS[id]) || id);
+  return TOPICS.map((t) => t.id).filter((id) => all.includes(id));
 }
 
 /** Every lesson of the topic has been finished at least once. */

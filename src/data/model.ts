@@ -92,8 +92,8 @@ export const TOPICS = [
   { id: 'downwind', scene: 'downwind', typing: true },
   { id: 'sailtypes', scene: 'sailtypes', typing: true },
   { id: 'sailshapes', scene: 'sailshapes', typing: true },
-  { id: 'bermudarigs', scene: 'bermudarigs', typing: true },
-  { id: 'gaffrigs', scene: 'gaffrigs', typing: true },
+  // two lessons, each with its own picture (see Lesson.scene)
+  { id: 'rigs', scene: 'bermudarigs', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
   { id: 'nightsignals', scene: 'nightsignals', typing: false },
@@ -126,8 +126,8 @@ const LESSON_LIST = [
   { id: 'activities2', topic: 'activities', terms: ['moor', 'warp', 'anchoring', 'weigh', 'lash', 'navigate', 'bunker'] },
   { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] },
   { id: 'sailshapes1', topic: 'sailshapes', terms: ['bermudasail', 'gaffsail', 'squaresail', 'lateen', 'lugsail', 'spritsail'] },
-  { id: 'bermudarigs1', topic: 'bermudarigs', terms: ['bmsloop', 'bmcutter', 'bmketch', 'bmyawl', 'bmschooner'] },
-  { id: 'gaffrigs1', topic: 'gaffrigs', terms: ['gcutter', 'gdundee', 'gketch', 'gschooner'] },
+  { id: 'bermudarigs1', topic: 'rigs', scene: 'bermudarigs', terms: ['bmsloop', 'bmcutter', 'bmketch', 'bmyawl', 'bmschooner'] },
+  { id: 'gaffrigs1', topic: 'rigs', scene: 'gaffrigs', terms: ['gcutter', 'gdundee', 'gketch', 'gschooner'] },
   { id: 'downwind1', topic: 'downwind', terms: ['spinnaker', 'spinnakerpole', 'guy', 'spinsheet'] },
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },
   { id: 'hardware1', topic: 'hardware', terms: ['block', 'shackle', 'turnbuckle', 'carabiner'] },
@@ -153,7 +153,7 @@ const LESSON_LIST = [
   { id: 'buoys2', topic: 'buoys', terms: ['bnorth', 'beast', 'bsouth', 'bwest'] },
   { id: 'flags1', topic: 'flags', terms: ['fa', 'fl', 'fo', 'fnc'] },
   { id: 'flags2', topic: 'flags', terms: ['fb', 'fu', 'fv', 'fw'] },
-] as const satisfies readonly { id: string; topic: TopicId; terms: readonly TermId[] }[];
+] as const satisfies readonly { id: string; topic: TopicId; terms: readonly TermId[]; scene?: SceneId }[];
 export type Lesson = (typeof LESSON_LIST)[number];
 const topicIndex = (id: TopicId) => TOPICS.findIndex((t) => t.id === id);
 /** All lessons in topic order, so lesson numbers run from basic to advanced. */
@@ -224,9 +224,25 @@ export function lessonOf(term: TermId): Lesson {
 export function sceneOfTopic(topic: TopicId): SceneId {
   return TOPICS.find((t) => t.id === topic)!.scene;
 }
-export function sceneOf(term: TermId): SceneId {
-  return sceneOfTopic(lessonOf(term).topic);
+/** A lesson can have its own picture; otherwise its terms are on the topic's picture. */
+export function sceneOfLesson(l: Lesson): SceneId {
+  return ('scene' in l ? l.scene : undefined) ?? sceneOfTopic(l.topic);
 }
+export function sceneOf(term: TermId): SceneId {
+  return sceneOfLesson(lessonOf(term));
+}
+/** The pictures of a topic, each with the terms drawn on it, in lesson order. */
+export function scenesOfTopic(topic: TopicId): { scene: SceneId; terms: TermId[] }[] {
+  const out: { scene: SceneId; terms: TermId[] }[] = [];
+  for (const l of LESSONS.filter((x) => x.topic === topic)) {
+    const scene = sceneOfLesson(l);
+    const known = out.find((x) => x.scene === scene);
+    if (known) known.terms.push(...l.terms); else out.push({ scene, terms: [...l.terms] });
+  }
+  return out;
+}
+/** Topics that were merged into another one: players who had the old one open get the new one. */
+export const RENAMED_TOPICS: Record<string, TopicId> = { bermudarigs: 'rigs', gaffrigs: 'rigs' };
 /** "Who gives way?" situations get their own kind of exercise */
 export function isSituation(term: TermId): boolean {
   return lessonOf(term).topic === 'rightofway';

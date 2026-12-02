@@ -228,7 +228,7 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | spritsail | **spritsail** (sprit sail) | **priitpuri** (pirkpuri) | **spriipurje** (varpapurje) | **sprisegel** | ✅ [1](https://sv.wikipedia.org/wiki/Sprisegel) [2](https://sv.wikipedia.org/wiki/Segel) |
 | bermudasail | **Bermuda sail** (Marconi sail) | **bermuudapuri** | **bermudapurje** (marconipurje) | **bermudasegel** | ✅ [1](https://sv.wikipedia.org/wiki/Bermudarigg) [2](https://sv.wikipedia.org/wiki/Segel) Wikipedia names the rig bermudarigg; bermudasegel is the sail. |
 
-## Gaff rigs
+## Rig types
 
 | id | en | et | fi | sv | sv check |
 |---|---|---|---|---|---|
@@ -236,11 +236,6 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | gdundee | **dandy** (dundee) | **dundee** | **dundee** | **dundee** | ❓ [1](https://fr.wikipedia.org/wiki/Dundee_(bateau)) [2](https://fr.wiktionary.org/wiki/dundee) No Swedish (or Finnish, Estonian) dictionary entry found; the French name of a historical gaff-rigged fishing boat (English dandy) is used as is. |
 | gketch | **gaff ketch** | **ketš** | **ketsi** | **ketch** | ✅ [1](https://sv.wikipedia.org/wiki/Ketch) |
 | gschooner | **gaff schooner** | **kuunar** (kahvelkuunar) | **kuunari** | **skonert** (skonare) | ✅ [1](https://sv.wikipedia.org/wiki/Skonert) Wikipedia headword skonert, with skonare as the other name. |
-
-## Bermuda rigs
-
-| id | en | et | fi | sv | sv check |
-|---|---|---|---|---|---|
 | bmsloop | **sloop** | **luup** | **sluuppi** | **slup** | ✅ [1](https://sv.wikipedia.org/wiki/Slup) |
 | bmcutter | **cutter** | **kutter** | **kutteri** | **kutter** | ✅ [1](https://sv.wikipedia.org/wiki/Kutter) |
 | bmketch | **ketch** | **ketš** | **ketsi** | **ketch** | ✅ [1](https://sv.wikipedia.org/wiki/Ketch) |

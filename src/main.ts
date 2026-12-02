@@ -3,7 +3,7 @@ import { initAnalytics, track } from './analytics.ts';
 import { createAccount } from './cloud/account.ts';
 import { PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
-import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isSituation, sceneOf, sceneOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
+import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isSituation, sceneOf, scenesOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import { FALLBACK, LANGS, LANG_LIST, detectLang, langFromLink } from './i18n/index.ts';
 import type { UiKey } from './i18n/types.ts';
 import { SCENES } from './scenes/index.ts';
@@ -562,23 +562,26 @@ const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32
 
 // ---- explore ----------------------------------------------------------------
 function explore(topic: TopicId, selected?: TermId) {
-  const scene = SCENES[sceneOfTopic(topic)];
-  const terms = termsOfTopic(topic);
-  const view = sceneView(scene, {
+  // a topic can have several pictures (one per lesson): show the one with the chosen term, or all of them
+  const pictures = scenesOfTopic(topic).filter((p) => !selected || p.terms.includes(selected) || scenesOfTopic(topic).length === 1);
+  const views = pictures.map((p) => sceneView(SCENES[p.scene], {
     dense: true,
     detail: selected,
     highlight: selected ? [selected] : [],
-    pins: terms.map((id) => ({ id, state: id === selected ? 'sel' : undefined })),
+    pins: p.terms.map((id) => ({ id, state: id === selected ? 'sel' : undefined })),
     onPin: (id) => explore(topic, id),
-  });
+  }).el);
   const y = window.scrollY;
   show(h('div', { class: 'screen explore' },
     h('div', { class: 'topbar' }, button('←', goHome, 'icon'), h('h2', null, UI().topics[topic].name), shareButton(`explore=${topic}`, UI().topics[topic].name)),
-    view.el,
+    views,
     selected && isSituation(selected) && situationView(selected, { mark: true }).el,
     selected ? termCard(selected) : h('p', { class: 'hint' }, t('exploreHint')),
-    h('div', { class: 'chips' }, terms.map((id) =>
-      h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id))))));
+    // with several pictures the names come in groups under the lesson name (a Bermuda and a gaff cutter are both "kutter")
+    scenesOfTopic(topic).flatMap((p, _, all) => [
+      all.length > 1 && h('small', { class: 'chiphead' }, UI().lessons[LESSONS.find((l) => l.topic === topic && (l.terms as readonly TermId[]).includes(p.terms[0]))!.id]),
+      h('div', { class: 'chips' }, p.terms.map((id) =>
+        h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id))))])));
   window.scrollTo(0, y);
 }
 
