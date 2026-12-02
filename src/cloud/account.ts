@@ -62,8 +62,10 @@ export function createAccount(getState: () => State, changed: () => void, askEma
    * saved, merges it in, and uploads the result only if it differs. Uploading
    * without merging first would overwrite progress made on another device.
    */
+  let lastSync = 0;
   const push = async () => {
     if (!cloud || !account.user) return;
+    lastSync = Date.now();
     const uid = account.user.uid;
     const st = getState();
     try {
@@ -178,6 +180,13 @@ export function createAccount(getState: () => State, changed: () => void, askEma
     // coming back to the app (e.g. a phone where it stayed open): pick up what was done elsewhere
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible' || !account.user) return;
+      clearTimeout(timer);
+      void push();
+    });
+    // a browser window that stayed visible but was in the background (e.g. next to another window):
+    // check again when it gets focus, at most once a minute, so the database is not read on every click
+    window.addEventListener('focus', () => {
+      if (!account.user || Date.now() - lastSync < 60_000) return;
       clearTimeout(timer);
       void push();
     });

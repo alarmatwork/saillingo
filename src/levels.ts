@@ -23,11 +23,16 @@ export function levelOf(xp: number): Level {
 export const GOALS = [20, 50, 100] as const;
 export const DEFAULT_GOAL = 50;
 
-const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+export const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
-/** XP earned today (on this device). */
+/** XP earned today on this device only. */
+const ownToday = (s: State, now: Date) => (s.today?.day === dayKey(now) ? s.today.xp : 0);
+
+/** XP earned today: on this device, plus what the account's other devices reported (signed in). */
 export function todayXp(s: State, now = new Date()): number {
-  return s.today?.day === dayKey(now) ? s.today.xp : 0;
+  const day = dayKey(now);
+  const others = Object.values(s.othersToday ?? {}).reduce((n, o) => n + (o.day === day ? o.xp : 0), 0);
+  return ownToday(s, now) + others;
 }
 
 export const goalOf = (s: State) => s.goal ?? DEFAULT_GOAL;
@@ -35,6 +40,6 @@ export const goalOf = (s: State) => s.goal ?? DEFAULT_GOAL;
 /** Adds XP to today's count; true when this reached the daily goal. */
 export function addToday(s: State, xp: number, now = new Date()): boolean {
   const before = todayXp(s, now);
-  s.today = { day: dayKey(now), xp: before + xp };
+  s.today = { day: dayKey(now), xp: ownToday(s, now) + xp };
   return before < goalOf(s) && before + xp >= goalOf(s);
 }

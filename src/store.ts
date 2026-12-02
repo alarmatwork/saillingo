@@ -1,7 +1,7 @@
 // Everything the game remembers lives in localStorage in the browser.
 import { LESSONS, RENAMED_TOPICS, START_OPEN, TOPICS, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import type { Item } from './session.ts';
-import { addToday } from './levels.ts';
+import { addToday, dayKey } from './levels.ts';
 
 export interface TermProgress {
   /** 0 = new, 1 = seen, 2 = learned, 3+ = mastered (max 5) */
@@ -43,6 +43,10 @@ export interface State {
   lastDay: string;
   /** XP earned today on this device, for the daily goal */
   today?: { day: string; xp: number };
+  /** signed in: today's XP of the account's other devices, by device (see CloudData.today) */
+  othersToday?: Record<string, { day: string; xp: number }>;
+  /** a random id for this device, so its daily XP can be told apart from other devices' in the account */
+  device?: string;
   /** daily goal in XP (see levels.ts) */
   goal?: number;
   /** progress is kept separately for every learned language */
@@ -114,11 +118,20 @@ export interface CloudData {
   progress: Record<string, Progress>;
   /** open topics */
   topics?: string[];
+  /** today's XP of each device (only today's entries are kept), so the daily goal adds up across devices */
+  today?: Record<string, { day: string; xp: number }>;
   updated: number;
 }
 
+const newDevice = () => Math.random().toString(36).slice(2, 10);
+
 export function cloudData(s: State, now = Date.now()): CloudData {
-  return { v: 1, xp: s.xp, streak: s.streak, lastDay: s.lastDay, progress: s.progress, topics: s.topics, updated: now };
+  s.device ??= newDevice();
+  const day = dayKey(new Date(now));
+  const today: Record<string, { day: string; xp: number }> = {};
+  for (const [id, o] of Object.entries(s.othersToday ?? {})) if (o.day === day) today[id] = o;
+  if (s.device && s.today?.day === day) today[s.device] = s.today;
+  return { v: 1, xp: s.xp, streak: s.streak, lastDay: s.lastDay, progress: s.progress, topics: s.topics, today, updated: now };
 }
 
 const dayNumber = (key: string) => {
@@ -134,6 +147,7 @@ const dayNumber = (key: string) => {
 export function mergeCloud(s: State, remote: unknown): void {
   if (!remote || typeof remote !== 'object') return;
   const r = remote as Partial<CloudData>;
+  s.device ??= newDevice();
   if (r.progress && typeof r.progress === 'object') {
     for (const [lang, terms] of Object.entries(r.progress)) {
       if (!terms || typeof terms !== 'object') continue;
@@ -153,6 +167,16 @@ export function mergeCloud(s: State, remote: unknown): void {
     }
   }
   if (Array.isArray(r.topics)) s.topics = inOrder([...s.topics, ...r.topics]);
+  if (r.today && typeof r.today === 'object') {
+    // the other devices' XP of today; this device's own entry is the local count, which is never older
+    const day = dayKey(new Date());
+    const others: Record<string, { day: string; xp: number }> = {};
+    for (const [id, o] of Object.entries(r.today)) {
+      if (id === s.device || !o || o.day !== day || typeof o.xp !== 'number' || !Number.isFinite(o.xp)) continue;
+      others[id] = { day, xp: Math.max(0, Math.round(o.xp)) };
+    }
+    s.othersToday = others;
+  }
   if (typeof r.xp === 'number' && Number.isFinite(r.xp)) {
     // XP earned on different devices adds up: the account's total plus what this
     // device earned since it last synced. Without a known base (first sign-in on
@@ -206,7 +230,6 @@ export function lessonStars(p: Progress, lesson: Lesson): number {
   return Math.min(3, ...lesson.terms.map((t) => boxOf(p, t)));
 }
 
-const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
 export function currentStreak(s: State, now = new Date()): number {
   const today = dayKey(now);

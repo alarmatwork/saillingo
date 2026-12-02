@@ -48,3 +48,23 @@ test('rank among the players of one language', async () => {
   // not saved yet: counted as one more
   assert.deepEqual(langStanding(300, [10, 50, 70, 90], 'et', false), { code: 'et', top: 20, nextXp: null, players: 5 });
 });
+
+test('the daily XP adds up across the devices of one account', async () => {
+  const { cloudData, mergeCloud } = await import('../src/store.ts');
+  const { todayXp, addToday } = await import('../src/levels.ts');
+  const phone = defaultState('et'), laptop = defaultState('et');
+  addToday(phone, 30);
+  addToday(laptop, 20);
+  // the phone uploads, the laptop downloads it and uploads both, the phone downloads again
+  mergeCloud(laptop, cloudData(phone));
+  assert.equal(todayXp(laptop), 50);
+  mergeCloud(phone, cloudData(laptop));
+  assert.equal(todayXp(phone), 50);
+  // more XP on the phone counts once, not twice
+  addToday(phone, 10);
+  mergeCloud(phone, cloudData(laptop));
+  assert.equal(todayXp(phone), 60);
+  // an old day from another device does not count
+  mergeCloud(laptop, { today: { x: { day: '2000-1-1', xp: 99 } } });
+  assert.equal(todayXp(laptop), 20);
+});
