@@ -3,7 +3,7 @@ import { initAnalytics, track } from './analytics.ts';
 import { createAccount } from './cloud/account.ts';
 import { PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
-import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isSituation, sceneOf, scenesOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
+import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isFact, isSituation, sceneOf, scenesOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import { FALLBACK, LANGS, LANG_LIST, detectLang, langFromLink } from './i18n/index.ts';
 import type { UiKey } from './i18n/types.ts';
 import { SCENES } from './scenes/index.ts';
@@ -115,6 +115,8 @@ function t(key: UiKey, vars: Record<string, string | number> = {}): string {
 }
 /** the term in the language being learned */
 const termName = (id: TermId) => LEARN().terms[id].name;
+/** a sea fact's question: the right answer and the wrong ones, in the language learned */
+const quizOf = (id: TermId) => { const x = LEARN().terms[id]; return x.q && x.a && x.wrong?.length ? { a: x.a, wrong: x.wrong } : null; };
 /** the same term in the language the learner speaks */
 const termHint = (id: TermId) => UI().terms[id].name;
 /** a term's explanation; a line break in the text starts a new short paragraph */
@@ -666,7 +668,7 @@ function openReport(about: string) {
 // ---- sessions ---------------------------------------------------------------
 function newSession(terms: TermId[]) {
   const p = progressOf(st);
-  return new Session(terms, { box: (x) => boxOf(p, x), typing: st.typing, bilingual: bilingual(), nameOf: termName });
+  return new Session(terms, { box: (x) => boxOf(p, x), typing: st.typing, bilingual: bilingual(), nameOf: termName, quizOf });
 }
 const startLesson = (lesson: Lesson) => navigate(`lesson=${lesson.id}`);
 const startPractice = () => navigate('practice');
@@ -678,7 +680,7 @@ function openLesson(lesson: Lesson) {
 function openTest(lesson: Lesson) {
   track(`test-start/${lesson.id}`);
   const p = progressOf(st);
-  const sess = new Session([...lesson.terms], { box: (x) => boxOf(p, x), typing: st.typing, bilingual: bilingual(), nameOf: termName, test: true });
+  const sess = new Session([...lesson.terms], { box: (x) => boxOf(p, x), typing: st.typing, bilingual: bilingual(), nameOf: termName, quizOf, test: true });
   runSession(sess, lesson, true);
 }
 /** how many wrong answers a test of n questions forgives */
@@ -822,7 +824,8 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
     };
     const also = term ? (LEARN().terms[term].alt ?? []).slice(0, 2) : [];
     // after naming a highlighted part, its description says what it is for (it would have given the answer away before)
-    const explain = Boolean(term) && (result === 'bad' || (e.kind === 'pick' && !isActivity(term!)));
+    // a sea fact is shown again after its question, right or wrong: reading it once more is how it sticks
+    const explain = Boolean(term) && (result === 'bad' || e.kind === 'quiz' || (e.kind === 'pick' && !isActivity(term!)));
     // other names and a description are worth a moment longer on screen
     const wait = AUTO_NEXT_MS + (also.length ? 1000 : 0) + (explain && result === 'ok' ? 2000 : 0);
     const next = button(t('next'), go, result === 'ok' ? 'btn primary auto' : 'btn primary');
@@ -832,7 +835,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
       h('div', { class: 'fb' },
         h('strong', null, result === 'ok' ? `✓ ${t('correct')}` : result === 'close' ? `✓ ${t('almost')}` : result === 'form' ? `✓ ${t('otherForm')}` : `✗ ${t('wrong')}`),
         term && (result !== 'ok' || bilingual() || also.length > 0) && h('div', { class: 'ans' },
-          result === 'bad' && h('span', null, `${t('answerIs')} `), h('b', null, termName(term)), bilingual() && ` · ${termHint(term)}`),
+          result === 'bad' && h('span', null, `${t('answerIs')} `), h('b', null, e.kind === 'quiz' ? e.answer : termName(term)), e.kind !== 'quiz' && bilingual() && ` · ${termHint(term)}`),
         also.length > 0 && h('small', { class: 'also' }, `${t('alsoCalled')} ${also.join(', ')}`),
         explain && h('p', null, termDesc(term!)),
         term && result === 'bad' && lightList(term)),
@@ -894,7 +897,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
     body.className = `ex ${e.kind}`;
     switch (e.kind) {
       case 'intro': {
-        body.replaceChildren(isSituation(e.term) ? situationView(e.term, { mark: true }).el : picture(e.term, true, false).el, termCard(e.term, t('newTerm')));
+        body.replaceChildren(isSituation(e.term) ? situationView(e.term, { mark: true }).el : picture(e.term, true, false).el, termCard(e.term, isFact(e.term) ? t('didYouKnow') : t('newTerm')));
         foot.className = 'foot';
         const b = button(t('gotIt'), () => done(e, true));
         foot.replaceChildren(b);
@@ -919,6 +922,23 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
             : [h('h2', null, t('qDefine')), learnDesc(e.term)];
         // like every exercise: the picture, then the question, then the task and the answers
         body.replaceChildren(...(view ? [view.el] : []), ...prompt, list.el);
+        noButton();
+        break;
+      }
+      case 'quiz': {
+        // the fact's card, its question, and three answers written out (not names of terms)
+        let locked = false;
+        const opts = e.options.map((text) => h('button', { type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false' },
+          h('span', { class: 'mark radio' }), h('span', null, text)));
+        opts.forEach((b, i) => b.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+          opts.forEach((o, j) => { o.disabled = true; if (e.options[j] === e.answer) o.classList.add('ok'); else if (o === b) o.classList.add('bad'); });
+          verdict(e, e.options[i] === e.answer ? 'ok' : 'bad', e.term);
+        }));
+        options = opts;
+        body.replaceChildren(picture(e.term, true, false).el, h('h2', null, LEARN().terms[e.term].q!), h('div', { class: 'opts wide', role: 'radiogroup' }, opts));
         noButton();
         break;
       }

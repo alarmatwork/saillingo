@@ -15,6 +15,10 @@ export interface TermText {
   find?: string[];
   /** one short sentence explaining what it is - try not to use the name itself */
   desc: string;
+  /** sea facts only: a question about the fact (in desc), its answer and two wrong answers */
+  q?: string;
+  a?: string;
+  wrong?: string[];
 }
 
 /**

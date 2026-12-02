@@ -111,3 +111,15 @@ test('a topic merged into another stays open: the Bermuda and gaff rigs are now 
   assert.deepEqual(inOrder(['hull', 'gaffrigs', 'bermudarigs']), ['hull', 'rigs']);
   assert.deepEqual(scenesOfTopic('rigs').map((p) => p.scene), ['bermudarigs', 'gaffrigs']);
 });
+
+test('sea facts: every fact has a question, its answer and two different wrong answers in every language', async () => {
+  const { LANG_LIST } = await import('../src/i18n/index.ts');
+  const { isFact } = await import('../src/data/model.ts');
+  const facts = TERM_IDS.filter((id) => isFact(id));
+  assert.ok(facts.length >= 6);
+  for (const lang of Object.values(LANG_LIST)) for (const id of facts) {
+    const x = lang.terms[id];
+    assert.ok(x.q && x.a && x.wrong?.length === 2, `${lang.code} ${id}: question, answer and two wrong answers`);
+    assert.equal(new Set([x.a, ...x.wrong!]).size, 3, `${lang.code} ${id}: answers differ`);
+  }
+});

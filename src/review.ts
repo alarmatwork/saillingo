@@ -2,7 +2,7 @@
 // app in all languages side by side, each with a ✎ button to suggest a fix. Suggestions are
 // sent like problem reports (messages/, kind "term") with a "FIX <path>" note that the admin
 // page turns back into a list of fixes. English only: it is for reviewers, not players.
-import { LESSONS, TERM_IDS, TOPICS, type TermId } from './data/model.ts';
+import { LESSONS, TERM_IDS, TOPICS, isFact, type TermId } from './data/model.ts';
 import { h } from './dom.ts';
 import { LANG_LIST, LANGS } from './i18n/index.ts';
 import type { LanguagePack } from './i18n/types.ts';
@@ -41,7 +41,13 @@ export function textAt(path: string): string | null {
   if (!p) return null;
   const join = (x?: { name: string; alt?: string[] }) => (x ? [x.name, ...(x.alt ?? [])].join(' · ') : null);
   switch (section) {
-    case 'terms': { const t = p.terms[key as TermId]; return !t ? null : field === 'desc' ? t.desc : join(t); }
+    case 'terms': {
+      const t = p.terms[key as TermId];
+      if (!t) return null;
+      if (field === 'q' || field === 'a') return t[field] ?? null;
+      if (field === 'wrong') return t.wrong ? t.wrong.join(' · ') : null;
+      return field === 'desc' ? t.desc : join(t);
+    }
     case 'words': { const w = p.words?.[key]; return !w ? null : field === 'desc' ? w.desc : join(w); }
     case 'topics': { const t = p.topics[key as keyof typeof p.topics]; return !t ? null : field === 'desc' ? t.desc : t.name; }
     case 'lessons': return p.lessons[key as keyof typeof p.lessons] ?? null;
@@ -92,7 +98,13 @@ function sections(): { title: string; open: boolean; groups: { title: string; ro
       id,
       fields: [
         { path: `terms.${id}.name`, label: 'name · other names', get: termName(id) },
-        { path: `terms.${id}.desc`, label: 'description', get: (p: LanguagePack) => p.terms[id]?.desc ?? '' },
+        { path: `terms.${id}.desc`, label: isFact(id) ? 'the fact' : 'description', get: (p: LanguagePack) => p.terms[id]?.desc ?? '' },
+        // sea facts also have a question with one right and two wrong answers
+        ...(isFact(id) ? [
+          { path: `terms.${id}.q`, label: 'question', get: (p: LanguagePack) => p.terms[id]?.q ?? '' },
+          { path: `terms.${id}.a`, label: 'right answer', get: (p: LanguagePack) => p.terms[id]?.a ?? '' },
+          { path: `terms.${id}.wrong`, label: 'wrong answers', get: (p: LanguagePack) => (p.terms[id]?.wrong ?? []).join(' · ') },
+        ] : []),
       ],
     })),
   }));

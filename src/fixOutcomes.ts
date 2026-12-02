@@ -17,5 +17,5 @@ export const FIX_OUTCOMES: Record<string, string> = {
   wVbGGYZiC5syq81ThDEe: 'Not taken: a nice fact, but it does not help to learn the term.',
   '9E5AyKKZJjF8HJnrgOxJ': 'Taken: the mast description now says each mast of a boat with several masts has its own name, e.g. fokkmast, grootmast, besaanmast.',
   P1X1rEnR0Q54yikRxiut: 'Not taken: a nice fact, but it does not help to learn the term.',
-  ztI6qh7GbrLso3JBAvmX: 'Taken: the figurehead (käilakuju) is explained in the bow description.',
+  ztI6qh7GbrLso3JBAvmX: 'Taken: the figurehead (käilakuju) is now a sea fact with a drawing and a question, in the new topic "Kas teadsid? Vanad laevad".',
 };

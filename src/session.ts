@@ -1,10 +1,10 @@
 // The drill engine. Pure logic, no DOM: it decides which exercise comes next
 // and keeps asking until every term has climbed its whole "ladder" of
 // exercise types (recognise -> locate -> recall).
-import { GROUPS, LESSONS, isSituation, lessonOf, sceneOf, typingAllowed, type GroupId, type TermId } from './data/model.ts';
+import { GROUPS, LESSONS, isFact, isSituation, lessonOf, sceneOf, typingAllowed, type GroupId, type TermId } from './data/model.ts';
 import { SCENES } from './scenes/index.ts';
 
-export type StepKind = 'pick' | 'find' | 'define' | 'type' | 'giveway';
+export type StepKind = 'pick' | 'find' | 'define' | 'type' | 'giveway' | 'quiz';
 
 export type Exercise =
   | { kind: 'intro'; term: TermId }
@@ -18,6 +18,8 @@ export type Exercise =
   | { kind: 'type'; term: TermId }
   /** a situation with two boats: tap the one that gives way (or choose both) */
   | { kind: 'giveway'; term: TermId }
+  /** a sea fact: its question, answered by choosing one of three answers (texts in the language learned) */
+  | { kind: 'quiz'; term: TermId; options: string[]; answer: string }
   /** tick every term that belongs to a category (checkboxes) */
   | { kind: 'group'; group: GroupId; options: TermId[]; correct: TermId[] };
 
@@ -30,6 +32,8 @@ export interface SessionCtx {
   bilingual: boolean;
   /** name in the language being learned (used to avoid duplicate options) */
   nameOf: (t: TermId) => string;
+  /** sea facts: the right answer and the wrong ones to the fact's question */
+  quizOf?: (t: TermId) => { a: string; wrong: string[] } | null;
   /**
    * Test mode: no introductions, every term is asked exactly twice (locate it,
    * then recall it) and a wrong answer is not repeated.
@@ -90,6 +94,8 @@ export class Session {
   }
 
   private ladder(box: number, term: TermId): StepKind[] {
+    // a fact: answer its question, then name the card from the fact (or from its picture)
+    if (isFact(term)) return this.ctx.test || box <= 1 ? ['quiz', 'define'] : ['quiz', this.rng() < 0.5 ? 'pick' : 'define'];
     if (isSituation(term)) {
       if (this.ctx.test) return ['find', 'giveway'];
       return box <= 1 ? ['pick', 'giveway', 'define'] : ['giveway', this.rng() < 0.5 ? 'pick' : 'define'];
@@ -185,6 +191,11 @@ export class Session {
         };
       case 'find':
         return { kind, term, pins: this.pins(term) };
+      case 'quiz': {
+        const q = this.ctx.quizOf?.(term);
+        if (!q) return { kind: 'define', term, options: shuffle([term, ...this.distractors(term, 3)], this.rng), by: 'desc' };
+        return { kind, term, answer: q.a, options: shuffle([q.a, ...q.wrong], this.rng) };
+      }
       case 'type':
       case 'giveway':
         return { kind, term };

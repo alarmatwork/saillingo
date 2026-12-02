@@ -66,6 +66,9 @@ export const TERM_IDS = [
   'lfixed', 'locc', 'liso', 'lfl', 'llfl', 'lgrfl', 'lq', 'lgrq',
   // buoys and beacons, IALA region A
   'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial', 'fairway', 'bnorth', 'beast', 'bsouth', 'bwest',
+  // sea facts: old ships, and the units and calls of the sea
+  'figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat',
+  'knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength',
 ] as const;
 export type TermId = (typeof TERM_IDS)[number];
 
@@ -85,15 +88,16 @@ export const TOPICS = [
   { id: 'mooring', scene: 'mooring', typing: true },
   { id: 'activities', scene: 'activities', typing: true },
   { id: 'buoys', scene: 'buoys', typing: false },
+  // sea facts, for fun between the terms: each card is a fact to read, then a question about it (TermText.q / a / wrong)
+  { id: 'seaunits', scene: 'seaunits', typing: false, facts: true },
   { id: 'hardware', scene: 'hardware', typing: true },
   { id: 'onboard', scene: 'onboard', typing: true },
   { id: 'crew', scene: 'crew', typing: true },
+  { id: 'oldships', scene: 'oldships', typing: false, facts: true },
   { id: 'knots', scene: 'knots', typing: true },
   { id: 'downwind', scene: 'downwind', typing: true },
   { id: 'sailtypes', scene: 'sailtypes', typing: true },
   { id: 'sailshapes', scene: 'sailshapes', typing: true },
-  // two lessons, each with its own picture (see Lesson.scene)
-  { id: 'rigs', scene: 'bermudarigs', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
   { id: 'nightsignals', scene: 'nightsignals', typing: false },
@@ -101,7 +105,9 @@ export const TOPICS = [
   { id: 'combos', scene: 'combos', typing: false },
   { id: 'lightchars', scene: 'lightchars', typing: true },
   { id: 'flags', scene: 'flags', typing: false },
-] as const satisfies readonly { id: string; scene: SceneId; typing: boolean }[];
+  // for the keenest: two lessons, each with its own picture (see Lesson.scene)
+  { id: 'rigs', scene: 'bermudarigs', typing: true },
+] as const satisfies readonly { id: string; scene: SceneId; typing: boolean; facts?: boolean }[];
 export const START_OPEN = 3;
 export type TopicId = (typeof TOPICS)[number]['id'];
 
@@ -153,6 +159,8 @@ const LESSON_LIST = [
   { id: 'buoys2', topic: 'buoys', terms: ['bnorth', 'beast', 'bsouth', 'bwest'] },
   { id: 'flags1', topic: 'flags', terms: ['fa', 'fl', 'fo', 'fnc'] },
   { id: 'flags2', topic: 'flags', terms: ['fb', 'fu', 'fv', 'fw'] },
+  { id: 'oldships1', topic: 'oldships', terms: ['figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat'] },
+  { id: 'seaunits1', topic: 'seaunits', terms: ['knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength'] },
 ] as const satisfies readonly { id: string; topic: TopicId; terms: readonly TermId[]; scene?: SceneId }[];
 export type Lesson = (typeof LESSON_LIST)[number];
 const topicIndex = (id: TopicId) => TOPICS.findIndex((t) => t.id === id);
@@ -246,6 +254,11 @@ export const RENAMED_TOPICS: Record<string, TopicId> = { bermudarigs: 'rigs', ga
 /** "Who gives way?" situations get their own kind of exercise */
 export function isSituation(term: TermId): boolean {
   return lessonOf(term).topic === 'rightofway';
+}
+/** Sea facts: learned from a card with the fact, then asked as a question with three answers. */
+export function isFact(term: TermId): boolean {
+  const topic = TOPICS.find((t) => t.id === lessonOf(term).topic)!;
+  return 'facts' in topic && topic.facts;
 }
 /** false for topics whose answers are phrases too long to type */
 export function typingAllowed(term: TermId): boolean {

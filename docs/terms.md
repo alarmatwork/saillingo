@@ -358,3 +358,25 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | beast | **east cardinal mark** | **idamärk** (ida kardinaalmärk) | **itäviitta** (itäkardinaali, itäinen kardinaalimerkki) | **ostmärke** | ✅ [1](https://www.transportstyrelsen.se/TSFS/TSFS%202017_66.pdf) [2](https://batunionen.se/wp-content/uploads/2020/05/B%C3%A5tf%C3%B6raren_Original.pdf) [3](https://sv.wikipedia.org/wiki/Kardinalm%C3%A4rke) Official spelling 'ost' (nautical), not 'öst'. 'östmärke' is accepted only as a spelling slip. |
 | bsouth | **south cardinal mark** | **lõunamärk** (lõuna kardinaalmärk) | **eteläviitta** (eteläkardinaali, eteläinen kardinaalimerkki) | **sydmärke** | ✅ [1](https://www.transportstyrelsen.se/TSFS/TSFS%202017_66.pdf) [2](https://batunionen.se/wp-content/uploads/2020/05/B%C3%A5tf%C3%B6raren_Original.pdf) [3](https://sv.wikipedia.org/wiki/Kardinalm%C3%A4rke) TSFS 2017:66: 'Sydmärke (passage syd om märket)'. |
 | bwest | **west cardinal mark** | **läänemärk** (lääne kardinaalmärk) | **länsiviitta** (länsikardinaali, läntinen kardinaalimerkki) | **västmärke** | ✅ [1](https://www.transportstyrelsen.se/TSFS/TSFS%202017_66.pdf) [2](https://batunionen.se/wp-content/uploads/2020/05/B%C3%A5tf%C3%B6raren_Original.pdf) [3](https://sv.wikipedia.org/wiki/Kardinalm%C3%A4rke) TSFS 2017:66: 'Västmärke (passage väst om märket)'. |
+
+## Did you know? Old ships
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| figurehead | **figurehead** | **käilakuju** | **keulakuva** | **galjonsfigur** | ✅ [1](https://svenska.se/?activeTab=so&q=galjonsfigur) [2](https://sv.wikipedia.org/wiki/Galjonsfigur) galionsfigur is in neither SO nor SAOL, so it is not accepted. |
+| shipsbell | **ship's bell** | **laevakell** | **laivakello** | **skeppsklocka** | ✅ [1](https://svenska.se/?activeTab=so&q=skeppsklocka) [2](https://sv.wikipedia.org/wiki/Skeppsklocka) [3](https://svenska.se/?activeTab=so&q=glas) SO glas: halvtimme mätt med timglas och markerad med slag på klocka; Wikipedia: slå glas. |
+| sextant | **sextant** | **sekstant** | **sekstantti** | **sextant** | ✅ [1](https://svenska.se/?activeTab=so&q=sextant) [2](https://sv.wikipedia.org/wiki/Sextant) |
+| scurvy | **scurvy** | **skorbuut** | **keripukki** | **skörbjugg** | ✅ [1](https://svenska.se/?activeTab=so&q=sk%C3%B6rbjugg) [2](https://sv.wikipedia.org/wiki/Sk%C3%B6rbjugg) |
+| crowsnest | **crow's nest** | **mastikorv** | **märssykori** | **mastkorg** | ✅ [1](https://svenska.se/?activeTab=so&q=mastkorg) [2](https://svenska.se/?activeTab=so&q=m%C3%A4rs) [3](https://sv.wikipedia.org/wiki/M%C3%A4rs) SO mastkorg: plattform i masttopp; märs: plattform numera (ibland) för utkik. |
+| shipscat | **ship's cat** | **laevakass** | **laivakissa** | **skeppskatt** | ❓ [1](https://svenska.se/?activeTab=saol&q=skeppskatt) [2](https://sv.wikipedia.org/wiki/Skeppskatt) SAOL lists skeppskatt without a definition; Swedish Wikipedia uses it for polydactyl cats (folk name). A plain compound for a ship's cat, to be checked by a Swedish sailor. |
+
+## Did you know? Units and calls
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| knot | **knot** | **sõlm** | **solmu** | **knop** | ✅ [1](https://svenska.se/?activeTab=so&q=knop) [2](https://sv.wikipedia.org/wiki/Knop_(enhet)) [3](https://sv.wikipedia.org/wiki/Logg_(m%C3%A4tinstrument)) |
+| nauticalmile | **nautical mile** | **meremiil** | **meripeninkulma** | **nautisk mil** (sjömil) | ✅ [1](https://svenska.se/?activeTab=so&q=sj%C3%B6mil) [2](https://svenska.se/?activeTab=so&q=distansminut) [3](https://sv.wikipedia.org/wiki/Nautisk_mil) |
+| beaufort | **Beaufort scale** | **Beauforti skaala** | **boforiasteikko** | **Beaufortskalan** | ⚠️ [1](https://sv.wikipedia.org/wiki/Beaufortskalan) Only Swedish Wikipedia; not in SO or SAOL. |
+| mayday | **Mayday** | **Mayday** | **Mayday** | **mayday** | ✅ [1](https://svenska.se/?activeTab=so&q=mayday) [2](https://sv.wikipedia.org/wiki/Mayday) SO writes it lower-case: vanligen upprepat tre gånger. |
+| loadline | **load line** | **lastimärk** (laadungimärk) | **lastimerkki** | **lastmärke** | ✅ [1](https://svenska.se/?activeTab=saol&q=lastm%C3%A4rke) [2](https://svenska.se/?activeTab=saol&q=plimsollm%C3%A4rke) [3](https://svenska.se/?activeTab=so&q=lastlinje) [4](https://sv.wikipedia.org/wiki/Plimsollm%C3%A4rke) lastmärke is the main name because plimsollmärke would be given away by the fact (Samuel Plimsoll); plimsollmärke is accepted. |
+| cablelength | **cable** (cable length) | **kaabeltau** | **kaapelinmitta** | **kabellängd** | ✅ [1](https://svenska.se/?activeTab=so&q=kabell%C3%A4ngd) [2](https://sv.wikipedia.org/wiki/Kabell%C3%A4ngd) SAOL marks it somewhat old-fashioned. |
