@@ -269,7 +269,7 @@ const sv: Partial<Record<TermId, TermSource>> = {
   securite: { status: 'ok', sources: ['https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf'] },
   epirb: { status: 'ok', sources: ['https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf'], note: 'Traficom: "De kallas ofta nödbojar".' },
   mob: { status: 'ok', sources: ['https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/', 'https://sv.wikipedia.org/wiki/Man_%C3%B6verbord'] },
-  rescuecall: { status: 'ok', sources: ['https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/', 'https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/om-olyckan-ar-framme'], note: 'Sjöfartsverket: "ring 112 och begär sjöräddning".' },
+  rescuecall: { status: 'ok', sources: ['https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/', 'https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/om-olyckan-ar-framme'], note: 'Sjöfartsverket: "ring 112 och begär sjöräddning"; JRCC covers the sea and Vänern, Vättern, Mälaren (Transportstyrelsen).' },
   coldwater: { status: 'unsure', sources: ['https://sv.wikipedia.org/wiki/Hypotermi'], note: 'nedkylning / hypotermi / köldchock not confirmed in SO (lookup failed).' },
   abandonship: { status: 'one', sources: ['https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf'], note: 'Wording "att överge båten" chosen for leisure boats; Traficom uses "fartyget överges".' },
   fire: { status: 'one', sources: ['https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/om-olyckan-ar-framme'] },
