@@ -39,6 +39,20 @@ function where(path: string, langs: Record<string, string>): string {
 
 export const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 
+/** names in a name field: the name first, then the other names ("ahter · pära", or "ahter, pära" as reviewers write) */
+const names = (s: string) => s.split(/[·,]/).map((n) => n.trim().replace(/\s+/g, ' ')).filter(Boolean);
+
+/** The status line; for a name it says which other names (synonyms) the app now shows that it did not before. */
+function statusOf(r: ReportFix, s: { state: string; label: string }): string {
+  const label = s.label.replace(/^✓ /, '');
+  if (!/\.name$/.test(r.f.path) || r.now === null) return label;
+  const before = names(r.f.current).map((n) => n.toLowerCase());
+  const added = names(r.now).slice(1).filter((n) => !before.includes(n.toLowerCase()));
+  if (!added.length) return label;
+  const what = `${added.length > 1 ? 'synonyms' : 'synonym'} added (shown and accepted): ${added.join(', ')}`;
+  return s.state === 'applied' ? `applied, ${what}` : `${label}; ${what}`;
+}
+
 /** The fixes sorted into groups by what happened to them, oldest place first within a group. */
 export function groupFixes(rows: ReportFix[], langs: Record<string, string>): ReportGroup[] {
   const sorted = rows.map((r) => {
@@ -60,7 +74,7 @@ export function groupFixes(rows: ReportFix[], langs: Record<string, string>): Re
           where: where(r.f.path, langs),
           from: `From ${r.name || 'no name'}, ${day(r.at)}${r.status === 'done' ? ' · marked done' : ''}`,
           parts,
-          status: r.s.label.replace(/^✓ /, ''),
+          status: r.onlyComment ? '' : statusOf(r, r.s),
         };
       }),
     }];

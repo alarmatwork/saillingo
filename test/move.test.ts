@@ -95,3 +95,11 @@ test('the fixes report groups fixes by what happened and keeps only characters t
   assert.deepEqual(groups[1].items[0].parts.map((p) => p.label), ['Text', 'Comment']);
   assert.equal(pdfSafe('Šõäöü „Tere“ – 😋 ✓ 你'), 'Šõäöü „Tere“ –  ? ?');
 });
+
+test('the fixes report says when a synonym was added', async () => {
+  const { groupFixes } = await import('../src/fixReport.ts');
+  const [g] = groupFixes([{ f: { path: 'et.terms.stern.name', current: 'ahter', proposed: 'ahter, pära' }, now: 'ahter · pära', name: 'sven', comment: '', status: 'new', at: 0 }], { et: 'Estonian' });
+  assert.equal(g.items[0].status, 'applied, synonym added (shown and accepted): pära');
+  const [h] = groupFixes([{ f: { path: 'sv.terms.pulpit.name', current: 'pulpit', proposed: 'förpulpit' }, now: 'förpulpit · pulpit', name: 'b', comment: '', status: 'new', at: 0 }], {});
+  assert.equal(h.items[0].status, 'applied, other names: pulpit');
+});
