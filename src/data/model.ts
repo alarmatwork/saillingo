@@ -68,7 +68,7 @@ export const TERM_IDS = [
   'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial', 'fairway', 'bnorth', 'beast', 'bsouth', 'bwest',
   // finding your way: compass points, the globe, the compass on a chart
   'north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest',
-  'equator', 'primemeridian', 'latitude', 'longitude', 'northpole', 'southpole',
+  'equator', 'primemeridian', 'latitude', 'longitude', 'northhemisphere', 'southhemisphere', 'northpole', 'southpole',
   'compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation',
   // in an emergency: the radio, and what to do when something happens
   'ch16', 'dsc', 'maydaycall', 'panpan', 'securite', 'epirb',
@@ -172,7 +172,7 @@ const LESSON_LIST = [
   { id: 'flags1', topic: 'flags', terms: ['fa', 'fl', 'fo', 'fnc'] },
   { id: 'flags2', topic: 'flags', terms: ['fb', 'fu', 'fv', 'fw'] },
   { id: 'geo1', topic: 'geography', scene: 'compassrose', terms: ['north', 'east', 'south', 'west', 'northeast', 'southeast', 'southwest', 'northwest'] },
-  { id: 'geo2', topic: 'geography', scene: 'globe', terms: ['equator', 'primemeridian', 'latitude', 'longitude', 'northpole', 'southpole'] },
+  { id: 'geo2', topic: 'geography', scene: 'globe', terms: ['equator', 'primemeridian', 'latitude', 'longitude', 'northhemisphere', 'southhemisphere', 'northpole', 'southpole'] },
   { id: 'geo3', topic: 'geography', scene: 'navcompass', terms: ['compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation'] },
   { id: 'emergency1', topic: 'emergency', scene: 'radiocalls', terms: ['ch16', 'dsc', 'maydaycall', 'panpan', 'securite', 'epirb'] },
   { id: 'emergency2', topic: 'emergency', scene: 'emergency', terms: ['mob', 'rescuecall', 'coldwater', 'abandonship', 'handflare', 'fire'] },

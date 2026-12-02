@@ -608,6 +608,8 @@ export const en: LanguagePack = {
     primemeridian: { name: 'prime meridian', alt: ['Greenwich meridian'], desc: 'The line from pole to pole through an old observatory near London; longitude is counted from it east and west, 0° to 180°.' },
     latitude: { name: 'latitude', accept: ['lat'], desc: 'How far a place is north or south of the equator, in degrees from 0° to 90°. Tallinn is about 59° north of the equator.' },
     longitude: { name: 'longitude', accept: ['long'], desc: 'How far a place is east or west of the prime meridian, in degrees from 0° to 180°. Tallinn is about 25° east of it.' },
+    northhemisphere: { name: 'Northern Hemisphere', accept: ['northern hemisphere', 'north hemisphere'], desc: 'The half of the Earth between the equator and the top pole, where Estonia and most of the land are. Do not mix it up with the pole: it is a whole half of the globe, not one point.' },
+    southhemisphere: { name: 'Southern Hemisphere', accept: ['southern hemisphere', 'south hemisphere'], desc: 'The half of the Earth between the equator and the bottom pole, with Australia and Antarctica. When it is summer there, it is winter in Estonia.' },
     northpole: { name: 'North Pole', desc: 'The top end of the Earth, where all meridians meet: from there every direction is south. There is sea ice there, not land.' },
     southpole: { name: 'South Pole', desc: 'The bottom end of the Earth, where all meridians meet: from there every direction is north. It lies in Antarctica under thick ice.' },
     compass: { name: 'compass', accept: ['magnetic compass', 'steering compass'], desc: 'An instrument whose magnetic needle or card always turns to the north; the helmsman steers by it.' },

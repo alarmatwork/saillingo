@@ -67,6 +67,12 @@ const land = (pts: [number, number][]) => {
   const ps = pts.map(([la, lo]) => proj(la, lo));
   return ps.every((p) => p[2]) ? `<path d="M${ps.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L')} Z" fill="${LAND}" stroke="${LAND_EDGE}" stroke-width="2" stroke-linejoin="round"/>` : '';
 };
+/** the visible half of the globe above (north) or below (south) the equator, as one shape */
+function hemisphere(north: boolean): string {
+  const eq = parallel(0); // the front of the equator runs from the left edge of the globe to the right
+  const start = eq.match(/^M([\d.-]+) ([\d.-]+)/)!;
+  return `${eq} A${R} ${R} 0 0 ${north ? 0 : 1} ${start[1]} ${start[2]} Z`;
+}
 const [npx, npy] = proj(90, 0), [spx, spy] = proj(-90, 0), [px, py] = proj(P.lat, P.lon);
 
 export const globe: Scene = {
@@ -79,6 +85,7 @@ export const globe: Scene = {
     ${land([[60, -10], [70, 30], [65, 60], [50, 70], [40, 40], [36, 10], [45, -5]])}
     ${land([[35, -5], [30, 30], [10, 45], [-25, 35], [-35, 20], [-5, 10], [5, -15], [25, -15]])}
     ${land([[50, 80], [60, 110], [45, 120], [20, 100], [25, 75]])}
+    <path class="zone t-northhemisphere" d="${hemisphere(true)}"/><path class="zone t-southhemisphere" d="${hemisphere(false)}"/>
     <g fill="none" stroke="#bfe3f7" stroke-width="1.5" opacity=".55">
       ${[-60, -30, 30, 60].map((la) => `<path d="${parallel(la)}"/>`).join('')}
       ${[-60, -30, 30, 90, 120, 150, 180].map((lo) => `<path d="${meridian(lo)}"/>`).join('')}</g>
@@ -95,6 +102,7 @@ export const globe: Scene = {
     const at = (la: number, lo: number) => { const [x, y] = proj(la, lo); return [Math.round(x), Math.round(y)] as [number, number]; };
     return {
       equator: at(0, -45), primemeridian: at(-25, 0), longitude: at(P.lat, 28), latitude: at(25, P.lon),
+      northhemisphere: at(28, -40), southhemisphere: at(-45, 60),
       northpole: [Math.round(npx), Math.round(npy)], southpole: [Math.round(spx), Math.round(spy + 38)],
     };
   })(),

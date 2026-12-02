@@ -251,6 +251,8 @@ const sv: Partial<Record<TermId, TermSource>> = {
   primemeridian: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=nollmeridian', 'https://www.traficom.fi/files/media/file/tm_info_sv.pdf'] },
   latitude: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=latitud', 'https://svenska.se/?activeTab=so&q=bredd', 'https://sjofartsverket.se/globalassets/ufs-a_260512.pdf'] },
   longitude: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=longitud', 'https://svenska.se/?activeTab=so&q=l%C3%A4ngd', 'https://iate.europa.eu/entry/result/1607262'] },
+  northhemisphere: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=halvklot', 'https://sv.wikipedia.org/wiki/Norra_halvklotet'] },
+  southhemisphere: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=halvklot', 'https://sv.wikipedia.org/wiki/S%C3%B6dra_halvklotet'] },
   northpole: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=nordpol', 'https://sv.wikipedia.org/wiki/Nordpolen'] },
   southpole: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=sydpol', 'https://sv.wikipedia.org/wiki/Sydpolen'] },
   compass: { status: 'ok', sources: ['https://svenska.se/?activeTab=so&q=kompass', 'https://www.transportstyrelsen.se/sv/sjofart/fartyg/utrustning-pa-fartyg/navigationsutrustning/navigationsutrustning-och-egenkontroll-for-mindre-fartyg/'] },
