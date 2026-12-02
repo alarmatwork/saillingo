@@ -21,3 +21,17 @@ languages so reviewers can suggest fixes. Every time texts or content change, ch
 Fixes come from #fixes on the admin page as JSON (`path` like `sv.terms.bow.name`, `current`, `proposed`,
 `comment`, `name`). Check each against sources before applying, show the owner the list of changes
 (taken / adjusted with the reason / not done) before publishing, then publish.
+
+- **Read the comments too, not only `proposed`.** A fix whose `proposed` equals `current` is not "nothing
+  to do": its comment often names synonyms, related terms, regional forms or facts worth adding (e.g. an
+  accepted answer, an `alt` name, a `find` word, a sentence in a description, or an idea for a new
+  topic). List what each comment suggests and what you'd take from it.
+- **Always research before applying.** Check every proposed word, synonym and fact against known
+  trusted sources, and cite them in the list for the owner:
+  - Estonian: Sõnaveeb (EKI dictionaries, the sailing term base "Purjetamise terminibaas", ESTERM), the
+    Mereviki of Veeteede Amet (now on web.archive.org), Estonian Wikipedia, and sailing-school material.
+  - Finnish and Swedish: see `src/i18n/sources.ts` (Kielitoimisto, Traficom, Transportstyrelsen,
+    Rikstermbanken, svenska.se, sailing federations); IATE for all languages.
+  - A reviewer's word that no source has is not applied as the main name. At most it becomes an accepted
+    answer or a search word, and the list says so.
+  - Keep descriptions from giving the answer away (or its shown other names) in the "find" exercises.
