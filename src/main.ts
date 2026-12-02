@@ -586,8 +586,24 @@ function explore(topic: TopicId, selected?: TermId) {
     scenesOfTopic(topic).flatMap((p, _, all) => [
       all.length > 1 && h('small', { class: 'chiphead' }, UI().lessons[LESSONS.find((l) => l.topic === topic && (l.terms as readonly TermId[]).includes(p.terms[0]))!.id]),
       h('div', { class: 'chips' }, p.terms.map((id) =>
-        h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id))))])));
+        h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id))))]),
+    exploreAction(topic)));
   window.scrollTo(0, y);
+}
+
+/**
+ * From a picture straight to learning it (e.g. from a shared #explore link): the topic's first
+ * unfinished lesson, or, once they are all done, a practice round of the topic's terms.
+ */
+function exploreAction(topic: TopicId) {
+  const p = progressOf(st);
+  const lesson = LESSONS.find((l) => l.topic === topic && lessonStars(p, l) === 0);
+  const go = () => {
+    if (!st.topics.includes(topic)) openTopic(st, topic);
+    if (lesson) startLesson(lesson); else openPractice(termsOfTopic(topic));
+  };
+  return h('div', { class: 'explorego' },
+    button(lesson ? `▶ ${t('start')}: ${UI().lessons[lesson.id]}` : `▶ ${t('practice')}`, go, 'btn primary'));
 }
 
 /** For night signals: the lights that are on, each with coloured dots. */
