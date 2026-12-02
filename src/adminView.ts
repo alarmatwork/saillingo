@@ -243,6 +243,7 @@ export function createAdmin(d: AdminDeps) {
       barChart('Party games created', s.gamesBy, weekly),
       ...learners(now - days * 86_400_000),
       messageList(),
+      promoLinks(),
       h('section', { class: 'settings' }, h('b', null, '🙈 This device'),
         h('p', { class: 'hint' }, statsOff()
           ? 'Not counted: your visits and actions on this device are not sent to GoatCounter or Google Analytics, also when you play signed out. Open #admin once on each of your other devices to stop counting them too.'
@@ -258,6 +259,33 @@ export function createAdmin(d: AdminDeps) {
         h('b', null, 'Notes'),
         h('p', { class: 'hint' }, 'Accounts are players who signed in. "Active" counts an account on the day it last saved progress, so one account appears once. Sign-up dates are recorded from version 59 on; older accounts are only in the total. Visitors come from GoatCounter: everyone who opened SailLingo, counted once per day, signed in or not.'),
         h('button', { type: 'button', class: 'btn ghost small', onclick: () => { loadedFor = ''; render(); } }, '↻ Refresh')));
+  }
+
+  /**
+   * Tagged links for promotion posts: Google Analytics then shows each campaign on its own line
+   * (source = where it was posted, medium = promo, campaign = its name), so posts can be compared.
+   */
+  function promoLinks() {
+    const source = h('select', null, [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['club', 'Sailing club / school'], ['newsletter', 'Newsletter / email'], ['forum', 'Forum / group'], ['partner', 'Partner site'], ['other', 'Other']]
+      .map(([v, l]) => h('option', { value: v }, l)));
+    const campaign = h('input', { class: 'answer small', placeholder: 'Campaign name, e.g. pjk-spring-2027', autocomplete: 'off' });
+    const target = h('input', { class: 'answer small', placeholder: 'Page (optional), e.g. #explore=emergency&learn=et', autocomplete: 'off' });
+    const out = h('code', { class: 'uid' }, '');
+    const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const make = () => {
+      const c = slug(campaign.value) || 'general';
+      const hash = target.value.trim().replace(/^.*?#/, '');
+      out.textContent = `https://saillingo.com/?utm_source=${(source as HTMLSelectElement).value}&utm_medium=promo&utm_campaign=${c}${hash ? `#${hash}` : ''}`;
+    };
+    for (const el of [source, campaign, target]) el.addEventListener('input', make);
+    make();
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(out.textContent ?? ''); d.toast('Link copied'); } catch { d.toast('Could not copy.'); }
+    };
+    return h('section', { class: 'settings' }, h('b', null, '📣 Promotion link'),
+      h('p', { class: 'hint' }, 'Use a tagged link in every post, so Google Analytics can tell which post brought people (Acquisition → "SailLingo channels" → Promotion, or the campaign name).'),
+      h('label', { class: 'lang' }, h('span', null, 'Posted on'), source), campaign, target, out,
+      h('button', { type: 'button', class: 'btn primary small', onclick: copy }, '📋 Copy link'));
   }
 
   const langName = (code: string) => (code ? `${LANGS[code]?.name ?? code} (${code})` : 'not recorded yet');

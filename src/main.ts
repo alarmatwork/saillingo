@@ -825,6 +825,13 @@ function route() {
   home({ toProgress: true });
 }
 window.addEventListener('hashchange', route);
+// for the analytics: the first thing tapped in a visit, e.g. "first-tap/home/lesson" or "first-tap/home/supportcard"
+document.addEventListener('click', (e) => {
+  const el = (e.target as Element | null)?.closest?.('button, a, input, select, label, summary');
+  const screen = app.firstElementChild?.className.replace(/^screen\s*/, '').split(' ')[0] || 'none';
+  const what = !el ? 'background' : el.getAttribute('data-track') || el.classList[0] || el.tagName.toLowerCase();
+  track(`first-tap/${screen}/${what}`);
+}, { capture: true, once: true });
 
 const review = createReview({ show, goHome, toast });
 const admin = createAdmin({ show, goHome, toast, signIn: () => navigate('signin'), user: () => account.user, expectsUser: () => Boolean(st.account) && !account.user && account.status !== 'error', token: () => account.token() });
@@ -867,22 +874,39 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
   const bar = h('i', null);
   const body = h('div', { class: 'ex' });
   const foot = h('div', { class: 'foot' });
-  const quit = () => { if (sess.asked === 0 || confirm(t('quitConfirm'))) goHome(); };
+  const quit = () => {
+    if (sess.asked !== 0 && !confirm(t('quitConfirm'))) return;
+    track(`lesson-quit/${where()}`);
+    finish();
+    goHome();
+  };
   const root = h('div', { class: 'screen session' },
     h('div', { class: 'topbar' }, h('button', { type: 'button', class: 'icon', 'aria-label': t('quit'), onclick: quit }, '✕'), h('div', { class: 'meter big' }, bar)),
     body, foot);
 
   let ex: Exercise | null = null;
   let options: HTMLButtonElement[] = [];
+  // for the analytics: where in a lesson people give up, e.g. "lesson-quit/hull2/40/find"
+  // (lesson, progress rounded to 10 %, the kind of question on screen)
+  let over = false;
+  const where = () => `${test ? 'test-' : ''}${lesson?.id ?? 'practice'}/${Math.round(sess.progress * 10) * 10}/${ex?.kind ?? 'none'}`;
+  const onLeave = () => { if (!over && root.isConnected) { over = true; track(`lesson-left/${where()}`); } };
+  window.addEventListener('pagehide', onLeave);
+  const finish = () => { over = true; window.removeEventListener('pagehide', onLeave); };
 
   const advance = () => {
     bar.style.width = `${sess.progress * 100}%`;
     ex = sess.next();
-    if (!ex) return test && lesson ? testResults(sess, lesson) : results(sess, lesson);
+    if (!ex) { finish(); return test && lesson ? testResults(sess, lesson) : results(sess, lesson); }
     render(ex);
   };
 
-  const done = (e: Exercise, ok: boolean) => { sess.answer(e, ok); advance(); };
+  const done = (e: Exercise, ok: boolean) => {
+    // which kinds of question are hard, e.g. "answer-wrong/type/hull2"
+    if (!ok && e.kind !== 'intro') track(`answer-wrong/${e.kind}/${lesson?.id ?? 'practice'}`);
+    sess.answer(e, ok);
+    advance();
+  };
 
   /** Bottom panel after an answer: verdict, the right answer, Continue. */
   const verdict = (e: Exercise, result: 'ok' | 'close' | 'form' | 'bad', term?: TermId) => {
