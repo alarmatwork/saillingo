@@ -91,6 +91,9 @@ button:disabled { cursor: default; }
 .topic.off { opacity: 0.6; }
 .topic header { display: flex; gap: 12px; align-items: flex-start; }
 .thumb { width: 84px; flex: none; border-radius: 12px; overflow: hidden; }
+.thumb { display: block; }
+.topiclink { color: inherit; text-decoration: none; }
+.topiclink:hover { text-decoration: underline; }
 .thumb .scene-wrap { border-radius: 0; box-shadow: none; }
 .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .tt p { color: var(--muted); font-size: 0.85rem; line-height: 1.3; }

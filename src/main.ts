@@ -285,10 +285,13 @@ function home({ toProgress = false } = {}) {
           l === nextUp ? h('span', { class: 'go' }, t('start')) : stars(lessonStars(p, l))),
         lessonStars(p, l) < 3 && h('button', { type: 'button', class: 'icon test', 'aria-label': t('test'), title: t('test'), onclick: () => navigate(`test=${l.id}`) }, '🎯'),
         shareButton(`lesson=${l.id}`, UI().lessons[l.id])));
+    // the picture and the title open the explore page, like the "explore the picture" button
+    const exploreLink = (cls: string, ...kids: (Node | string)[]) =>
+      h('a', { class: cls, href: `#${linkTo(`explore=${topic.id}`)}`, 'data-track': 'topic-explore', title: t('explore') }, ...kids);
     return h('section', { class: `topic${on ? '' : ' off'}`, 'data-topic': topic.id },
       h('header', null,
-        h('div', { class: 'thumb' }, sceneView(SCENES[topic.scene]).el),
-        h('div', { class: 'tt' }, h('h2', null, info.name), h('p', null, explained(info.desc)),
+        exploreLink('thumb', sceneView(SCENES[topic.scene]).el),
+        h('div', { class: 'tt' }, h('h2', null, exploreLink('topiclink', info.name)), h('p', null, explained(info.desc)),
           h('div', { class: 'meter' }, h('i', { style: `width:${(done / tt.length) * 100}%` })),
           h('small', null, `${done} / ${tt.length} ${t('mastered')}`)),
         h('label', { class: 'switch', title: t('topicToggle') }, toggle, h('span', null))),
