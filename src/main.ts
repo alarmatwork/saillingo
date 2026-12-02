@@ -5,7 +5,7 @@ import { HELPERS, PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnab
 import { h } from './dom.ts';
 import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isFact, isSituation, sceneOf, scenesOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import { FALLBACK, LANGS, LANG_LIST, detectLang, langFromLink } from './i18n/index.ts';
-import type { UiKey } from './i18n/types.ts';
+import type { LanguagePack, UiKey } from './i18n/types.ts';
 import { SCENES } from './scenes/index.ts';
 import { sceneView, type SceneHandle } from './sceneView.ts';
 import { givesWay, situationView } from './situationView.ts';
@@ -122,21 +122,35 @@ const termName = (id: TermId) => LEARN().terms[id].name;
 const quizOf = (id: TermId) => { const x = LEARN().terms[id]; return x.q && x.a && x.wrong?.length ? { a: x.a, wrong: x.wrong } : null; };
 /** the same term in the language the learner speaks */
 const termHint = (id: TermId) => UI().terms[id].name;
-/** a term's explanation; a line break in the text starts a new short paragraph */
-const termDesc = (id: TermId) => UI().terms[id].desc.split('\n').map((part) => h('span', { class: 'para' }, explained(part)));
-/** the memory aid of a term that is easy to mix up, in the player's own language */
-const termTip = (id: TermId) => { const tip = UI().terms[id].tip; return tip ? h('p', { class: 'tip' }, h('b', null, `💡 ${t('tipLabel')} `), explained(tip)) : null; };
+/** a text in short paragraphs (a line break starts one), its sailors' words tappable in that language */
+const paras = (text: string, pack: LanguagePack) => text.split('\n').map((part) => h('span', { class: 'para' }, linkWords(part, pack, t('wordExplained'))));
+/** a term's explanation in the language the learner speaks */
+const termDesc = (id: TermId) => paras(UI().terms[id].desc, UI());
+/** the memory aid of a term that is easy to mix up, in the given language */
+const tipIn = (pack: LanguagePack, id: TermId) => { const tip = pack.terms[id].tip; return tip ? h('p', { class: 'tip' }, h('b', null, `💡 ${t('tipLabel')} `), linkWords(tip, pack, t('wordExplained'))) : null; };
+/** a small button that shows the hidden explanation in the learner's own language */
+function ownLanguage(...content: (HTMLElement | HTMLElement[] | null | false)[]) {
+  const own = h('div', { class: 'owndesc', hidden: true }, ...content);
+  const show = h('button', { type: 'button', class: 'btn link small showown', onclick: () => { own.hidden = false; show.remove(); } }, `🔤 ${t('showInMyLanguage')}`);
+  return [show, own];
+}
+/**
+ * What a term is (and its memory aid), in the language being learned: its facts (place names,
+ * rescue numbers) are about where that language is spoken. When the learner speaks another
+ * language, a button shows the same in theirs.
+ */
+function aboutTerm(id: TermId, tip = true) {
+  const learn = [h('p', null, paras(LEARN().terms[id].desc, LEARN())), tip && tipIn(LEARN(), id)];
+  return bilingual() ? [...learn, ...ownLanguage(h('p', null, termDesc(id)), tip && tipIn(UI(), id))] : learn;
+}
 /**
  * The explanation in the language being learned, for "which term fits the description?":
  * the whole question is then in that language. When it differs from the learner's own,
  * a small button shows the explanation in their language too.
  */
 function learnDesc(id: TermId) {
-  const text = LEARN().terms[id].desc.split('\n').map((part) => h('span', { class: 'para' }, linkWords(part, LEARN(), t('wordExplained'))));
-  if (!bilingual()) return h('div', { class: 'quote' }, text);
-  const own = h('div', { class: 'owndesc', hidden: true }, termDesc(id));
-  const show = h('button', { type: 'button', class: 'btn link small showown', onclick: () => { own.hidden = false; show.remove(); } }, `🔤 ${t('showInMyLanguage')}`);
-  return h('div', { class: 'quote' }, text, show, own);
+  const text = paras(LEARN().terms[id].desc, LEARN());
+  return h('div', { class: 'quote' }, text, bilingual() && ownLanguage(termDesc(id)));
 }
 /** text with its sailors' words (vaier, ...) tappable for an explanation */
 const explained = (text: string) => linkWords(text, UI(), t('wordExplained'));
@@ -679,8 +693,7 @@ function termCard(id: TermId, label?: string) {
     label && h('small', { class: 'tag' }, label),
     h('b', { class: 'name' }, termName(id)),
     bilingual() && h('span', { class: 'tr' }, `${UI().name}: ${termHint(id)}`),
-    h('p', null, termDesc(id)),
-    termTip(id),
+    aboutTerm(id),
     lightList(id),
     alt.length > 0 && h('div', { class: 'alts' }, h('span', null, t('alsoCalled')), alt.map((a) => h('b', null, a))));
   return card;
@@ -937,8 +950,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
         term && (result !== 'ok' || bilingual() || also.length > 0) && h('div', { class: 'ans' },
           result === 'bad' && h('span', null, `${t('answerIs')} `), h('b', null, e.kind === 'quiz' ? e.answer : termName(term)), e.kind !== 'quiz' && bilingual() && ` · ${termHint(term)}`),
         also.length > 0 && h('small', { class: 'also' }, `${t('alsoCalled')} ${also.join(', ')}`),
-        explain && h('p', null, termDesc(term!)),
-        term && result === 'bad' && termTip(term),
+        explain && aboutTerm(term!, result === 'bad'),
         term && result === 'bad' && lightList(term)),
       next);
     next.focus();

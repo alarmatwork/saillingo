@@ -549,8 +549,8 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .reportcard .thanks { margin: 0; font-size: 1rem; line-height: 1.45; }
 
 /* "which term fits the description?" in another language: the learner's own on request */
-.quote .showown { display: block; margin: 8px 0 0; padding: 0; font-size: 0.85rem; }
-.quote .owndesc { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.92rem; }
+.showown { display: block; margin: 8px 0 0; padding: 0; font-size: 0.85rem; }
+.owndesc { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.92rem; }
 
 /* next lesson, sailing rank and daily goal on the home screen */
 .practice.nextup { width: 100%; background: #0b6fb8; box-shadow: 0 2px 0 #08548c; }
