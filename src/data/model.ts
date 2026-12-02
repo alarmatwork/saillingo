@@ -201,8 +201,9 @@ export const GROUPS = [
   { id: 'groundtackle', terms: ['anchorchain', 'fluke', 'windlass'], avoid: ['anchorball', 'seabed', 'depth'] },
   { id: 'lifesaving', terms: ['lifejacket', 'lifebuoy', 'liferaft'], avoid: ['harness'] },
   { id: 'cardinal', terms: ['bnorth', 'beast', 'bsouth', 'bwest'], avoid: [] },
-  { id: 'mainpoints', terms: ['north', 'east', 'south', 'west'], avoid: [] },
-] as const satisfies readonly { id: string; terms: readonly TermId[]; avoid: readonly TermId[] }[];
+  // the question says "four", so all four are always among the answers
+  { id: 'mainpoints', terms: ['north', 'east', 'south', 'west'], avoid: [], all: true },
+] as const satisfies readonly { id: string; terms: readonly TermId[]; avoid: readonly TermId[]; all?: boolean }[];
 export type GroupId = (typeof GROUPS)[number]['id'];
 
 /** Lights (or groups of lights) that can be listed under a night signal. */

@@ -248,7 +248,10 @@ export class Session {
     const known = (t: TermId) => this.ctx.box(t) > 0 || this.items.some((i) => i.term === t);
     const member = new Set<TermId>(g.terms);
     const avoid = new Set<TermId>(g.avoid);
-    const right = shuffle(g.terms.filter(known), this.rng).slice(0, 3);
+    // a question that names how many there are ("the four main points") shows them all, or is not asked
+    const all = 'all' in g && g.all;
+    if (all && !g.terms.every(known)) return null;
+    const right = shuffle(g.terms.filter(known), this.rng).slice(0, all ? g.terms.length : 3);
     const pool = new Set<TermId>();
     for (const t of right) for (const o of this.neighbours(t)) if (known(o) && !member.has(o) && !avoid.has(o)) pool.add(o);
     const wrong = shuffle([...pool], this.rng).slice(0, 6 - right.length);

@@ -317,3 +317,18 @@ test('signing in on a fresh device follows the language that has progress', asyn
   assert.equal(followProgress(t, () => true), false);
   assert.equal(t.learn, 'en');
 });
+
+test('"the four main compass points": all four are always among the answers', async () => {
+  const { Session } = await import('../src/session.ts');
+  const { LESSONS } = await import('../src/data/model.ts');
+  const lesson = LESSONS.find((l) => l.id === 'geo1')!;
+  for (let seed = 1; seed < 30; seed++) {
+    let x = seed;
+    const rng = () => ((x = (x * 16807) % 2147483647) / 2147483647);
+    const sess = new Session([...lesson.terms], { box: () => 0, typing: false, bilingual: false, nameOf: (t) => t, rng });
+    for (let ex = sess.next(); ex; ex = sess.next()) {
+      if (ex.kind === 'group' && ex.group === 'mainpoints') assert.deepEqual([...ex.correct].sort(), ['east', 'north', 'south', 'west']);
+      sess.answer(ex, true);
+    }
+  }
+});
