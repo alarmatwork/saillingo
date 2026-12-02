@@ -43,6 +43,12 @@ export interface Partner {
 /** Larger supporters, shown permanently with a link (for example schools running boat licence courses). */
 export const PARTNERS: Partner[] = [];
 
+/** People who helped make SailLingo better (reviewing translations and content), with what they did per language. */
+export interface Helper { name: string; what: Record<string, string> }
+export const HELPERS: Helper[] = [
+  { name: 'Bengt Alverborg', what: { et: 'rootsi keele tõlked', en: 'Swedish translations', fi: 'ruotsin käännökset', sv: 'svenska översättningar' } },
+];
+
 /** Supporters who want to be thanked by name. */
 export const SUPPORTERS: string[] = [];
 

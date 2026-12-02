@@ -1,7 +1,7 @@
 import './style.css';
 import { initAnalytics, track } from './analytics.ts';
 import { createAccount } from './cloud/account.ts';
-import { PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
+import { HELPERS, PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
 import { LESSONS, LIGHTS_SHOWN, LIGHT_COLORS, TERM_IDS, TOPICS, isActivity, isFact, isSituation, sceneOf, scenesOfTopic, termsOfTopic, type Lesson, type TermId, type TopicId } from './data/model.ts';
 import { FALLBACK, LANGS, LANG_LIST, detectLang, langFromLink } from './i18n/index.ts';
@@ -391,6 +391,11 @@ function supportScreen() {
         pt.note && h('small', null, pt.note[st.ui] ?? pt.note.en ?? ''))),
       partnerContact()),
     h('section', { class: 'settings' },
+      h('b', null, `🧭 ${t('communityTitle')}`),
+      h('p', null, t('communityText')),
+      h('ul', { class: 'helpers' }, HELPERS.map((x) => h('li', null, h('b', null, x.name), h('small', null, x.what[st.ui] ?? x.what.en ?? '')))),
+      contactForm(`🙋 ${t('communityJoin')}`, 'community', t('communityMessage'))),
+    h('section', { class: 'settings' },
       h('b', null, `🙏 ${t('supportThanksTitle')}`),
       h('p', null, t('supportThanksText')),
       SUPPORTERS.length ? h('p', { class: 'supporters' }, SUPPORTERS.join(' · ')) : h('small', null, t('supportNone')))));
@@ -488,21 +493,28 @@ function rankDetails() {
 
 // ---- messages to the developer -------------------------------------------------------
 /** "Become a partner": a short form that is stored for the developer to read. */
-function partnerContact() {
+const partnerContact = () => contactForm(`✉️ ${t('supportContact')}`, 'partner', t('partnerMessage'));
+/**
+ * A button that opens a small form (name, email or phone, message) sent to the developer like the
+ * other messages (Firestore and the Google Form). `about` tells partner enquiries from offers to help.
+ */
+function contactForm(label: string, about: 'partner' | 'community', placeholder: string) {
   const box = h('div', { class: 'partnerbox' });
   const openForm = () => {
-    track('support-click/partner');
-    const name = h('input', { class: 'answer small', placeholder: t('partnerName'), autocomplete: 'organization' });
+    track(`support-click/${about}`);
+    const name = h('input', { class: 'answer small', placeholder: t('partnerName'), autocomplete: about === 'partner' ? 'organization' : 'name' });
     const contact = h('input', { class: 'answer small', placeholder: t('partnerContactField'), autocomplete: 'email', required: true });
-    const text = h('textarea', { class: 'answer small', rows: 3, placeholder: t('partnerMessage') });
+    const text = h('textarea', { class: 'answer small', rows: 3, placeholder });
     const send = h('button', { type: 'submit', class: 'btn primary' }, t('send'));
     const form = h('form', { class: 'emailform', onsubmit: async (e: Event) => {
       e.preventDefault();
       if (!contact.value.trim()) return contact.focus();
       send.disabled = true;
       try {
-        await sendMessage({ kind: 'partner', name: name.value.trim(), contact: contact.value.trim(), text: text.value.trim() || '-', lang: st.ui });
-        track('partner-sent');
+        // offers to help go as partner messages too (the database takes only known kinds), marked in the context
+        await sendMessage({ kind: 'partner', name: name.value.trim(), contact: contact.value.trim(), text: text.value.trim() || '-', lang: st.ui,
+          ...(about === 'community' ? { context: 'Community helper: wants to help (translations, review)' } : {}) });
+        track(`${about}-sent`);
         box.replaceChildren(h('div', { class: 'quote unlock' }, `✓ ${t('sentThanks')}`));
       } catch {
         send.disabled = false;
@@ -512,7 +524,7 @@ function partnerContact() {
     box.replaceChildren(form);
     name.focus();
   };
-  box.replaceChildren(button(`✉️ ${t('supportContact')}`, openForm, 'btn ghost small'));
+  box.replaceChildren(button(label, openForm, 'btn ghost small'));
   return box;
 }
 
