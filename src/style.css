@@ -195,7 +195,6 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 8
 .termcard .name { font-size: 1.6rem; line-height: 1.2; color: var(--brand); }
 .termcard .tr { color: var(--muted); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chiphead { display: block; margin: 4px 0 6px; color: var(--muted, #5c6b7a); font-weight: 600; }
 .explorego { position: sticky; bottom: 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); }
 .explorego .btn { width: 100%; }
 .chip { border: 2px solid var(--line); background: var(--card); border-radius: 99px; padding: 8px 14px; font-weight: 600; }
@@ -659,3 +658,9 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .langbar select { width: 100%; font: inherit; color: var(--ink); padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
 .langbar .globe { font-size: 1.2rem; }
 .langbar .icon { flex: none; }
+/* explore: one tab per picture when a topic has several */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tabs button { flex: 1 1 auto; border: 2px solid var(--line); background: var(--card); color: var(--muted); border-radius: 99px; padding: 6px 9px; font: inherit; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+.tabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tabs .done { color: var(--ok); }
+.tabs button.on .done { color: #fff; }

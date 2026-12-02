@@ -595,41 +595,52 @@ function changelog() {
 const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0b6fb8"/><path d="M33 10 V44 H13 Q24 30 33 10Z" fill="#fff"/><path d="M37 16 Q50 30 52 44 H37Z" fill="#ffd166"/><path d="M10 48 H54 L48 56 H16Z" fill="#fff"/></svg>`;
 
 // ---- explore ----------------------------------------------------------------
-function explore(topic: TopicId, selected?: TermId) {
-  // a topic can have several pictures (one per lesson): show the one with the chosen term, or all of them
-  const pictures = scenesOfTopic(topic).filter((p) => !selected || p.terms.includes(selected) || scenesOfTopic(topic).length === 1);
-  const views = pictures.map((p) => sceneView(SCENES[p.scene], {
+function explore(topic: TopicId, selected?: TermId, part?: number) {
+  // a topic with several pictures (one per lesson) shows them as tabs: one picture, its names and its
+  // lesson at a time; the tab is the one with the chosen term, or the first lesson not finished yet
+  const parts = scenesOfTopic(topic);
+  const p = progressOf(st);
+  const lessonsOf = (i: number) => LESSONS.filter((l) => l.topic === topic && l.terms.some((x) => parts[i].terms.includes(x)));
+  const firstOpen = parts.findIndex((_, i) => lessonsOf(i).some((l) => lessonStars(p, l) === 0));
+  const tab = selected ? parts.findIndex((x) => x.terms.includes(selected)) : part ?? Math.max(firstOpen, 0);
+  const cur = parts[tab];
+  const view = sceneView(SCENES[cur.scene], {
     dense: true,
     detail: selected,
     highlight: selected ? [selected] : [],
-    pins: p.terms.map((id) => ({ id, state: id === selected ? 'sel' : undefined })),
+    pins: cur.terms.map((id) => ({ id, state: id === selected ? 'sel' : undefined })),
     onPin: (id) => explore(topic, id),
-  }).el);
+  });
+  const tabs = parts.length > 1 && h('div', { class: 'tabs', role: 'tablist' }, parts.map((_, i) =>
+    h('button', { type: 'button', role: 'tab', 'aria-selected': String(i === tab), class: i === tab ? 'on' : '',
+      onclick: () => explore(topic, undefined, i) },
+      lessonsOf(i).every((l) => lessonStars(p, l) > 0) && h('span', { class: 'done', 'aria-hidden': 'true' }, '✓ '),
+      UI().lessons[lessonsOf(i)[0].id])));
   const y = window.scrollY;
+  const share = parts.length > 1 ? `explore=${topic}&part=${tab}` : `explore=${topic}`;
   show(h('div', { class: 'screen explore' },
-    h('div', { class: 'topbar' }, button('←', goHome, 'icon'), h('h2', null, UI().topics[topic].name), shareButton(`explore=${topic}`, UI().topics[topic].name)),
-    views,
+    h('div', { class: 'topbar' }, button('←', goHome, 'icon'), h('h2', null, UI().topics[topic].name), shareButton(share, UI().topics[topic].name)),
+    tabs,
+    view.el,
     selected && isSituation(selected) && situationView(selected, { mark: true }).el,
     selected ? termCard(selected) : h('p', { class: 'hint' }, t('exploreHint')),
-    // with several pictures the names come in groups under the lesson name (a Bermuda and a gaff cutter are both "kutter")
-    scenesOfTopic(topic).flatMap((p, _, all) => [
-      all.length > 1 && h('small', { class: 'chiphead' }, UI().lessons[LESSONS.find((l) => l.topic === topic && (l.terms as readonly TermId[]).includes(p.terms[0]))!.id]),
-      h('div', { class: 'chips' }, p.terms.map((id) =>
-        h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id))))]),
-    exploreAction(topic)));
+    h('div', { class: 'chips' }, cur.terms.map((id) =>
+      h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id)))),
+    exploreAction(topic, parts.length > 1 ? lessonsOf(tab) : undefined)));
   window.scrollTo(0, y);
 }
 
 /**
- * From a picture straight to learning it (e.g. from a shared #explore link): the topic's first
- * unfinished lesson, or, once they are all done, a practice round of the topic's terms.
+ * From a picture straight to learning it (e.g. from a shared #explore link): the first unfinished
+ * lesson (of the topic, or of the open tab), or, once they are all done, a practice round of their terms.
  */
-function exploreAction(topic: TopicId) {
+function exploreAction(topic: TopicId, only?: Lesson[]) {
   const p = progressOf(st);
-  const lesson = LESSONS.find((l) => l.topic === topic && lessonStars(p, l) === 0);
+  const lessons = only ?? LESSONS.filter((l) => l.topic === topic);
+  const lesson = lessons.find((l) => lessonStars(p, l) === 0);
   const go = () => {
     if (!st.topics.includes(topic)) openTopic(st, topic);
-    if (lesson) startLesson(lesson); else openPractice(termsOfTopic(topic));
+    if (lesson) startLesson(lesson); else openPractice(lessons.flatMap((l) => [...l.terms]));
   };
   return h('div', { class: 'explorego' },
     button(lesson ? `▶ ${t('start')}: ${UI().lessons[lesson.id]}` : `▶ ${t('practice')}`, go, 'btn primary'));
@@ -775,7 +786,9 @@ function route() {
   const topic = TOPICS.find((x) => x.id === q.get('explore'));
   if (topic) {
     const term = TERM_IDS.find((x) => x === q.get('term'));
-    return explore(topic.id, term && termsOfTopic(topic.id).includes(term) ? term : undefined);
+    const part = Number(q.get('part'));
+    return explore(topic.id, term && termsOfTopic(topic.id).includes(term) ? term : undefined,
+      Number.isInteger(part) && part >= 0 && part < scenesOfTopic(topic.id).length && q.has('part') ? part : undefined);
   }
   if (liveAvailable()) {
     // the party quiz: #party to create or join, #game=<code> to play or host, #screen=<code> for the big screen
