@@ -84,8 +84,8 @@ export const globe: Scene = {
       ${[-60, -30, 30, 90, 120, 150, 180].map((lo) => `<path d="${meridian(lo)}"/>`).join('')}</g>
     <g class="t-equator"><path d="${parallel(0)}" fill="none" stroke="#ffd166" stroke-width="7"/></g>
     <g class="t-primemeridian"><path d="${meridian(0)}" fill="none" stroke="#f77f00" stroke-width="7"/></g>
-    <g class="t-longitude"><path d="${line((t) => [0, t], 0, P.lon)}" fill="none" stroke="#d62828" stroke-width="12" stroke-linecap="round"/>
-      <path d="${meridian(P.lon, -2, P.lat)}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 5"/></g>
+    <!-- longitude: along the place's own parallel, from the prime meridian to the place, so it never lies on the equator -->
+    <g class="t-longitude"><path d="${line((t) => [P.lat, t], 0, P.lon)}" fill="none" stroke="#d62828" stroke-width="12" stroke-linecap="round"/></g>
     <g class="t-latitude"><path d="${meridian(P.lon, 0, P.lat)}" fill="none" stroke="#2fbf71" stroke-width="12" stroke-linecap="round"/></g>
     <circle cx="${f(px)}" cy="${f(py)}" r="11" fill="#ffffff" stroke="${INK}" stroke-width="3"/>
     <g class="t-northpole"><circle cx="${f(npx)}" cy="${f(npy)}" r="14" fill="#ffffff" stroke="${INK}" stroke-width="3"/></g>
@@ -94,7 +94,7 @@ export const globe: Scene = {
   spots: (() => {
     const at = (la: number, lo: number) => { const [x, y] = proj(la, lo); return [Math.round(x), Math.round(y)] as [number, number]; };
     return {
-      equator: at(0, -45), primemeridian: at(35, 0), longitude: at(0, 30), latitude: at(25, P.lon),
+      equator: at(0, -45), primemeridian: at(-25, 0), longitude: at(P.lat, 28), latitude: at(25, P.lon),
       northpole: [Math.round(npx), Math.round(npy)], southpole: [Math.round(spx), Math.round(spy + 38)],
     };
   })(),
