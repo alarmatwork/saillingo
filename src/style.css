@@ -653,3 +653,9 @@ textarea.answer { resize: vertical; font-family: inherit; }
   .fixact { justify-items: start; }
 }
 .msg p, .fixcomment { white-space: pre-wrap; }
+/* language bar: shown once at the top of a screen opened from a link in other languages */
+.langbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; padding: 8px 10px; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 2px var(--brand-soft, #0b6fb822); font-size: 0.85rem; }
+.langbar label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0; color: var(--muted); }
+.langbar select { width: 100%; font: inherit; color: var(--ink); padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+.langbar .globe { font-size: 1.2rem; }
+.langbar .icon { flex: none; }

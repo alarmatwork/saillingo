@@ -105,8 +105,6 @@ export const fi: LanguagePack = {
     searchSuggest: 'Ehdota sen lisäämistä',
     searchMailBody: 'Lisäisitkö termin "{q}" SailLingoon?',
     updated: 'SailLingo päivitettiin versioon {n}',
-    learnSwitched: 'Opettelet nyt termejä kielellä {lang}',
-    switchBack: 'Takaisin: {lang}',
     partnerWrite: 'Kirjoita osoitteeseen',
     at: '[at]',
     partnerSubject: 'SailLingo-yhteistyö',

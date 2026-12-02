@@ -100,8 +100,6 @@ export const sv: LanguagePack = {
     searchSuggest: 'Föreslå att den läggs till',
     searchMailBody: 'Lägg gärna till termen ”{q}” i SailLingo.',
     updated: 'SailLingo har uppdaterats till version {n}',
-    learnSwitched: 'Nu lär du dig termerna på: {lang}',
-    switchBack: 'Tillbaka till {lang}',
     partnerWrite: 'Skriv till',
     at: '[at]',
     partnerSubject: 'Samarbete med SailLingo',

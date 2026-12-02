@@ -147,7 +147,36 @@ document.addEventListener('keydown', (e) => {
   onKey?.(e);
 });
 
+/** set when a shared link changed the languages; the next screen shows the language bar once */
+let langBar = false;
+/**
+ * A bar at the top of a screen opened from a shared link in other languages than the visitor's:
+ * both languages can be picked again right there, and the screen opens again in them.
+ */
+function languageBar(): HTMLElement {
+  const pick = (label: string, value: string, set: (v: string) => void) =>
+    h('label', null, h('span', null, label),
+      h('select', { onchange: (e: Event) => {
+        set((e.target as HTMLSelectElement).value);
+        saveState(st);
+        // the address keeps the chosen language learned, so opening it again does not switch back
+        const q = new URLSearchParams(location.hash.slice(1));
+        q.delete('ui');
+        if (q.has('learn')) q.set('learn', st.learn);
+        history.replaceState(null, '', `#${q.toString()}`);
+        langBar = true;
+        route();
+      } }, LANG_LIST.map((l) => h('option', { value: l.code, selected: l.code === value }, l.name))));
+  const bar: HTMLElement = h('div', { class: 'langbar', role: 'region', 'aria-label': '🌐' },
+    h('span', { class: 'globe', 'aria-hidden': 'true' }, '🌐'),
+    pick(t('iSpeak'), st.ui, (v) => (st.ui = v)),
+    pick(t('iLearn'), st.learn, (v) => (st.learn = v)),
+    h('button', { type: 'button', class: 'icon', 'aria-label': t('close'), onclick: () => bar.remove() }, '✕'));
+  return bar;
+}
+
 function show(screen: HTMLElement, keys: typeof onKey = null) {
+  if (langBar) { langBar = false; screen.prepend(languageBar()); }
   onKey = keys;
   document.documentElement.lang = st.ui;
   document.title = t('appTitle');
@@ -724,6 +753,7 @@ const goHome = () => navigate('');
 function route() {
   const q = new URLSearchParams(location.hash.slice(1));
   const learn = q.get('learn');
+  const was = { ui: st.ui, learn: st.learn };
   if (uiFromLink) {
     // a first visit from a shared link: the texts in the sharer's interface language (links made
     // before ui= was added: in the language learned), not in this browser's language
@@ -732,23 +762,12 @@ function route() {
     if (ui && ui !== st.ui) { st.ui = ui; saveState(st); }
   }
   if (learn && LANGS[learn] && learn !== st.learn) {
-    // a shared link opens in its own language; say so, with a way back, since
-    // progress is kept per language and the old one would seem to be gone
-    const before = st.learn;
+    // a shared link opens in its own language (progress is kept per language)
     st.learn = learn;
     saveState(st);
-    if (Object.keys(st.progress[before] ?? {}).length) {
-      toast(t('learnSwitched', { lang: LANGS[learn].name }), {
-        label: `↩ ${t('switchBack', { lang: LANGS[before]?.name ?? before })}`,
-        run: () => {
-          st.learn = before;
-          saveState(st);
-          history.replaceState(null, '', `#${location.hash.slice(1).replace(/(^|&)learn=[^&]*/, `$1learn=${before}`)}`);
-          route();
-        },
-      });
-    }
   }
+  // the link changed the languages: the next screen offers to pick them again at its top
+  if (was.ui !== st.ui || was.learn !== st.learn) langBar = true;
   const lesson = LESSONS.find((l) => l.id === q.get('lesson'));
   if (lesson) return openLesson(lesson);
   const test = LESSONS.find((l) => l.id === q.get('test'));
