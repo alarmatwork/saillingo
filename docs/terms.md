@@ -384,6 +384,23 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | magneticnorth | **magnetic north** | **magnetiline põhjasuund** | **neulapohjoinen** (magneettinen pohjoinen) | **magnetisk nord** | ✅ [1](https://iate.europa.eu/entry/result/1247600) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) |
 | variation | **variation** (magnetic variation) | **magnetkääne** | **eranto** | **missvisning** | ✅ [1](https://svenska.se/?activeTab=so&q=missvisning) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) |
 
+## In an emergency
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| ch16 | **channel 16** | **kanal 16** | **kanava 16** | **kanal 16** | ✅ [1](https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/) [2](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) |
+| dsc | **DSC distress alert** | **DSC-hädahäire** | **DSC-hätähälytys** | **DSC-nödlarm** | ✅ [1](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) [2](https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users) |
+| maydaycall | **Mayday call** | **hädateade** | **hätäkutsu** | **nödanrop** | ✅ [1](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) Traficom's Swedish handbook (Finland-Swedish, 2010): nödanrop and nödmeddelande; no Sweden-specific wording found. |
+| panpan | **Pan-Pan** (urgency call) | **PAN-PAN** (kiirteade) | **PAN-PAN** (pikakutsu) | **PAN-PAN** (ilanrop) | ✅ [1](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) ilanrop from Traficom's Swedish handbook. |
+| securite | **Sécurité** (safety call) | **SECURITÉ** (hoiatusteade) | **SECURITÉ** (varoituskutsu) | **SECURITÉ** (varningsanrop) | ✅ [1](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) |
+| epirb | **EPIRB** | **EPIRB** (avariiraadiopoi) | **EPIRB** (hätäpoiju) | **EPIRB** (nödradiofyr) | ✅ [1](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) Traficom: "De kallas ofta nödbojar". |
+| mob | **man overboard** (person overboard) | **inimene üle parda** (mees üle parda) | **mies yli laidan** | **man överbord** | ✅ [1](https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/) [2](https://sv.wikipedia.org/wiki/Man_%C3%B6verbord) |
+| rescuecall | **sea rescue** | **merepääste** | **meripelastus** | **sjöräddning** | ✅ [1](https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/) [2](https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/om-olyckan-ar-framme) Sjöfartsverket: "ring 112 och begär sjöräddning". |
+| coldwater | **hypothermia** | **alajahtumine** (hüpotermia) | **hypotermia** | **nedkylning** (hypotermi) | ❓ [1](https://sv.wikipedia.org/wiki/Hypotermi) nedkylning / hypotermi / köldchock not confirmed in SO (lookup failed). |
+| abandonship | **abandoning ship** | **veesõidukilt lahkumine** | **aluksen jättö** | **att överge båten** | ⚠️ [1](https://traficom.fi/sites/default/files/media/file/VHF-handbok.pdf) Wording "att överge båten" chosen for leisure boats; Traficom uses "fartyget överges". |
+| handflare | **red hand flare** | **säratuli** | **käsisoihtu** | **handbloss** | ✅ [1](https://www.sjofartsverket.se/sv/tjanster/sakert-batliv/nar-olyckan-ar-framme/) [2](https://sv.wikipedia.org/wiki/Bloss) |
+| fire | **fire on board** | **tulekahju** | **tulipalo** | **brand ombord** | ⚠️ [1](https://www.transportstyrelsen.se/sv/sjofart/fritidsbatar/sjosakerhet/pa-sjon/om-olyckan-ar-framme) |
+
 ## Did you know? Old ships
 
 | id | en | et | fi | sv | sv check |

@@ -70,6 +70,9 @@ export const TERM_IDS = [
   'north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest',
   'equator', 'primemeridian', 'latitude', 'longitude', 'northpole', 'southpole',
   'compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation',
+  // in an emergency: the radio, and what to do when something happens
+  'ch16', 'dsc', 'maydaycall', 'panpan', 'securite', 'epirb',
+  'mob', 'rescuecall', 'coldwater', 'abandonship', 'handflare', 'fire',
   // sea facts: old ships, and the units and calls of the sea
   'figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat',
   'knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength',
@@ -88,6 +91,8 @@ export const TOPICS = [
   { id: 'wind', scene: 'wind', typing: true },
   { id: 'rightofway', scene: 'rightofway', typing: false },
   { id: 'safety', scene: 'safety', typing: true },
+  // what to do in an emergency: cards with a question, like the sea facts; a picture per lesson
+  { id: 'emergency', scene: 'radiocalls', typing: false, facts: true },
   { id: 'harbour', scene: 'harbour', typing: true },
   { id: 'mooring', scene: 'mooring', typing: true },
   { id: 'activities', scene: 'activities', typing: true },
@@ -169,6 +174,8 @@ const LESSON_LIST = [
   { id: 'geo1', topic: 'geography', scene: 'compassrose', terms: ['north', 'east', 'south', 'west', 'northeast', 'southeast', 'southwest', 'northwest'] },
   { id: 'geo2', topic: 'geography', scene: 'globe', terms: ['equator', 'primemeridian', 'latitude', 'longitude', 'northpole', 'southpole'] },
   { id: 'geo3', topic: 'geography', scene: 'navcompass', terms: ['compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation'] },
+  { id: 'emergency1', topic: 'emergency', scene: 'radiocalls', terms: ['ch16', 'dsc', 'maydaycall', 'panpan', 'securite', 'epirb'] },
+  { id: 'emergency2', topic: 'emergency', scene: 'emergency', terms: ['mob', 'rescuecall', 'coldwater', 'abandonship', 'handflare', 'fire'] },
   { id: 'oldships1', topic: 'oldships', terms: ['figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat'] },
   { id: 'seaunits1', topic: 'seaunits', terms: ['knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength'] },
 ] as const satisfies readonly { id: string; topic: TopicId; terms: readonly TermId[]; scene?: SceneId }[];
