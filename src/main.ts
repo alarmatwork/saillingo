@@ -67,7 +67,7 @@ async function signOutAndClear() {
   toast(t('signedOut'));
 }
 
-/** The optional sign-in page: Google, Apple, or a link sent by email. */
+/** The optional sign-in page: Google, or a link sent by email. (Apple needs a paid Apple Developer membership; its code is kept for later.) */
 function signInScreen(sentTo = '') {
   const attempt = async (action: () => Promise<void>, done?: () => void) => {
     try {
@@ -98,7 +98,6 @@ function signInScreen(sentTo = '') {
       ? h('div', { class: 'quote' }, `✉️ ${t('linkSent', { email: sentTo })}`)
       : [
           button(t('withGoogle'), () => attempt(() => account.signIn('google')), 'btn provider'),
-          button(t('withApple'), () => attempt(() => account.signIn('apple')), 'btn provider'),
           h('p', { class: 'hint or' }, t('orEmail')),
           form,
         ],

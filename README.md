@@ -67,12 +67,15 @@ sign-in (no file-upload questions, not restricted to an organisation).
 ## Optional sign-in (Firebase)
 
 Without configuration the game has no accounts. To let players sign in (with
-Google, Apple or a link sent by email) and keep their progress across devices:
+Google or a link sent by email) and keep their progress across devices:
 
 1. Create a project at https://console.firebase.google.com (the free plan is enough).
-2. Build -> Authentication -> Sign-in method: enable **Google**, **Apple**
+2. Build -> Authentication -> Sign-in method: enable **Google**
    and **Email/Password** with **Email link (passwordless sign-in)**; the
-   game offers these three. Under
+   game offers these two. (Sign in with Apple is in the code but its button is
+   hidden: it needs a paid Apple Developer membership for the Services ID and key.
+   To bring it back, enable **Apple** here and restore the `withApple` button in
+   `signInScreen` in `src/main.ts`.) Under
    Settings -> Authorized domains add the domain the game is served from
    (for example `alarmatwork.github.io`).
 3. Build -> Firestore Database: create a database, then set these rules so
