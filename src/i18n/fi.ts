@@ -248,6 +248,12 @@ export const fi: LanguagePack = {
     footer: 'Ilmainen käyttää. Toimii ilman verkkoa: lisää se kotinäyttöön. Käyntejä mitataan GoatCounterilla ja Google Analyticsilla.',
   },
   words: {
+    traverse: {
+      name: 'suoraan sivulla',
+      alt: ['poikittain'],
+      forms: [],
+      desc: 'Suunta kohtisuoraan veneen keskilinjaa eli köliä vastaan, suoraan sivulle. Kun jokin on suoraan sivulla, se on veneen kohdalla, ei edessä eikä takana.',
+    },
     wire: {
       name: 'vaijeri',
       alt: ['vaijerit'],

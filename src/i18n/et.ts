@@ -14,6 +14,12 @@ export const et: LanguagePack = {
       forms: ['vaier', 'vaierid', 'vaieri', 'vaierit', 'vaierite', 'vaiereid', 'vaieriga', 'vaieritega', 'vaieris', 'vaierist', 'vaierisse', 'vaierile', 'vaieritele', 'turvavaier', 'turvavaierid', 'turvavaiereid', 'reelinguvaierid'],
       desc: 'Ülipainduv terastross, punutud peenikestest terastraatidest. Paadil hoiavad vaierid masti püsti (vandid, staagid) ja on ka reelingutes. Köisi nimetatakse paadil hoopis otsadeks.',
     },
+    traverse: {
+      name: 'traavers',
+      alt: ['risti laeva', 'põiki laeva'],
+      forms: ['traavers', 'traaversi', 'traaversit', 'traaversis', 'traaversist', 'traaversisse', 'traaversil', 'traaversilt', 'traaversile', 'traaverssi'],
+      desc: 'Suund risti laeva pikiteljega ehk kiiluga, otse küljele. Kui midagi on traaversil, paistab see täpselt paadi kõrval, ei eespool ega tagapool.',
+    },
     // „ots" on ka lihtsalt ots (paadi eesmine ots), seega lingiks saavad ainult tekstides [nurksulgudes] kohad
     fairway: {
       name: 'faarvaater',

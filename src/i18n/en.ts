@@ -242,6 +242,12 @@ export const en: LanguagePack = {
   name: 'English',
   ui: enUi,
   words: {
+    traverse: {
+      name: 'abeam',
+      alt: ['on the beam'],
+      forms: ['abeam'],
+      desc: 'At right angles to the boat’s centreline (the keel), straight out to the side. Something abeam is level with the boat, neither ahead nor astern.',
+    },
     wire: {
       name: 'wire',
       alt: ['wire rope', 'steel wire'],

@@ -243,6 +243,12 @@ export const sv: LanguagePack = {
     footer: 'Gratis att använda. Fungerar utan nät: lägg den på hemskärmen. Besöken mäts med GoatCounter och Google Analytics.',
   },
   words: {
+    traverse: {
+      name: 'tvärs',
+      alt: ['tvärskepps'],
+      forms: ['tvärs', 'tvärskepps'],
+      desc: 'Riktningen vinkelrätt mot båtens mittlinje (kölen), rakt ut åt sidan. Något som ligger tvärs är i jämnhöjd med båten, varken förut eller akterut.',
+    },
     wire: {
       name: 'vajer',
       alt: ['stålvajer'],
