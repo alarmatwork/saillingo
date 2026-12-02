@@ -8,6 +8,11 @@ export const et: LanguagePack = {
   code: 'et',
   name: 'Eesti',
   words: {
+    figurehead: {
+      name: 'käilakuju',
+      forms: ['käilakuju', 'käilakujud', 'käilakujusid', 'käilakujuga'],
+      desc: 'Puust nikerdatud kuju vanade purjelaevade vööris pukspriidi all, sageli naine, kangelane, pühak või loom. Usuti, et see kaitseb laeva ja meremehi ning näitab laeva nime või iseloomu.',
+    },
     wire: {
       name: 'vaier',
       alt: ['vaierid'],

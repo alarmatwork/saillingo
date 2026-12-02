@@ -239,6 +239,12 @@ export const sv: LanguagePack = {
     footer: 'Gratis att använda. Fungerar utan nät: lägg den på hemskärmen. Besöken mäts med GoatCounter och Google Analytics.',
   },
   words: {
+    figurehead: {
+      name: 'galjonsfigur',
+      alt: ['galionsfigur'],
+      forms: ['galjonsfigur', 'galjonsfiguren', 'galjonsfigurer', 'galionsfigur', 'galionsfiguren'],
+      desc: 'En snidad träfigur under bogsprötet på ett gammalt segelfartyg, ofta en kvinna, en hjälte, ett helgon eller ett djur. Man trodde att den skyddade skeppet och besättningen, och den visade skeppets namn eller karaktär.',
+    },
     wire: {
       name: 'vajer',
       alt: ['stålvajer'],
@@ -383,7 +389,7 @@ export const sv: LanguagePack = {
     cardinal: 'Vilka av dessa är kardinalmärken?',
   },
   terms: {
-    bow: { name: 'för', accept: ['fören'], desc: 'Båtens främre ände.' },
+    bow: { name: 'för', accept: ['fören'], desc: 'Båtens främre ände. Gamla segelfartyg bar där en galjonsfigur.' },
     stern: { name: 'akter', accept: ['aktern'], desc: 'Båtens bakre ände.' },
     hull: { name: 'skrov', accept: ['skrovet'], desc: 'Själva båtkroppen som flyter i vattnet.' },
     deck: { name: 'däck', accept: ['däcket'], desc: 'Båtens översida som man går på.' },

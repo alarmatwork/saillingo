@@ -238,6 +238,11 @@ export const en: LanguagePack = {
   name: 'English',
   ui: enUi,
   words: {
+    figurehead: {
+      name: 'figurehead',
+      forms: ['figurehead', 'figureheads'],
+      desc: "A carved wooden figure under the bowsprit of an old sailing ship, often a woman, a hero, a saint or an animal. Sailors believed it protected the ship and crew, and it showed the ship's name or character.",
+    },
     wire: {
       name: 'wire',
       alt: ['wire rope', 'steel wire'],
@@ -383,7 +388,7 @@ export const en: LanguagePack = {
     cardinal: 'Which of these are cardinal marks?',
   },
   terms: {
-    bow: { name: 'bow', desc: 'The front end of the boat.' },
+    bow: { name: 'bow', desc: 'The front end of the boat. Old sailing ships carried a figurehead there.' },
     stern: { name: 'stern', desc: 'The back end of the boat.' },
     hull: { name: 'hull', desc: 'The body of the boat that floats in the water.' },
     deck: { name: 'deck', desc: 'The top surface of the boat that you walk on.' },

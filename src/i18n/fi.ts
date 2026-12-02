@@ -244,6 +244,11 @@ export const fi: LanguagePack = {
     footer: 'Ilmainen käyttää. Toimii ilman verkkoa: lisää se kotinäyttöön. Käyntejä mitataan GoatCounterilla ja Google Analyticsilla.',
   },
   words: {
+    figurehead: {
+      name: 'keulakuva',
+      forms: ['keulakuva', 'keulakuvat', 'keulakuvan', 'keulakuvia'],
+      desc: 'Puusta veistetty hahmo vanhan purjelaivan keulassa, usein nainen, sankari, pyhimys tai eläin. Sen uskottiin suojelevan laivaa ja merimiehiä, ja se kertoi laivan nimestä tai luonteesta.',
+    },
     wire: {
       name: 'vaijeri',
       alt: ['vaijerit'],
@@ -388,7 +393,7 @@ export const fi: LanguagePack = {
     cardinal: 'Mitkä näistä ovat kardinaalimerkkejä?',
   },
   terms: {
-    bow: { name: 'keula', desc: 'Veneen etuosa.' },
+    bow: { name: 'keula', desc: 'Veneen etuosa. Vanhoissa purjelaivoissa siinä oli keulakuva.' },
     stern: { name: 'perä', desc: 'Veneen takaosa.' },
     hull: { name: 'runko', desc: 'Veneen vedessä kelluva kuori.' },
     deck: { name: 'kansi', desc: 'Veneen yläpinta, jolla kävellään.' },
