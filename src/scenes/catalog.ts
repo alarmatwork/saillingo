@@ -6,14 +6,19 @@ import type { Scene, SceneId } from './types.ts';
 const W = 187, H = 335;
 
 /** Grid of cards; drawings are made for a 187 x 335 card and scaled to fit. */
-export interface Layout { cols: number; w: number; h: number; gapX: number; gapY: number; x0: number; y0: number }
+export interface Layout {
+  cols: number; w: number; h: number; gapX: number; gapY: number; x0: number; y0: number;
+  /** size of the box the drawings are made in, when not 187 x 335 (e.g. wide boats) */
+  box?: [number, number];
+}
 const DEFAULT_LAYOUT: Layout = { cols: 4, w: W, h: H, gapX: 10.5, gapY: 17, x0: 10, y0: 22 };
 export const GRID_3X3: Layout = { cols: 3, w: 253, h: 225, gapX: 10.5, gapY: 10, x0: 10, y0: 12 };
 
 export function catalog(id: SceneId, bg: string, items: [TermId, string][], card = '#ffffff', defs = '', layout: Layout = DEFAULT_LAYOUT): Scene {
   const { cols, w: cw, h: ch, gapX, gapY, x0, y0 } = layout;
-  const s = Math.min(cw / W, ch / H);
-  const dx = (cw - W * s) / 2, dy = (ch - H * s) / 2;
+  const [bw, bh] = layout.box ?? [W, H];
+  const s = Math.min(cw / bw, ch / bh);
+  const dx = (cw - bw * s) / 2, dy = (ch - bh * s) / 2;
   const spots: Scene['spots'] = {};
   const cards = items
     .map(([term, inner], i) => {

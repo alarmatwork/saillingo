@@ -41,6 +41,12 @@ export const TERM_IDS = [
   'cook', 'engineer', 'helmsman', 'pilot', 'shipowner',
   // advanced: special sails
   'genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype',
+  // advanced: sail shapes (one sail on one mast)
+  'squaresail', 'lateen', 'lugsail', 'gaffsail', 'spritsail', 'bermudasail',
+  // advanced: gaff-rigged boats
+  'gcutter', 'gdundee', 'gketch', 'gschooner',
+  // advanced: Bermuda-rigged boats
+  'bmsloop', 'bmcutter', 'bmketch', 'bmyawl', 'bmschooner',
   // advanced: knots
   'bowline', 'figure8', 'clovehitch', 'reefknot', 'sheetbend', 'anchorbend',
   'rollinghitch', 'doublesheetbend', 'doublebowline', 'cleathitch', 'roundturn',
@@ -85,6 +91,9 @@ export const TOPICS = [
   { id: 'knots', scene: 'knots', typing: true },
   { id: 'downwind', scene: 'downwind', typing: true },
   { id: 'sailtypes', scene: 'sailtypes', typing: true },
+  { id: 'sailshapes', scene: 'sailshapes', typing: true },
+  { id: 'bermudarigs', scene: 'bermudarigs', typing: true },
+  { id: 'gaffrigs', scene: 'gaffrigs', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
   { id: 'nightsignals', scene: 'nightsignals', typing: false },
@@ -116,6 +125,9 @@ const LESSON_LIST = [
   { id: 'activities1', topic: 'activities', terms: ['hoist', 'trim', 'beat', 'reef', 'rig'] },
   { id: 'activities2', topic: 'activities', terms: ['moor', 'warp', 'anchoring', 'weigh', 'lash', 'navigate', 'bunker'] },
   { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] },
+  { id: 'sailshapes1', topic: 'sailshapes', terms: ['bermudasail', 'gaffsail', 'squaresail', 'lateen', 'lugsail', 'spritsail'] },
+  { id: 'bermudarigs1', topic: 'bermudarigs', terms: ['bmsloop', 'bmcutter', 'bmketch', 'bmyawl', 'bmschooner'] },
+  { id: 'gaffrigs1', topic: 'gaffrigs', terms: ['gcutter', 'gdundee', 'gketch', 'gschooner'] },
   { id: 'downwind1', topic: 'downwind', terms: ['spinnaker', 'spinnakerpole', 'guy', 'spinsheet'] },
   { id: 'downwind2', topic: 'downwind', terms: ['masthead', 'windindicator', 'runningbackstays', 'boomend'] },
   { id: 'hardware1', topic: 'hardware', terms: ['block', 'shackle', 'turnbuckle', 'carabiner'] },

@@ -1,7 +1,7 @@
 import type { TermId } from '../data/model.ts';
 
 export type SceneId = 'profile' | 'sails' | 'deck' | 'wind' | 'harbour' | 'downwind' | 'hardware' | 'safety'
-  | 'onboard' | 'crew' | 'knots' | 'sailtypes' | 'lights' | 'nightsignals' | 'dayshapes' | 'flags' | 'combos' | 'lightchars' | 'buoys' | 'rightofway' | 'activities' | 'mooring';
+  | 'onboard' | 'crew' | 'knots' | 'sailtypes' | 'lights' | 'nightsignals' | 'dayshapes' | 'flags' | 'combos' | 'lightchars' | 'buoys' | 'rightofway' | 'activities' | 'mooring' | 'sailshapes' | 'gaffrigs' | 'bermudarigs';
 
 /**
  * A picture. `art` is SVG markup; every element that belongs to a term carries

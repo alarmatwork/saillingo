@@ -217,6 +217,36 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | gennaker | **gennaker** (asymmetric spinnaker, asymmetric) | **gennaker** | **gennakkeri** (epäsymmetrinen spinaakkeri) | **gennaker** | ✅ [1](https://www.atlantica.se/skepparguiden/tips-pa-sjon/battermer/) [2](https://sngruppen.se/seglarordlista-seglingstermer-fran-a-till-o/) [3](https://www.hjertmans.se/sv/tips/sjotermer) [4](https://sv.wikipedia.org/wiki/Spinnaker) 'Gennacker' spelling appears in some glossaries (tackelochtag, svedea). |
 | spinnakertype | **spinnaker** (kite, spi) | **spinnaker** (spinn) | **spinaakkeri** (spinnu, pallopurje) | **spinnaker** | ✅ [1](https://sv.wikipedia.org/wiki/Spinnaker) [2](https://www.atlantica.se/skepparguiden/tips-pa-sjon/battermer/) [3](https://sngruppen.se/seglarordlista-seglingstermer-fran-a-till-o/) [4](https://capella.dmz.se/ordlista/) Capella: 'Stort, ballongformat undanvindssegel ... hålls ut med spinnakerbom'. |
 
+## Sail shapes
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| squaresail | **square sail** | **raapuri** | **raakapurje** | **råsegel** | ✅ [1](https://sv.wikipedia.org/wiki/R%C3%A5segel) [2](https://sv.wikipedia.org/wiki/Segel) |
+| lateen | **lateen sail** (lateen) | **ladinapuri** | **latinalaispurje** | **latinsegel** | ✅ [1](https://sv.wikipedia.org/wiki/Latinsegel) [2](https://sv.wikipedia.org/wiki/Segel) |
+| lugsail | **lug sail** (lugsail) | **lüügerpuri** | **loggerttipurje** | **loggertsegel** | ✅ [1](https://sv.wikipedia.org/wiki/Loggertsegel) [2](https://sv.wikipedia.org/wiki/Segel) |
+| gaffsail | **gaff sail** (gaff mainsail) | **kahvelpuri** | **kahvelipurje** (haarukkapurje) | **gaffelsegel** | ✅ [1](https://sv.wikipedia.org/wiki/Gaffelsegel) [2](https://sv.wikipedia.org/wiki/Segel) |
+| spritsail | **spritsail** (sprit sail) | **priitpuri** (pirkpuri) | **spriipurje** (varpapurje) | **sprisegel** | ✅ [1](https://sv.wikipedia.org/wiki/Sprisegel) [2](https://sv.wikipedia.org/wiki/Segel) |
+| bermudasail | **Bermuda sail** (Marconi sail) | **bermuudapuri** | **bermudapurje** (marconipurje) | **bermudasegel** | ✅ [1](https://sv.wikipedia.org/wiki/Bermudarigg) [2](https://sv.wikipedia.org/wiki/Segel) Wikipedia names the rig bermudarigg; bermudasegel is the sail. |
+
+## Gaff rigs
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| gcutter | **gaff cutter** | **kutter** | **kutteri** | **kutter** | ✅ [1](https://sv.wikipedia.org/wiki/Kutter) |
+| gdundee | **dandy** (dundee) | **dundee** | **dundee** | **dundee** | ❓ [1](https://fr.wikipedia.org/wiki/Dundee_(bateau)) [2](https://fr.wiktionary.org/wiki/dundee) No Swedish (or Finnish, Estonian) dictionary entry found; the French name of a historical gaff-rigged fishing boat (English dandy) is used as is. |
+| gketch | **gaff ketch** | **ketš** | **ketsi** | **ketch** | ✅ [1](https://sv.wikipedia.org/wiki/Ketch) |
+| gschooner | **gaff schooner** | **kuunar** (kahvelkuunar) | **kuunari** | **skonert** (skonare) | ✅ [1](https://sv.wikipedia.org/wiki/Skonert) Wikipedia headword skonert, with skonare as the other name. |
+
+## Bermuda rigs
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| bmsloop | **sloop** | **luup** | **sluuppi** | **slup** | ✅ [1](https://sv.wikipedia.org/wiki/Slup) |
+| bmcutter | **cutter** | **kutter** | **kutteri** | **kutter** | ✅ [1](https://sv.wikipedia.org/wiki/Kutter) |
+| bmketch | **ketch** | **ketš** | **ketsi** | **ketch** | ✅ [1](https://sv.wikipedia.org/wiki/Ketch) |
+| bmyawl | **yawl** | **jaul** | **jooli** | **yawl** | ✅ [1](https://sv.wikipedia.org/wiki/Yawl) |
+| bmschooner | **schooner** | **kuunar** | **kuunari** | **skonert** (skonare) | ✅ [1](https://sv.wikipedia.org/wiki/Skonert) |
+
 ## Knots
 
 | id | en | et | fi | sv | sv check |
