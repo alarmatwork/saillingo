@@ -38,3 +38,10 @@ Fixes come from #fixes on the admin page as JSON (`path` like `sv.terms.bow.name
 - **Record what was done with each comment** in `src/fixOutcomes.ts` (fix id → "Taken: what and where" or
   "Not taken: why"). The #fixes page and its PDF report show it next to the comment, so reviewers can see
   that their remarks were used even when the change landed in another text or a new topic.
+
+## Reporting changes to the owner
+
+When you add or change something the owner can see, end the report with a direct link to it on the
+live site, e.g. `https://saillingo.com/#lesson=emergency3&learn=et`, `#explore=geography&part=1&learn=et`,
+`#support`, `#review`, `#fixes`. Use the lesson, test or explore link that opens the new thing itself,
+in Estonian (`learn=et`) unless the change is about another language.
