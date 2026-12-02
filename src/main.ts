@@ -829,7 +829,8 @@ window.addEventListener('hashchange', route);
 document.addEventListener('click', (e) => {
   const el = (e.target as Element | null)?.closest?.('button, a, input, select, label, summary');
   const screen = app.firstElementChild?.className.replace(/^screen\s*/, '').split(' ')[0] || 'none';
-  const what = !el ? 'background' : el.getAttribute('data-track') || el.classList[0] || el.tagName.toLowerCase();
+  const what = !el ? 'background' : el.getAttribute('data-track')
+    || [...el.classList].find((c) => !['btn', 'small', 'icon', 'on'].includes(c)) || el.tagName.toLowerCase();
   track(`first-tap/${screen}/${what}`);
 }, { capture: true, once: true });
 
