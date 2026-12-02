@@ -44,7 +44,7 @@ export function textAt(path: string): string | null {
     case 'terms': {
       const t = p.terms[key as TermId];
       if (!t) return null;
-      if (field === 'q' || field === 'a') return t[field] ?? null;
+      if (field === 'q' || field === 'a' || field === 'tip') return t[field] ?? null;
       if (field === 'wrong') return t.wrong ? t.wrong.join(' · ') : null;
       return field === 'desc' ? t.desc : join(t);
     }
@@ -99,6 +99,10 @@ function sections(): { title: string; open: boolean; groups: { title: string; ro
       fields: [
         { path: `terms.${id}.name`, label: 'name · other names', get: termName(id) },
         { path: `terms.${id}.desc`, label: isFact(id) ? 'the fact' : 'description', get: (p: LanguagePack) => p.terms[id]?.desc ?? '' },
+        // a memory aid, on terms that have one in any language
+        ...(Object.values(LANGS).some((p) => p.terms[id]?.tip) ? [
+          { path: `terms.${id}.tip`, label: 'memory tip', get: (p: LanguagePack) => p.terms[id]?.tip ?? '' },
+        ] : []),
         // sea facts also have a question with one right and two wrong answers
         ...(isFact(id) ? [
           { path: `terms.${id}.q`, label: 'question', get: (p: LanguagePack) => p.terms[id]?.q ?? '' },

@@ -667,3 +667,4 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .helpers { list-style: none; margin: 10px 0 28px; padding: 0; display: grid; gap: 6px; }
 .helpers li { font-size: 1.08rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .helpers small { color: var(--muted); }
+.tip { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--brand-soft, #0b6fb815); font-size: 0.92rem; }

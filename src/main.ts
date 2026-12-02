@@ -124,6 +124,8 @@ const quizOf = (id: TermId) => { const x = LEARN().terms[id]; return x.q && x.a 
 const termHint = (id: TermId) => UI().terms[id].name;
 /** a term's explanation; a line break in the text starts a new short paragraph */
 const termDesc = (id: TermId) => UI().terms[id].desc.split('\n').map((part) => h('span', { class: 'para' }, explained(part)));
+/** the memory aid of a term that is easy to mix up, in the player's own language */
+const termTip = (id: TermId) => { const tip = UI().terms[id].tip; return tip ? h('p', { class: 'tip' }, h('b', null, `💡 ${t('tipLabel')} `), explained(tip)) : null; };
 /**
  * The explanation in the language being learned, for "which term fits the description?":
  * the whole question is then in that language. When it differs from the learner's own,
@@ -678,6 +680,7 @@ function termCard(id: TermId, label?: string) {
     h('b', { class: 'name' }, termName(id)),
     bilingual() && h('span', { class: 'tr' }, `${UI().name}: ${termHint(id)}`),
     h('p', null, termDesc(id)),
+    termTip(id),
     lightList(id),
     alt.length > 0 && h('div', { class: 'alts' }, h('span', null, t('alsoCalled')), alt.map((a) => h('b', null, a))));
   return card;
@@ -910,6 +913,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
           result === 'bad' && h('span', null, `${t('answerIs')} `), h('b', null, e.kind === 'quiz' ? e.answer : termName(term)), e.kind !== 'quiz' && bilingual() && ` · ${termHint(term)}`),
         also.length > 0 && h('small', { class: 'also' }, `${t('alsoCalled')} ${also.join(', ')}`),
         explain && h('p', null, termDesc(term!)),
+        term && result === 'bad' && termTip(term),
         term && result === 'bad' && lightList(term)),
       next);
     next.focus();
