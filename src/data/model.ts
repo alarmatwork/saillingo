@@ -66,6 +66,10 @@ export const TERM_IDS = [
   'lfixed', 'locc', 'liso', 'lfl', 'llfl', 'lgrfl', 'lq', 'lgrq',
   // buoys and beacons, IALA region A
   'bport', 'bstarboard', 'bsafewater', 'bisolated', 'bspecial', 'fairway', 'bnorth', 'beast', 'bsouth', 'bwest',
+  // finding your way: compass points, the globe, the compass on a chart
+  'north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest',
+  'equator', 'primemeridian', 'latitude', 'longitude', 'northpole', 'southpole',
+  'compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation',
   // sea facts: old ships, and the units and calls of the sea
   'figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat',
   'knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength',
@@ -87,6 +91,8 @@ export const TOPICS = [
   { id: 'harbour', scene: 'harbour', typing: true },
   { id: 'mooring', scene: 'mooring', typing: true },
   { id: 'activities', scene: 'activities', typing: true },
+  // three lessons, each with its own picture (see Lesson.scene); before the buoys, whose cardinal marks need it
+  { id: 'geography', scene: 'compassrose', typing: true },
   { id: 'buoys', scene: 'buoys', typing: false },
   // sea facts, for fun between the terms: each card is a fact to read, then a question about it (TermText.q / a / wrong)
   { id: 'seaunits', scene: 'seaunits', typing: false, facts: true },
@@ -159,6 +165,9 @@ const LESSON_LIST = [
   { id: 'buoys2', topic: 'buoys', terms: ['bnorth', 'beast', 'bsouth', 'bwest'] },
   { id: 'flags1', topic: 'flags', terms: ['fa', 'fl', 'fo', 'fnc'] },
   { id: 'flags2', topic: 'flags', terms: ['fb', 'fu', 'fv', 'fw'] },
+  { id: 'geo1', topic: 'geography', scene: 'compassrose', terms: ['north', 'east', 'south', 'west', 'northeast', 'southeast', 'southwest', 'northwest'] },
+  { id: 'geo2', topic: 'geography', scene: 'globe', terms: ['equator', 'primemeridian', 'latitude', 'longitude', 'northpole', 'southpole'] },
+  { id: 'geo3', topic: 'geography', scene: 'navcompass', terms: ['compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation'] },
   { id: 'oldships1', topic: 'oldships', terms: ['figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat'] },
   { id: 'seaunits1', topic: 'seaunits', terms: ['knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength'] },
 ] as const satisfies readonly { id: string; topic: TopicId; terms: readonly TermId[]; scene?: SceneId }[];
@@ -184,6 +193,7 @@ export const GROUPS = [
   { id: 'groundtackle', terms: ['anchorchain', 'fluke', 'windlass'], avoid: ['anchorball', 'seabed', 'depth'] },
   { id: 'lifesaving', terms: ['lifejacket', 'lifebuoy', 'liferaft'], avoid: ['harness'] },
   { id: 'cardinal', terms: ['bnorth', 'beast', 'bsouth', 'bwest'], avoid: [] },
+  { id: 'mainpoints', terms: ['north', 'east', 'south', 'west'], avoid: [] },
 ] as const satisfies readonly { id: string; terms: readonly TermId[]; avoid: readonly TermId[] }[];
 export type GroupId = (typeof GROUPS)[number]['id'];
 

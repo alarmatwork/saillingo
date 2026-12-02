@@ -359,6 +359,31 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | bsouth | **south cardinal mark** | **lõunamärk** (lõuna kardinaalmärk) | **eteläviitta** (eteläkardinaali, eteläinen kardinaalimerkki) | **sydmärke** | ✅ [1](https://www.transportstyrelsen.se/TSFS/TSFS%202017_66.pdf) [2](https://batunionen.se/wp-content/uploads/2020/05/B%C3%A5tf%C3%B6raren_Original.pdf) [3](https://sv.wikipedia.org/wiki/Kardinalm%C3%A4rke) TSFS 2017:66: 'Sydmärke (passage syd om märket)'. |
 | bwest | **west cardinal mark** | **läänemärk** (lääne kardinaalmärk) | **länsiviitta** (länsikardinaali, läntinen kardinaalimerkki) | **västmärke** | ✅ [1](https://www.transportstyrelsen.se/TSFS/TSFS%202017_66.pdf) [2](https://batunionen.se/wp-content/uploads/2020/05/B%C3%A5tf%C3%B6raren_Original.pdf) [3](https://sv.wikipedia.org/wiki/Kardinalm%C3%A4rke) TSFS 2017:66: 'Västmärke (passage väst om märket)'. |
 
+## Directions and the globe
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| north | **north** | **põhi** | **pohjoinen** | **nord** (norr) | ✅ [1](https://svenska.se/?activeTab=so&q=nord) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) Nautical form (Sjöfartsverket Ufs A, Traficom); everyday norr/öster/söder/väster shown as other names. |
+| northeast | **northeast** | **kirre** | **koillinen** | **nordost** | ✅ [1](https://svenska.se/?activeTab=so&q=nordost) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) |
+| east | **east** | **ida** | **itä** | **ost** (öster) | ✅ [1](https://svenska.se/?activeTab=so&q=ost) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) Nautical form (Sjöfartsverket Ufs A, Traficom); everyday norr/öster/söder/väster shown as other names. |
+| southeast | **southeast** | **kagu** | **kaakko** | **sydost** | ✅ [1](https://svenska.se/?activeTab=so&q=sydost) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) |
+| south | **south** | **lõuna** | **etelä** | **syd** (söder) | ✅ [1](https://svenska.se/?activeTab=so&q=syd) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) Nautical form (Sjöfartsverket Ufs A, Traficom); everyday norr/öster/söder/väster shown as other names. |
+| southwest | **southwest** | **edel** | **lounas** | **sydväst** | ✅ [1](https://svenska.se/?activeTab=so&q=sydväst) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) |
+| west | **west** | **lääs** | **länsi** | **väst** (väster) | ✅ [1](https://svenska.se/?activeTab=so&q=väst) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) Nautical form (Sjöfartsverket Ufs A, Traficom); everyday norr/öster/söder/väster shown as other names. |
+| northwest | **northwest** | **loe** | **luode** | **nordväst** | ✅ [1](https://svenska.se/?activeTab=so&q=nordväst) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) [3](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) |
+| equator | **equator** | **ekvaator** | **päiväntasaaja** (ekvaattori) | **ekvatorn** | ✅ [1](https://svenska.se/?activeTab=so&q=ekvator) [2](https://sv.wikipedia.org/wiki/Ekvatorn) |
+| primemeridian | **prime meridian** (Greenwich meridian) | **nullmeridiaan** (Greenwichi meridiaan) | **nollameridiaani** (Greenwichin meridiaani) | **nollmeridianen** (Greenwichmeridianen) | ✅ [1](https://svenska.se/?activeTab=so&q=nollmeridian) [2](https://www.traficom.fi/files/media/file/tm_info_sv.pdf) |
+| latitude | **latitude** | **laius** (geograafiline laius) | **leveys** (leveysaste) | **latitud** (bredd) | ✅ [1](https://svenska.se/?activeTab=so&q=latitud) [2](https://svenska.se/?activeTab=so&q=bredd) [3](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) |
+| longitude | **longitude** | **pikkus** (geograafiline pikkus) | **pituus** (pituusaste) | **longitud** (längd) | ✅ [1](https://svenska.se/?activeTab=so&q=longitud) [2](https://svenska.se/?activeTab=so&q=l%C3%A4ngd) [3](https://iate.europa.eu/entry/result/1607262) |
+| northpole | **North Pole** | **põhjapoolus** (põhjanaba) | **pohjoisnapa** | **nordpolen** | ✅ [1](https://svenska.se/?activeTab=so&q=nordpol) [2](https://sv.wikipedia.org/wiki/Nordpolen) |
+| southpole | **South Pole** | **lõunapoolus** (lõunanaba) | **etelänapa** | **sydpolen** | ✅ [1](https://svenska.se/?activeTab=so&q=sydpol) [2](https://sv.wikipedia.org/wiki/Sydpolen) |
+| compass | **compass** | **kompass** | **kompassi** | **kompass** | ✅ [1](https://svenska.se/?activeTab=so&q=kompass) [2](https://www.transportstyrelsen.se/sv/sjofart/fartyg/utrustning-pa-fartyg/navigationsutrustning/navigationsutrustning-och-egenkontroll-for-mindre-fartyg/) |
+| course | **course** | **kurss** | **kurssi** | **kurs** | ✅ [1](https://svenska.se/?activeTab=so&q=kurs) [2](https://sv.wikipedia.org/wiki/Navigering) |
+| bearing | **bearing** | **peiling** | **suuntima** | **bäring** (pejling) | ✅ [1](https://svenska.se/?activeTab=so&q=b%C3%A4ring) [2](https://svenska.se/?activeTab=so&q=pejling) |
+| truenorth | **true north** | **tõeline põhjasuund** (geograafiline põhjasuund) | **maantieteellinen pohjoinen** (napapohjoinen) | **rättvisande nord** | ⚠️ [1](https://sv.wikipedia.org/wiki/Navigering) Rättvisande nord (RN) only in Swedish Wikipedia; geografiskt norr accepted. |
+| magneticnorth | **magnetic north** | **magnetiline põhjasuund** | **neulapohjoinen** (magneettinen pohjoinen) | **magnetisk nord** | ✅ [1](https://iate.europa.eu/entry/result/1247600) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) |
+| variation | **variation** (magnetic variation) | **magnetkääne** | **eranto** | **missvisning** | ✅ [1](https://svenska.se/?activeTab=so&q=missvisning) [2](https://sjofartsverket.se/globalassets/ufs-a_260512.pdf) |
+
 ## Did you know? Old ships
 
 | id | en | et | fi | sv | sv check |
