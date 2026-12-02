@@ -305,6 +305,7 @@ export const et: LanguagePack = {
     rightofway: { name: 'Kes annab teed?', desc: 'Põhilised teeandmise reeglid igapäevaseks sõiduks' },
     activities: { name: 'Tegevused', desc: 'Mida meremehed teevad: heiskamine, trimmimine, rehvimine, sildumine, ankurdamine ja muu' },
     harbour: { name: 'Ankrus ja sadamas', desc: 'Ankrus ja kai ääres: ankruvarustus, kai ja märgid, mis näitavad teed sadamasse' },
+    mooring: { name: 'Kinnitusotsad', desc: 'Otsad, millega paat kai ääres kinni hoitakse, ja mida igaüks neist takistab' },
     downwind: { name: 'Spinnaker ja taglase detailid', desc: 'Suur taganttuulepuri koos poomi ja [otstega] ning lähem pilk mastile' },
     sailtypes: { name: 'Purjetüübid', desc: 'Eespurjed ja taganttuulepurjed peale tavalise foka: kuidas neid nimetatakse ja millal kasutatakse' },
     hardware: { name: 'Furnituur', desc: 'Väikesed detailid, mis hoiavad taglast ja [otsi] koos' },
@@ -336,6 +337,7 @@ export const et: LanguagePack = {
     row2: 'Kaks purjekat ja kitsused',
     harbour1: 'Ankrus',
     harbour2: 'Sadamas',
+    mooring1: 'Kai ääres',
     activities1: 'Purjede all',
     activities2: 'Sadamas ja teel',
     downwind1: 'Spinnaker',
@@ -482,6 +484,12 @@ export const et: LanguagePack = {
     lighthouse: { name: 'tuletorn', alt: ['majakas'], desc: 'Torn võimsa lambiga, mis juhatab laevu öösel.' },
     breakwater: { name: 'lainemurdja', alt: ['kaitsemuul', 'muul'], desc: 'Merre ehitatud kivivall, mis kaitseb sadamat lainete eest.' },
     buoy: { name: 'poi', accept: ['meremärk'], desc: 'Ujuv märk, mis on vette ankurdatud ja näitab ohutut faarvaatrit või ohtu.' },
+
+    mbow: { name: 'vööriots', alt: ['vööri pikiots'], accept: ['vööri ots', 'vööriotsad', 'vöörikinnitusots', 'vööri pikkiots'], find: ['pikiotsad', 'pikkiotsad', 'kaiots'], desc: 'Läheb vöörist ettepoole mööda kaid; ei lase vööril kaist eemale vajuda ega paadil tagasi liikuda. Koos tagumise otsaga on need pikiotsad (ka pikkiotsad).' },
+    mstern: { name: 'ahtriots', alt: ['ahtri pikiots'], accept: ['ahtri ots', 'ahtriotsad', 'ahtrikinnitusots', 'ahtri pikkiots'], find: ['pikiotsad', 'pikkiotsad', 'kaiots'], desc: 'Läheb ahtrist tahapoole mööda kaid; ei lase ahtril kaist eemale vajuda ega paadil edasi liikuda. Koos eesmise otsaga on need pikiotsad (ka pikkiotsad).' },
+    mbreast: { name: 'põikotsad', alt: ['põikiotsad', 'ristiotsad', 'pressotsad'], accept: ['põikots', 'põikiots', 'ristiots', 'pressots', 'risti otsad', 'põiki otsad'], desc: 'Lühikesed otsad, mis lähevad paadist otse risti kai poole; hoiavad paati kai lähedal.' },
+    mforespring: { name: 'vöörispring', accept: ['vööri spring', 'eesmine spring', 'eespring'], find: ['spring', 'springid', 'vedrutamine'], desc: 'Läheb paadi eesosast tahapoole kaile; ei lase paadil edasi liikuda. Kui sellele vastu aeglaselt edasi sõita, pöörab ahter kaist eemale ja paat saab kai äärest ära.' },
+    maftspring: { name: 'ahtrispring', accept: ['ahtri spring', 'tagumine spring', 'tagaspring'], find: ['spring', 'springid', 'vedrutamine'], desc: 'Läheb paadi tagaosast ettepoole kaile; ei lase paadil tagasi liikuda.' },
 
     spinnaker: { name: 'spinnaker', alt: ['spinn'], desc: 'Suur kerge pallikujuline puri, mida kantakse paadi ees taganttuules.' },
     spinnakerpole: { name: 'spinnakerpoom', alt: ['spinnipoom'], accept: ['spinnakeripoom', 'spinnakeri poom'], desc: 'Peel, mis hoiab pallikujulise purje üht alumist nurka mastist eemal.' },

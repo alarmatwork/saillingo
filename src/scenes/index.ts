@@ -4,6 +4,7 @@ import { sails } from './sails.ts';
 import { deck } from './deck.ts';
 import { wind } from './wind.ts';
 import { harbour } from './harbour.ts';
+import { mooring } from './mooring.ts';
 import { downwind } from './downwind.ts';
 import { hardware, onboard, safety } from './catalog.ts';
 import { crew } from './crew.ts';
@@ -14,6 +15,6 @@ import { situationsScene } from './situations.ts';
 import { LESSONS } from '../data/model.ts';
 import { buoys, combos, dayshapes, flags, lightchars, lights, nightsignals } from './signals.ts';
 
-export const SCENES: Record<SceneId, Scene> = { profile, sails, deck, wind, harbour, downwind, hardware, safety, onboard, crew, knots, sailtypes, lights, nightsignals, dayshapes, flags, combos, lightchars, buoys, activities,
+export const SCENES: Record<SceneId, Scene> = { profile, sails, deck, wind, harbour, mooring, downwind, hardware, safety, onboard, crew, knots, sailtypes, lights, nightsignals, dayshapes, flags, combos, lightchars, buoys, activities,
   rightofway: situationsScene(LESSONS.filter((l) => l.topic === 'rightofway').flatMap((l) => [...l.terms])) };
 export type { Scene, SceneId };

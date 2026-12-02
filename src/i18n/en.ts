@@ -301,6 +301,7 @@ export const en: LanguagePack = {
     rightofway: { name: 'Who gives way?', desc: 'The basic right-of-way rules for everyday boating' },
     activities: { name: 'Activities', desc: 'What sailors do: hoisting, trimming, reefing, mooring, anchoring and more' },
     harbour: { name: 'Anchoring & harbour', desc: 'At anchor and alongside: the anchor gear, the quay and the marks that show the way in' },
+    mooring: { name: 'Mooring lines', desc: 'The lines that hold a boat alongside a quay, and what each of them stops' },
     downwind: { name: 'Spinnaker & rig details', desc: 'The big downwind sail with its pole and ropes, and a closer look at the mast' },
     sailtypes: { name: 'Special sails', desc: 'Foresails and downwind sails beyond the everyday jib: what each is called and when it is used' },
     hardware: { name: 'Fittings', desc: 'The small hardware that holds the rig and the ropes together' },
@@ -332,6 +333,7 @@ export const en: LanguagePack = {
     row2: 'Two sailing boats, narrow channels',
     harbour1: 'At anchor',
     harbour2: 'In the harbour',
+    mooring1: 'Alongside',
     activities1: 'Under sail',
     activities2: 'In harbour and under way',
     downwind1: 'The spinnaker',
@@ -478,6 +480,12 @@ export const en: LanguagePack = {
     lighthouse: { name: 'lighthouse', alt: ['light house'], desc: 'The tower with a powerful lamp that guides ships at night.' },
     breakwater: { name: 'breakwater', alt: ['mole', 'jetty'], desc: 'The wall of stone built out into the sea to shelter a harbour from waves.' },
     buoy: { name: 'buoy', alt: ['navigation buoy'], desc: 'The floating mark moored in the water to show the safe channel or a danger.' },
+
+    mbow: { name: 'bow line', alt: ['head line'], accept: ['head rope', 'bow rope'], desc: 'Leads from the front of the boat forward along the quay; it stops the bow swinging out and the boat moving back.' },
+    mstern: { name: 'stern line', accept: ['stern rope', 'sternline'], desc: 'Leads from the back of the boat aft along the quay; it stops the stern swinging out and the boat moving forward.' },
+    mbreast: { name: 'breast lines', accept: ['breast line', 'breastline', 'breastlines'], desc: 'Short lines led straight across from the boat to the quay, at right angles; they hold the boat close in.' },
+    mforespring: { name: 'bow spring', alt: ['fore spring', 'head spring'], accept: ['forward spring', 'forespring', 'bowspring', 'headspring'], find: ['spring', 'springs', 'spring line'], desc: 'Leads from the front part of the boat aft to the quay; it stops the boat moving forward. Motoring slowly ahead against it swings the stern out to leave the quay. Books differ on which spring they call "forward" or "after".' },
+    maftspring: { name: 'stern spring', alt: ['back spring', 'quarter spring'], accept: ['aft spring', 'after spring', 'sternspring', 'backspring'], find: ['spring', 'springs', 'spring line'], desc: 'Leads from the back part of the boat forward to the quay; it stops the boat moving back.' },
 
     spinnaker: { name: 'spinnaker', alt: ['kite', 'spi'], desc: 'The large, light, balloon-shaped sail flown in front of the boat when sailing downwind.' },
     spinnakerpole: { name: 'spinnaker pole', alt: ['spi pole', 'pole'], desc: 'The spar that holds one lower corner of the balloon-shaped sail out from the mast.' },

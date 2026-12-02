@@ -26,6 +26,8 @@ export const TERM_IDS = [
   // advanced: anchoring & harbour
   'anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth',
   'quay', 'bollard', 'lighthouse', 'breakwater', 'buoy',
+  // advanced: mooring lines alongside a quay
+  'mbow', 'mstern', 'mbreast', 'mforespring', 'maftspring',
   // advanced: spinnaker & rig details
   'spinnaker', 'spinnakerpole', 'guy', 'spinsheet',
   'masthead', 'windindicator', 'runningbackstays', 'boomend',
@@ -74,6 +76,7 @@ export const TOPICS = [
   { id: 'rightofway', scene: 'rightofway', typing: false },
   { id: 'safety', scene: 'safety', typing: true },
   { id: 'harbour', scene: 'harbour', typing: true },
+  { id: 'mooring', scene: 'mooring', typing: true },
   { id: 'activities', scene: 'activities', typing: true },
   { id: 'buoys', scene: 'buoys', typing: false },
   { id: 'hardware', scene: 'hardware', typing: true },
@@ -109,6 +112,7 @@ const LESSON_LIST = [
   { id: 'row2', topic: 'rightofway', terms: ['rporttack', 'rwindward', 'rnarrow'] },
   { id: 'harbour1', topic: 'harbour', terms: ['anchorchain', 'fluke', 'windlass', 'anchorball', 'seabed', 'depth'] },
   { id: 'harbour2', topic: 'harbour', terms: ['quay', 'bollard', 'lighthouse', 'breakwater', 'buoy'] },
+  { id: 'mooring1', topic: 'mooring', terms: ['mbow', 'mstern', 'mbreast', 'mforespring', 'maftspring'] },
   { id: 'activities1', topic: 'activities', terms: ['hoist', 'trim', 'beat', 'reef', 'rig'] },
   { id: 'activities2', topic: 'activities', terms: ['moor', 'warp', 'anchoring', 'weigh', 'lash', 'navigate', 'bunker'] },
   { id: 'sailtypes1', topic: 'sailtypes', terms: ['genoa', 'bowspritjib', 'flyingjib', 'drifter', 'gennaker', 'spinnakertype'] },

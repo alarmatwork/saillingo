@@ -306,6 +306,7 @@ export const fi: LanguagePack = {
     rightofway: { name: 'Kuka väistää?', desc: 'Arkiveneilyn tärkeimmät väistämissäännöt' },
     activities: { name: 'Toiminnot', desc: 'Mitä purjehtijat tekevät: purjeen nosto, trimmaus, reivaus, kiinnittyminen, ankkurointi ja muuta' },
     harbour: { name: 'Ankkurointi ja satama', desc: 'Ankkurissa ja laiturissa: ankkurivarusteet, laituri ja merkit, jotka näyttävät tien sisään' },
+    mooring: { name: 'Kiinnitysköydet', desc: 'Köydet, joilla vene pidetään laiturin kyljessä, ja mitä kukin niistä estää' },
     downwind: { name: 'Spinaakkeri ja takilan yksityiskohdat', desc: 'Iso myötätuulipurje puomeineen ja köysineen sekä tarkempi katse mastoon' },
     sailtypes: { name: 'Erikoispurjeet', desc: 'Keulapurjeet ja myötätuulipurjeet tavallisen fokan lisäksi: mitä ne ovat ja milloin niitä käytetään' },
     hardware: { name: 'Helat', desc: 'Pienet varusteet, jotka pitävät takilan ja köydet koossa' },
@@ -337,6 +338,7 @@ export const fi: LanguagePack = {
     row2: 'Kaksi purjevenettä, ahtaat kulkuväylät',
     harbour1: 'Ankkurissa',
     harbour2: 'Satamassa',
+    mooring1: 'Laiturin kyljessä',
     activities1: 'Purjeiden alla',
     activities2: 'Satamassa ja matkalla',
     downwind1: 'Spinaakkeri',
@@ -483,6 +485,12 @@ export const fi: LanguagePack = {
     lighthouse: { name: 'majakka', desc: 'Torni, jonka voimakas valo opastaa laivoja yöllä.' },
     breakwater: { name: 'aallonmurtaja', desc: 'Mereen rakennettu kivivalli, joka suojaa satamaa aalloilta.' },
     buoy: { name: 'poiju', alt: ['viitta'], desc: 'Vedessä kelluva ankkuroitu merkki, joka näyttää turvallisen väylän tai vaaran.' },
+
+    mbow: { name: 'keulaköysi', accept: ['keulaköydet', 'föörenda', 'keula köysi'], find: ['pitkät', 'enda'], desc: 'Lähtee keulasta eteenpäin laituria pitkin; estää keulaa kääntymästä irti laiturista ja venettä liikkumasta taaksepäin.' },
+    mstern: { name: 'peräköysi', accept: ['peräköydet', 'ahterienda', 'perä köysi'], find: ['pitkät', 'enda'], desc: 'Lähtee perästä taaksepäin laituria pitkin; estää perää kääntymästä irti laiturista ja venettä liikkumasta eteenpäin.' },
+    mbreast: { name: 'bresti', alt: ['brestit'], accept: ['brestline', 'brestlain', 'bresti köysi'], desc: 'Lyhyt köysi, joka menee veneestä suoraan kohtisuoraan laiturille; pitää veneen lähellä laituria.' },
+    mforespring: { name: 'keulaspringi', accept: ['keula springi', 'föörispringi', 'keulaspring'], find: ['springi', 'springit'], desc: 'Lähtee veneen etuosasta taaksepäin laiturille; estää venettä liikkumasta eteenpäin. Kun sitä vasten ajaa hitaasti eteenpäin, perä kääntyy irti laiturista ja vene pääsee lähtemään.' },
+    maftspring: { name: 'peräspringi', accept: ['perä springi', 'ahterispringi', 'peräspring'], find: ['springi', 'springit'], desc: 'Lähtee veneen takaosasta eteenpäin laiturille; estää venettä liikkumasta taaksepäin.' },
 
     spinnaker: { name: 'spinaakkeri', alt: ['spinnu'], accept: ['spinnakeri'], desc: 'Suuri, kevyt, pallomainen purje, jota käytetään veneen edessä myötätuulessa.' },
     spinnakerpole: { name: 'spinaakkeripuomi', alt: ['spinnupuomi'], desc: 'Puomi, joka pitää pallomaisen purjeen toisen alakulman ulkona mastosta.' },

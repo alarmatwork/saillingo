@@ -139,6 +139,16 @@ Check marks: ✅ two or more independent sources agree · ⚠️ one source only
 | breakwater | **breakwater** (mole, jetty) | **lainemurdja** (kaitsemuul, muul) | **aallonmurtaja** | **vågbrytare** | ✅ [1](https://sv.wikipedia.org/wiki/Vågbrytare) [2](https://batunionen.se/wp-content/uploads/2020/01/hamnhandboken-version-1-2016.compressed.pdf) [3](https://www.boverket.se/sv/PBL-kunskapsbanken/oversiktsplan/allmanna-intressen/hav/klimat/kustskydd/) Swedish Wikipedia notes that a pir can serve as a breakwater, but pir means a pier or mole, so it is not given as an alt. |
 | buoy | **buoy** (navigation buoy) | **poi** | **poiju** (viitta) | **boj** (prick) | ✅ [1](https://sv.wikipedia.org/wiki/Boj) [2](https://www.transportstyrelsen.se/sv/sjofart/sjotrafik-och-hamnar/farleder-och-hamnar/utmarkning-till-sjoss/sjosakerhetsanordningar) [3](https://www.biltema.se/bat/fortojning/bojar/) [4](https://www.atlantica.se/skepparguiden/tips-pa-sjon/battermer/) Transportstyrelsen lists two kinds of floating navigation marks: boj and prick. prick (a spar buoy) is the most common channel and danger mark in Swedish waters, and sailors often call such marks prickar, so it is kept as an alt. Strictly, a boj is the larger buoy-shaped float. |
 
+## Mooring lines
+
+| id | en | et | fi | sv | sv check |
+|---|---|---|---|---|---|
+| mbow | **bow line** (head line) | **vööriots** (vööri pikiots) | **keulaköysi** | **förtamp** (förända) | ✅ [1](https://www.bathav.se/fortoja-bat/) [2](https://svenskasjo.se/kunskapsbanken/tips-pa-sjon) [3](https://sv.wikipedia.org/wiki/F%C3%B6rt%C3%B6jning) Båthav: "För- och aktertamp håller båten på plats i längsled". Wikipedia uses förända. |
+| mstern | **stern line** | **ahtriots** (ahtri pikiots) | **peräköysi** | **aktertamp** (akterända) | ✅ [1](https://www.bathav.se/fortoja-bat/) [2](https://svenskasjo.se/kunskapsbanken/tips-pa-sjon) [3](https://sv.wikipedia.org/wiki/F%C3%B6rt%C3%B6jning) aktertamp / akterända, as for the bow line. |
+| mbreast | **breast lines** | **põikotsad** (põikiotsad, ristiotsad, pressotsad) | **bresti** (brestit) | **tvärända** | ⚠️ [1](https://sv.wikipedia.org/wiki/F%C3%B6rt%C3%B6jning) tvärända is in the Wikipedia list of line names; a driving-licence site describes the line as going "rakt över". tvärtamp was not found and is only accepted, not shown. |
+| mforespring | **bow spring** (fore spring, head spring) | **vöörispring** | **keulaspringi** | **förspring** | ✅ [1](https://www.poly.se/batliv/artiklar/fortoja-bat/) [2](https://www.bathav.se/fortoja-bat/) [3](https://sv.wikipedia.org/wiki/F%C3%B6rt%C3%B6jning) Swedish names the spring by its end of the boat, like Estonian and Finnish; no disagreement found. |
+| maftspring | **stern spring** (back spring, quarter spring) | **ahtrispring** | **peräspringi** | **akterspring** | ✅ [1](https://www.poly.se/batliv/artiklar/fortoja-bat/) [2](https://www.bathav.se/fortoja-bat/) [3](https://sv.wikipedia.org/wiki/F%C3%B6rt%C3%B6jning) |
+
 ## Spinnaker & rig details
 
 | id | en | et | fi | sv | sv check |
