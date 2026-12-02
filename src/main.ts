@@ -30,7 +30,10 @@ const AUTO_NEXT_MS = 1200;
 const app = document.getElementById('app')!;
 // a link such as saillingo.com/?lang=en (or ?en) opens a first visit in that language;
 // someone who has played before keeps their own choice
-let st = loadState((!hasSavedState() && langFromLink(location.search)) || detectLang(navigator.languages ?? [navigator.language]));
+const firstVisit = !hasSavedState();
+let st = loadState((firstVisit && langFromLink(location.search)) || detectLang(navigator.languages ?? [navigator.language]));
+/** a shared link may set the interface language, but only for someone opening SailLingo for the first time */
+let uiFromLink = firstVisit;
 // Typing on a phone keyboard is slow, so typing exercises start switched off on
 // touch devices. Once the player flips the switch, their choice is remembered.
 if (!st.typingSet) st.typing = !matchMedia('(pointer: coarse)').matches;
@@ -705,6 +708,13 @@ const goHome = () => navigate('');
 function route() {
   const q = new URLSearchParams(location.hash.slice(1));
   const learn = q.get('learn');
+  if (uiFromLink) {
+    // a first visit from a shared link: the texts in the sharer's interface language (links made
+    // before ui= was added: in the language learned), not in this browser's language
+    uiFromLink = false;
+    const ui = [q.get('ui'), learn].find((x) => x && LANGS[x]);
+    if (ui && ui !== st.ui) { st.ui = ui; saveState(st); }
+  }
   if (learn && LANGS[learn] && learn !== st.learn) {
     // a shared link opens in its own language; say so, with a way back, since
     // progress is kept per language and the old one would seem to be gone
@@ -767,7 +777,9 @@ function toast(message: string, action?: { label: string; run: () => void }) {
 
 async function share(target: string, title: string) {
   const base = pretty(location.href.split('#')[0]);
-  const url = target ? `${base}#${linkTo(target)}` : base;
+  // the link carries both languages, so it opens as the sharer sees it: terms in the language
+  // learned, descriptions and buttons in the interface language (applied on a first visit)
+  const url = target ? `${base}#${linkTo(target)}&ui=${st.ui}` : base;
   if (navigator.share) {
     try {
       await navigator.share({ title: `${t('appTitle')}: ${title}`, url });
