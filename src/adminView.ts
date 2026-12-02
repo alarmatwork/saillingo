@@ -8,7 +8,8 @@ import { h } from './dom.ts';
 import { shown } from './address.ts';
 import { fixState, parseFix, textAt } from './review.ts';
 import { diffWords } from './diff.ts';
-import { fixesReport } from './fixReport.ts';
+import { day, groupFixes } from './fixReport.ts';
+import type { fixesPdf } from './pdf-entry.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
 export interface AdminDeps {
@@ -129,6 +130,21 @@ function barChart(title: string, data: Bucket[], weekly: boolean, now = Date.now
     plot,
     h('details', null, h('summary', null, 'Table'),
       h('table', null, data.filter((b) => b.value).map((b) => h('tr', null, h('td', null, `${weekly ? 'week from ' : ''}${b.label}`), h('td', null, String(b.value)))))));
+}
+
+/** pdf.js (jsPDF and the report layout) is loaded only when a report is asked for. */
+let pdfLoading: Promise<typeof fixesPdf> | null = null;
+function loadPdf(): Promise<typeof fixesPdf> {
+  const w = window as { saillingoFixesPdf?: typeof fixesPdf };
+  if (w.saillingoFixesPdf) return Promise.resolve(w.saillingoFixesPdf);
+  pdfLoading ??= new Promise<typeof fixesPdf>((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'pdf.js';
+    s.onload = () => (w.saillingoFixesPdf ? resolve(w.saillingoFixesPdf) : reject(new Error('pdf.js did not load')));
+    s.onerror = () => { pdfLoading = null; s.remove(); reject(new Error('pdf.js could not be loaded')); };
+    document.head.append(s);
+  });
+  return pdfLoading;
 }
 
 export function createAdmin(d: AdminDeps) {
@@ -338,16 +354,20 @@ export function createAdmin(d: AdminDeps) {
         d.toast('Could not copy.');
       }
     };
-    const download = () => {
+    const download = async () => {
       const filter = `${fixStatus === 'new' ? 'New fixes' : fixStatus === 'done' ? 'Done fixes' : 'All fixes'} from ${fixAuthor ? (fixAuthor === NONE ? 'no name' : fixAuthor) : 'all authors'}`;
       const langs = Object.fromEntries(Object.keys(LANGS).map((code) => [code, new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code]));
-      const text = fixesReport(rows.map(({ m, f, now }) => ({ f, now, name: m.name, comment: m.text === 'Suggested fix' ? '' : m.text, status: m.status, at: m.at })), { filter, langs });
+      const groups = groupFixes(rows.map(({ m, f, now }) => ({ f, now, name: m.name, comment: m.text === 'Suggested fix' ? '' : m.text, status: m.status, at: m.at })), langs);
+      let make: typeof fixesPdf;
+      try { make = await loadPdf(); } catch { d.toast('Could not load the PDF maker. Check the connection.'); return; }
+      const blob = make('SailLingo: suggested fixes', `${filter} · ${rows.length} ${rows.length === 1 ? 'fix' : 'fixes'} · made ${day(Date.now())}`,
+        groups.map((g) => `${g.title}: ${g.items.length}`).join(' · '), groups);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+      a.href = URL.createObjectURL(blob);
       const who = fixAuthor ? `-${(fixAuthor === NONE ? 'no-name' : fixAuthor).toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : '';
-      a.download = `saillingo-fixes-${fixStatus}${who}-${new Date().toISOString().slice(0, 10)}.md`;
+      a.download = `saillingo-fixes-${fixStatus}${who}-${day(Date.now())}.pdf`;
       a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     };
     const diff = (a: string, b: string, show: 'del' | 'ins') => h('span', { class: 'diff' },
       diffWords(a, b).filter((p) => p.op === 'same' || p.op === show).map((p) => p.op === 'same' ? p.text : h(show === 'del' ? 'del' : 'ins', null, p.text)));
@@ -361,7 +381,7 @@ export function createAdmin(d: AdminDeps) {
             h('option', { value: '', selected: !fixAuthor }, `All authors (${byStatus.length})`),
             authors.map(([a, n]) => h('option', { value: key(a), selected: fixAuthor === key(a) }, `${a || 'No name'} (${n})`)))),
         h('button', { type: 'button', class: 'btn primary small', onclick: copy }, `📋 Copy ${rows.length} fixes (JSON)`),
-        h('button', { type: 'button', class: 'btn small', onclick: download, disabled: rows.length === 0 }, `⬇️ Download report (${rows.length})`)),
+        h('button', { type: 'button', class: 'btn small', onclick: download, disabled: rows.length === 0 }, `⬇️ Download PDF report (${rows.length})`)),
       rows.length === 0 && h('p', { class: 'hint' }, 'No fixes here.'),
       rows.length > 0 && h('div', { class: 'fixtable' },
         h('div', { class: 'fixhead' }, h('span', null, 'Text'), h('span', null, 'Proposed (vs. was)'), h('span', null, 'Now in the app (vs. was)'), h('span', null, '')),

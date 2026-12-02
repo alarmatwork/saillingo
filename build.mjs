@@ -38,7 +38,9 @@ const { version, changelog } = await history();
 
 const options = {
   // sync.js holds the Firebase SDK and is only downloaded when a player signs in or has earned XP
-  entryPoints: { app: 'src/main.ts', sync: 'src/cloud/sync-entry.ts', live: 'src/live/live-entry.ts' },
+  entryPoints: { app: 'src/main.ts', sync: 'src/cloud/sync-entry.ts', live: 'src/live/live-entry.ts', pdf: 'src/pdf-entry.ts' },
+  // pdf.js (the admin's fixes report): jsPDF's optional HTML-rendering helpers are never used
+  external: ['html2canvas', 'dompurify', 'canvg'],
   outdir: 'dist',
   bundle: true,
   format: 'iife',

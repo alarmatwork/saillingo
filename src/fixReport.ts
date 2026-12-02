@@ -1,4 +1,6 @@
-// A human-readable report of suggested fixes (Markdown), downloaded from the admin's #fixes page.
+// A human-readable report of suggested fixes, downloaded as a PDF from the admin's #fixes page.
+// groupFixes() decides what goes in it; fixesPdf() (in pdf.js, loaded only when the admin asks
+// for a report) lays it out.
 import { fixState, type Fix } from './review.ts';
 
 export interface ReportFix {
@@ -10,6 +12,16 @@ export interface ReportFix {
   status: string;
   at: number;
 }
+
+export interface ReportItem {
+  where: string;
+  from: string;
+  /** label + text pairs, e.g. ['Was', '…'], ['Proposed', '…'] */
+  parts: { label: 'Was' | 'Text' | 'Proposed' | 'Comment' | 'Now in the app'; text: string }[];
+  status: string;
+}
+
+export interface ReportGroup { title: string; items: ReportItem[] }
 
 const GROUPS = [
   ['open', 'Not changed yet'],
@@ -25,36 +37,40 @@ function where(path: string, langs: Record<string, string>): string {
   return [langs[lang] ?? lang, ...rest].join(' · ');
 }
 
-const day = (t: number) => new Date(t).toISOString().slice(0, 10);
-/** text as a quote block, keeping its line breaks */
-const quote = (s: string) => s.split('\n').map((l) => `> ${l}`).join('\n');
+export const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 
-export function fixesReport(rows: ReportFix[], opts: { filter: string; langs: Record<string, string>; now?: number }): string {
-  const out = [
-    '# SailLingo: suggested fixes',
-    '',
-    `${opts.filter} · ${rows.length} ${rows.length === 1 ? 'fix' : 'fixes'} · made ${day(opts.now ?? Date.now())}`,
-  ];
+/** The fixes sorted into groups by what happened to them, oldest place first within a group. */
+export function groupFixes(rows: ReportFix[], langs: Record<string, string>): ReportGroup[] {
   const sorted = rows.map((r) => {
     const s = fixState(r.f, r.now);
     const onlyComment = r.f.proposed.trim() === r.f.current.trim();
     return { ...r, onlyComment, s: onlyComment && s.state !== 'gone' ? { state: 'comment', label: '' } : s };
   });
-  const summary = GROUPS.map(([k, label]) => [label, sorted.filter((r) => r.s.state === k).length] as const).filter(([, n]) => n);
-  if (summary.length) out.push('', summary.map(([label, n]) => `${label}: ${n}`).join(' · '));
-  for (const [k, label] of GROUPS) {
+  return GROUPS.flatMap(([k, title]) => {
     const group = sorted.filter((r) => r.s.state === k).sort((a, b) => a.f.path.localeCompare(b.f.path) || a.at - b.at);
-    if (!group.length) continue;
-    out.push('', `## ${label} (${group.length})`);
-    group.forEach((r, i) => {
-      out.push('', `### ${i + 1}. ${where(r.f.path, opts.langs)}`, '',
-        `From ${r.name || 'no name'}, ${day(r.at)}${r.status === 'done' ? ' · marked done' : ''}`);
-      out.push('', r.onlyComment ? 'Text:' : 'Was:', quote(r.f.current));
-      if (!r.onlyComment) out.push('', 'Proposed:', quote(r.f.proposed));
-      if (r.comment.trim()) out.push('', 'Comment:', quote(r.comment.trim()));
-      if (r.now !== null && r.now.trim() !== r.f.current.trim() && r.now.trim() !== r.f.proposed.trim()) out.push('', 'Now in the app:', quote(r.now));
-      if (r.s.label) out.push('', `Status: ${r.s.label.replace(/^✓ /, '')}`);
-    });
-  }
-  return `${out.join('\n')}\n`;
+    if (!group.length) return [];
+    return [{
+      title,
+      items: group.map((r): ReportItem => {
+        const parts: ReportItem['parts'] = [{ label: r.onlyComment ? 'Text' : 'Was', text: r.f.current }];
+        if (!r.onlyComment) parts.push({ label: 'Proposed', text: r.f.proposed });
+        if (r.comment.trim()) parts.push({ label: 'Comment', text: r.comment.trim() });
+        if (r.now !== null && r.now.trim() !== r.f.current.trim() && r.now.trim() !== r.f.proposed.trim()) parts.push({ label: 'Now in the app', text: r.now });
+        return {
+          where: where(r.f.path, langs),
+          from: `From ${r.name || 'no name'}, ${day(r.at)}${r.status === 'done' ? ' · marked done' : ''}`,
+          parts,
+          status: r.s.label.replace(/^✓ /, ''),
+        };
+      }),
+    }];
+  });
+}
+
+/** Characters the PDF's built-in fonts can show (Windows-1252); others become "?" (emoji are dropped). */
+export function pdfSafe(s: string): string {
+  const extra = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+  return s
+    .replace(/\p{Extended_Pictographic}️?/gu, '')
+    .replace(/[^\n\x20-\x7e\xa0-\xff]/g, (c) => (extra.includes(c) ? c : '?'));
 }

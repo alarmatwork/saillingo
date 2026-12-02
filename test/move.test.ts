@@ -83,12 +83,15 @@ test('a name proposed with commas counts as applied', async () => {
   assert.equal(fixState({ path: 'et.terms.bow.name', current: 'vöör', proposed: 'vöör, käil' }, 'vöör · käil').state, 'applied');
 });
 
-test('the fixes report is readable text grouped by what happened', async () => {
-  const { fixesReport } = await import('../src/fixReport.ts');
-  const text = fixesReport([
-    { f: { path: 'et.terms.cockpit.desc', current: 'Vana.', proposed: 'Uus.' }, now: 'Uus.', name: 'sven', comment: 'Parem nii.\nTeine rida', status: 'new', at: Date.UTC(2026, 11, 1) },
+test('the fixes report groups fixes by what happened and keeps only characters the PDF can show', async () => {
+  const { groupFixes, pdfSafe } = await import('../src/fixReport.ts');
+  const groups = groupFixes([
+    { f: { path: 'et.terms.cockpit.desc', current: 'Vana.', proposed: 'Uus.' }, now: 'Uus.', name: 'sven', comment: 'Parem nii.', status: 'new', at: Date.UTC(2026, 11, 1) },
     { f: { path: 'et.terms.mast.desc', current: 'Post.', proposed: 'Post.' }, now: 'Post.', name: 'sven', comment: 'Lihtsalt info', status: 'new', at: Date.UTC(2026, 11, 1) },
-  ], { filter: 'New fixes from sven', langs: { et: 'Estonian' }, now: Date.UTC(2026, 11, 2) });
-  assert.match(text, /## Comments only, no change proposed \(1\)[\s\S]*Estonian · terms · mast · desc[\s\S]*Text:\n> Post\./);
-  assert.match(text, /## Applied \(1\)[\s\S]*Proposed:\n> Uus\.[\s\S]*> Parem nii\.\n> Teine rida/);
+  ], { et: 'Estonian' });
+  assert.deepEqual(groups.map((g) => g.title), ['Applied', 'Comments only, no change proposed']);
+  assert.equal(groups[0].items[0].where, 'Estonian · terms · cockpit · desc');
+  assert.deepEqual(groups[0].items[0].parts.map((p) => p.label), ['Was', 'Proposed', 'Comment']);
+  assert.deepEqual(groups[1].items[0].parts.map((p) => p.label), ['Text', 'Comment']);
+  assert.equal(pdfSafe('Šõäöü „Tere“ – 😋 ✓ 你'), 'Šõäöü „Tere“ –  ? ?');
 });
