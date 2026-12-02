@@ -103,7 +103,6 @@ export const TOPICS = [
   { id: 'knots', scene: 'knots', typing: true },
   { id: 'downwind', scene: 'downwind', typing: true },
   { id: 'sailtypes', scene: 'sailtypes', typing: true },
-  { id: 'sailshapes', scene: 'sailshapes', typing: true },
   { id: 'lights', scene: 'lights', typing: true },
   // the answers in these topics are whole phrases, so they are never asked as typing exercises
   { id: 'nightsignals', scene: 'nightsignals', typing: false },
@@ -111,7 +110,9 @@ export const TOPICS = [
   { id: 'combos', scene: 'combos', typing: false },
   { id: 'lightchars', scene: 'lightchars', typing: true },
   { id: 'flags', scene: 'flags', typing: false },
-  // for the keenest: two lessons, each with its own picture (see Lesson.scene)
+  // for the keenest: old and traditional sail shapes and rigs
+  { id: 'sailshapes', scene: 'sailshapes', typing: true },
+  // two lessons, each with its own picture (see Lesson.scene)
   { id: 'rigs', scene: 'bermudarigs', typing: true },
 ] as const satisfies readonly { id: string; scene: SceneId; typing: boolean; facts?: boolean }[];
 export const START_OPEN = 3;
