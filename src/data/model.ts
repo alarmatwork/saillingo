@@ -72,7 +72,8 @@ export const TERM_IDS = [
   'compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation',
   // in an emergency: the radio, and what to do when something happens
   'ch16', 'dsc', 'maydaycall', 'panpan', 'securite', 'epirb',
-  'mob', 'rescuecall', 'coldwater', 'abandonship', 'handflare', 'fire',
+  'mob', 'rescuecall', 'coldwater', 'abandonship', 'fire',
+  'rocket', 'handflare', 'orangesmoke', 'whiteflare', 'armsignal', 'sossignal',
   // sea facts: old ships, and the units and calls of the sea
   'figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat',
   'knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength',
@@ -175,7 +176,8 @@ const LESSON_LIST = [
   { id: 'geo2', topic: 'geography', scene: 'globe', terms: ['equator', 'primemeridian', 'latitude', 'longitude', 'northhemisphere', 'southhemisphere', 'northpole', 'southpole'] },
   { id: 'geo3', topic: 'geography', scene: 'navcompass', terms: ['compass', 'course', 'bearing', 'truenorth', 'magneticnorth', 'variation'] },
   { id: 'emergency1', topic: 'emergency', scene: 'radiocalls', terms: ['ch16', 'dsc', 'maydaycall', 'panpan', 'securite', 'epirb'] },
-  { id: 'emergency2', topic: 'emergency', scene: 'emergency', terms: ['mob', 'rescuecall', 'coldwater', 'abandonship', 'handflare', 'fire'] },
+  { id: 'emergency2', topic: 'emergency', scene: 'emergency', terms: ['mob', 'rescuecall', 'coldwater', 'abandonship', 'fire'] },
+  { id: 'emergency3', topic: 'emergency', scene: 'distresssignals', terms: ['rocket', 'handflare', 'orangesmoke', 'whiteflare', 'armsignal', 'sossignal'] },
   { id: 'oldships1', topic: 'oldships', terms: ['figurehead', 'shipsbell', 'sextant', 'scurvy', 'crowsnest', 'shipscat'] },
   { id: 'seaunits1', topic: 'seaunits', terms: ['knot', 'nauticalmile', 'beaufort', 'mayday', 'loadline', 'cablelength'] },
 ] as const satisfies readonly { id: string; topic: TopicId; terms: readonly TermId[]; scene?: SceneId }[];

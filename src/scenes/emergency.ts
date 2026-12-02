@@ -80,12 +80,6 @@ export const emergency = catalog('emergency', '#fbecec', [
     <path d="M110 240 Q150 160 190 240 Z" fill="${ORANGE}" stroke="#9a4a00" stroke-width="3"/><rect x="104" y="234" width="92" height="20" rx="10" fill="#22303a"/>
     <path d="M136 238 Q150 204 164 238 Z" fill="#5a2b00"/>
     <path d="M70 236 Q84 170 132 196" fill="none" stroke="#2e9e4f" stroke-width="7" stroke-linecap="round"/><path d="M116 182 L134 197 L112 204" fill="none" stroke="#2e9e4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
-  // a red hand flare burning, held up high
-  ['handflare', `<path d="M100 26 l10 28 l28 -10 l-16 26 l28 12 l-30 8 l8 30 l-28 -18 l-28 18 l8 -30 l-30 -8 l28 -12 l-16 -26 l28 10 Z" fill="${RED}" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="100" cy="76" r="14" fill="#ffd0c0"/>
-    <path d="M100 110 q-14 20 -6 40 M100 112 q14 24 6 46" fill="none" stroke="#c3ced8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-    <rect x="88" y="116" width="24" height="96" rx="6" fill="${RED}" stroke="#7f1d1d" stroke-width="3"/><rect x="86" y="180" width="28" height="52" rx="6" fill="${INK}"/>
-    <path d="M70 232 Q100 216 130 232 V262 H70 Z" fill="#f2c9a0" stroke="${INK}" stroke-width="2.5"/>`],
   // flames, and an extinguisher aimed at their base
   ['fire', `<path d="M30 250 Q20 190 52 160 Q50 190 66 196 Q60 150 94 120 Q92 160 112 170 Q120 150 116 130 Q150 170 140 250 Z" fill="${ORANGE}" stroke="#9a2a00" stroke-width="3" stroke-linejoin="round"/>
     <path d="M56 250 Q50 214 72 196 Q76 218 92 222 Q96 200 104 186 Q124 214 116 250 Z" fill="${YELLOW}"/>
@@ -93,4 +87,48 @@ export const emergency = catalog('emergency', '#fbecec', [
     <rect x="156" y="150" width="30" height="96" rx="12" fill="${RED}" stroke="#7f1d1d" stroke-width="3"/><path d="M164 150 V136 H178 V150" fill="${INK}"/>
     <path d="M166 140 Q140 150 132 228" fill="none" stroke="${INK}" stroke-width="5"/>
     <path d="M132 230 l-30 14 l4 6 Z M132 230 l-34 4 l2 8 Z" fill="#eef2f5" stroke="#c3ced8" stroke-width="1.5"/>`],
+] as never, '#ffffff', '', CARDS);
+
+/** a flare held up in a hand: the light at the top in the given colours */
+const handHeld = (flame: string, glow: string, edge: string) => `<path d="M100 26 l10 28 l28 -10 l-16 26 l28 12 l-30 8 l8 30 l-28 -18 l-28 18 l8 -30 l-30 -8 l28 -12 l-16 -26 l28 10 Z" fill="${flame}" stroke="${edge}" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="100" cy="76" r="14" fill="${glow}"/>
+    <path d="M100 110 q-14 20 -6 40 M100 112 q14 24 6 46" fill="none" stroke="#c3ced8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <rect x="88" y="116" width="24" height="96" rx="6" fill="${flame}" stroke="${edge}" stroke-width="3"/><rect x="86" y="180" width="28" height="52" rx="6" fill="${INK}"/>
+    <path d="M70 232 Q100 216 130 232 V262 H70 Z" fill="#f2c9a0" stroke="${INK}" stroke-width="2.5"/>`;
+const NIGHT = `<rect x="-7" y="0" width="214" height="300" rx="16" fill="#14233a"/>`;
+
+// the distress signals: what each looks like, so the card can be told apart at a glance
+export const distresssignals = catalog('distresssignals', '#fbecec', [
+  // a parachute rocket high in the night sky, a long trail up from the boat
+  ['rocket', `${NIGHT}<g fill="#fff" opacity=".8"><circle cx="30" cy="40" r="2"/><circle cx="170" cy="30" r="2"/><circle cx="150" cy="120" r="1.5"/></g>
+    <path d="M70 270 Q80 160 100 70" fill="none" stroke="#c3ced8" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M84 40 Q100 20 116 40" fill="#eef2f5" stroke="#9aa6b2" stroke-width="2"/><path d="M86 40 L100 62 M114 40 L100 62" stroke="#9aa6b2" stroke-width="1.5"/>
+    <circle cx="100" cy="68" r="12" fill="${RED}"/><circle cx="100" cy="68" r="26" fill="${RED}" opacity=".3"/>
+    <path d="M40 272 H110 Q104 290 86 292 H50 Q42 288 40 272 Z" fill="#fff"/><path d="M0 286 H200" stroke="${SEA}" stroke-width="6"/>`],
+  // the red hand flare
+  ['handflare', handHeld(RED, '#ffd0c0', '#7f1d1d')],
+  // a cloud of orange smoke from a canister floating in the water, a helicopter above
+  ['orangesmoke', `${water}
+    <path d="M90 230 Q60 200 80 170 Q60 140 96 120 Q100 90 136 92 Q170 90 168 120 Q192 132 176 156 Q190 182 160 190 Q150 214 120 210 Z" fill="${ORANGE}" opacity=".85"/>
+    <rect x="86" y="222" width="22" height="30" rx="4" fill="${INK}"/>
+    <g transform="translate(60 50)"><ellipse rx="26" ry="12" fill="#c62828"/><path d="M-50 -18 H50 M0 -18 V-10 M20 0 H56" stroke="${INK}" stroke-width="4"/><rect x="50" y="-6" width="8" height="14" fill="${INK}"/></g>`],
+  // a white hand flare: a warning, not a call for help
+  ['whiteflare', handHeld('#ffffff', '#fffbe0', '#7a8a99')],
+  // a person in a boat raising and lowering outstretched arms
+  ['armsignal', `${water}
+    <path d="M40 232 H160 Q150 260 122 264 H70 Q46 260 40 232 Z" fill="#fff" stroke="${INK}" stroke-width="3"/>
+    <circle cx="100" cy="150" r="16" fill="#f2c9a0" stroke="${INK}" stroke-width="2.5"/>
+    <path d="M100 166 V226" stroke="#e4572e" stroke-width="22" stroke-linecap="round"/>
+    <path d="M92 178 L34 140 M108 178 L166 140" stroke="#e4572e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M92 182 L34 210 M108 182 L166 210" stroke="#e4572e" stroke-width="9" stroke-linecap="round" opacity=".3"/>
+    <path d="M22 158 v34 l-8 -8 m8 8 l8 -8 M178 158 v34 l-8 -8 m8 8 l8 -8" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M22 158 l-8 8 m8 -8 l8 8 M178 158 l-8 8 m8 -8 l8 8" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`],
+  // SOS flashed with a torch: three short, three long, three short
+  ['sossignal', `${NIGHT}
+    <rect x="30" y="200" width="70" height="34" rx="8" fill="#5a6b7a" stroke="#c3ced8" stroke-width="2" transform="rotate(-25 65 217)"/>
+    <path d="M96 196 L196 140 L196 230 Z" fill="#fff6b0" opacity=".35"/>
+    <g fill="${YELLOW}">${[0, 1, 2].map((i) => `<circle cx="${40 + i * 20}" cy="70" r="7"/>`).join('')}
+      ${[0, 1, 2].map((i) => `<rect x="${24 + i * 44}" y="96" width="36" height="12" rx="6"/>`).join('')}
+      ${[0, 1, 2].map((i) => `<circle cx="${40 + i * 20}" cy="134" r="7"/>`).join('')}</g>
+    ${text(178, 80, 'S', 24, '#fff')}${text(178, 110, 'O', 24, '#fff')}${text(178, 142, 'S', 24, '#fff')}`],
 ] as never, '#ffffff', '', CARDS);
