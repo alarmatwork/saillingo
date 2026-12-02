@@ -634,6 +634,9 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .fixmeta { display: grid; gap: 4px; min-width: 0; }
 .fixmeta code { font-size: 0.8rem; overflow-wrap: anywhere; }
 .fixcomment { margin: 0; font-size: 0.9rem; }
+.fixoutcome { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+.fixoutcome.taken { color: var(--ok); }
+.fixnow.comment .fixstate { color: #2f5d9a; }
 .fixcol { min-width: 0; overflow-wrap: anywhere; }
 .fixcol .colname { display: none; color: var(--muted); }
 .fixcol .was { display: block; margin-top: 6px; color: var(--muted); }

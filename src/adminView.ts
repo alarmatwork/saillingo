@@ -7,6 +7,7 @@ import { Forbidden, VisitsBlocked, VisitsRefused, setMessageStatus, installFunne
 import { h } from './dom.ts';
 import { shown } from './address.ts';
 import { fixState, parseFix, textAt } from './review.ts';
+import { FIX_OUTCOMES } from './fixOutcomes.ts';
 import { diffWords } from './diff.ts';
 import { day, groupFixes } from './fixReport.ts';
 import type { fixesPdf } from './pdf-entry.ts';
@@ -357,7 +358,7 @@ export function createAdmin(d: AdminDeps) {
     const download = async () => {
       const filter = `${fixStatus === 'new' ? 'New fixes' : fixStatus === 'done' ? 'Done fixes' : 'All fixes'} from ${fixAuthor ? (fixAuthor === NONE ? 'no name' : fixAuthor) : 'all authors'}`;
       const langs = Object.fromEntries(Object.keys(LANGS).map((code) => [code, new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code]));
-      const groups = groupFixes(rows.map(({ m, f, now }) => ({ f, now, name: m.name, comment: m.text === 'Suggested fix' ? '' : m.text, status: m.status, at: m.at })), langs);
+      const groups = groupFixes(rows.map(({ m, f, now }) => ({ f, now, name: m.name, comment: m.text === 'Suggested fix' ? '' : m.text, status: m.status, at: m.at, outcome: FIX_OUTCOMES[m.id] })), langs);
       let make: typeof fixesPdf;
       try { make = await loadPdf(); } catch { d.toast('Could not load the PDF maker. Check the connection.'); return; }
       const blob = make('SailLingo: suggested fixes', `${filter} · ${rows.length} ${rows.length === 1 ? 'fix' : 'fixes'} · made ${day(Date.now())}`,
@@ -387,11 +388,15 @@ export function createAdmin(d: AdminDeps) {
         h('div', { class: 'fixhead' }, h('span', null, 'Text'), h('span', null, 'Proposed (vs. was)'), h('span', null, 'Now in the app (vs. was)'), h('span', null, '')),
         rows.map(({ m, f, now }) => {
           const fs = fixState(f, now);
-          const state = [fs.state, fs.label];
+          // a fix without a change is a comment: what was taken from it is in the outcome note
+          const onlyComment = f.proposed.trim() === f.current.trim() && now !== null;
+          const state = onlyComment ? ['comment', '💬 comment only'] : [fs.state, fs.label];
+          const outcome = FIX_OUTCOMES[m.id];
           return h('div', { class: `fixrow ${m.status}` },
             h('div', { class: 'fixmeta' }, h('code', null, f.path),
               h('small', null, `${m.name || 'No name'} · ${new Date(m.at).toLocaleDateString()}`),
-              m.text && m.text !== 'Suggested fix' && h('p', { class: 'fixcomment' }, `💬 ${m.text}`)),
+              m.text && m.text !== 'Suggested fix' && h('p', { class: 'fixcomment' }, `💬 ${m.text}`),
+              outcome && h('p', { class: `fixoutcome ${outcome.startsWith('Taken') ? 'taken' : ''}` }, `↳ ${outcome}`)),
             h('div', { class: 'fixcol' }, h('small', { class: 'colname' }, 'Proposed'), diff(f.current, f.proposed, 'ins'),
               h('small', { class: 'was' }, 'Was: ', diff(f.current, f.proposed, 'del'))),
             h('div', { class: `fixcol fixnow ${state[0]}` }, h('small', { class: 'colname' }, 'Now in the app'), now === null ? '—' : diff(f.current, now, 'ins'),

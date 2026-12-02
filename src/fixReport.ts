@@ -11,13 +11,15 @@ export interface ReportFix {
   comment: string;
   status: string;
   at: number;
+  /** what was done with the comment (src/fixOutcomes.ts) */
+  outcome?: string;
 }
 
 export interface ReportItem {
   where: string;
   from: string;
   /** label + text pairs, e.g. ['Was', '…'], ['Proposed', '…'] */
-  parts: { label: 'Was' | 'Text' | 'Proposed' | 'Comment' | 'Now in the app'; text: string }[];
+  parts: { label: 'Was' | 'Text' | 'Proposed' | 'Comment' | 'Outcome' | 'Now in the app'; text: string }[];
   status: string;
 }
 
@@ -69,6 +71,7 @@ export function groupFixes(rows: ReportFix[], langs: Record<string, string>): Re
         const parts: ReportItem['parts'] = [{ label: r.onlyComment ? 'Text' : 'Was', text: r.f.current }];
         if (!r.onlyComment) parts.push({ label: 'Proposed', text: r.f.proposed });
         if (r.comment.trim()) parts.push({ label: 'Comment', text: r.comment.trim() });
+        if (r.outcome) parts.push({ label: 'Outcome', text: r.outcome });
         if (r.now !== null && r.now.trim() !== r.f.current.trim() && r.now.trim() !== r.f.proposed.trim()) parts.push({ label: 'Now in the app', text: r.now });
         return {
           where: where(r.f.path, langs),

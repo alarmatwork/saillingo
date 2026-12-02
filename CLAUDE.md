@@ -35,3 +35,6 @@ Fixes come from #fixes on the admin page as JSON (`path` like `sv.terms.bow.name
   - A reviewer's word that no source has is not applied as the main name. At most it becomes an accepted
     answer or a search word, and the list says so.
   - Keep descriptions from giving the answer away (or its shown other names) in the "find" exercises.
+- **Record what was done with each comment** in `src/fixOutcomes.ts` (fix id → "Taken: what and where" or
+  "Not taken: why"). The #fixes page and its PDF report show it next to the comment, so reviewers can see
+  that their remarks were used even when the change landed in another text or a new topic.

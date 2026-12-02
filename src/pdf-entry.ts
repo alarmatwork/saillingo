@@ -5,7 +5,7 @@ import { pdfSafe, type ReportGroup } from './fixReport.ts';
 
 const COLORS = {
   ink: [24, 32, 44], muted: [100, 110, 122], line: [210, 216, 224],
-  Was: [150, 60, 60], Text: [70, 80, 92], Proposed: [20, 110, 60], Comment: [40, 80, 150], 'Now in the app': [140, 95, 20],
+  Was: [150, 60, 60], Text: [70, 80, 92], Proposed: [20, 110, 60], Comment: [40, 80, 150], Outcome: [110, 60, 140], 'Now in the app': [140, 95, 20],
 } as const;
 
 export function fixesPdf(title: string, subtitle: string, summary: string, groups: ReportGroup[]): Blob {

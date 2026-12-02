@@ -103,3 +103,10 @@ test('the fixes report says when a synonym was added', async () => {
   const [h] = groupFixes([{ f: { path: 'sv.terms.pulpit.name', current: 'pulpit', proposed: 'förpulpit' }, now: 'förpulpit · pulpit', name: 'b', comment: '', status: 'new', at: 0 }], {});
   assert.equal(h.items[0].status, 'applied, other names: pulpit');
 });
+
+test('fixes report: what was taken from a comment is shown as its outcome', async () => {
+  const { groupFixes } = await import('../src/fixReport.ts');
+  const [g] = groupFixes([{ f: { path: 'et.terms.deck.name', current: 'tekk', proposed: 'tekk' }, now: 'tekk', name: 'x', comment: 'mitu tekki', status: 'new', at: 0, outcome: 'Not taken: a nice fact' }], { et: 'Estonian' });
+  assert.equal(g.title, 'Comments only, no change proposed');
+  assert.deepEqual(g.items[0].parts.map((p) => p.label), ['Text', 'Comment', 'Outcome']);
+});
