@@ -8,6 +8,7 @@ import { h } from './dom.ts';
 import { shown } from './address.ts';
 import { fixState, parseFix, textAt } from './review.ts';
 import { diffWords } from './diff.ts';
+import { fixesReport } from './fixReport.ts';
 import { setStatsOff, statsDecided, statsOff } from './analytics.ts';
 
 export interface AdminDeps {
@@ -337,6 +338,17 @@ export function createAdmin(d: AdminDeps) {
         d.toast('Could not copy.');
       }
     };
+    const download = () => {
+      const filter = `${fixStatus === 'new' ? 'New fixes' : fixStatus === 'done' ? 'Done fixes' : 'All fixes'} from ${fixAuthor ? (fixAuthor === NONE ? 'no name' : fixAuthor) : 'all authors'}`;
+      const langs = Object.fromEntries(Object.keys(LANGS).map((code) => [code, new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code]));
+      const text = fixesReport(rows.map(({ m, f, now }) => ({ f, now, name: m.name, comment: m.text === 'Suggested fix' ? '' : m.text, status: m.status, at: m.at })), { filter, langs });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+      const who = fixAuthor ? `-${(fixAuthor === NONE ? 'no-name' : fixAuthor).toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : '';
+      a.download = `saillingo-fixes-${fixStatus}${who}-${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
     const diff = (a: string, b: string, show: 'del' | 'ins') => h('span', { class: 'diff' },
       diffWords(a, b).filter((p) => p.op === 'same' || p.op === show).map((p) => p.op === 'same' ? p.text : h(show === 'del' ? 'del' : 'ins', null, p.text)));
     const counts = { new: all.filter((x) => x.m.status === 'new').length, done: all.filter((x) => x.m.status === 'done').length, all: all.length };
@@ -348,7 +360,8 @@ export function createAdmin(d: AdminDeps) {
           h('select', { onchange: (e: Event) => { fixAuthor = (e.target as HTMLSelectElement).value; render(); } },
             h('option', { value: '', selected: !fixAuthor }, `All authors (${byStatus.length})`),
             authors.map(([a, n]) => h('option', { value: key(a), selected: fixAuthor === key(a) }, `${a || 'No name'} (${n})`)))),
-        h('button', { type: 'button', class: 'btn primary small', onclick: copy }, `📋 Copy ${rows.length} fixes (JSON)`)),
+        h('button', { type: 'button', class: 'btn primary small', onclick: copy }, `📋 Copy ${rows.length} fixes (JSON)`),
+        h('button', { type: 'button', class: 'btn small', onclick: download, disabled: rows.length === 0 }, `⬇️ Download report (${rows.length})`)),
       rows.length === 0 && h('p', { class: 'hint' }, 'No fixes here.'),
       rows.length > 0 && h('div', { class: 'fixtable' },
         h('div', { class: 'fixhead' }, h('span', null, 'Text'), h('span', null, 'Proposed (vs. was)'), h('span', null, 'Now in the app (vs. was)'), h('span', null, '')),

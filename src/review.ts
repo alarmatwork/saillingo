@@ -63,7 +63,8 @@ export function fixState(f: Fix, now: string | null): { state: 'gone' | 'applied
   if (norm(now) === norm(f.proposed)) return { state: 'applied', label: '✓ applied as proposed' };
   if (norm(now) === norm(f.current)) return { state: 'open', label: 'not changed yet' };
   if (/\.name$/.test(f.path)) {
-    const parts = (s: string) => s.split('·').map(norm).filter(Boolean);
+    // reviewers also write other names with commas: "vöör, käil"
+    const parts = (s: string) => s.split(/[·,]/).map(norm).filter(Boolean);
     const [want, ...wantAlt] = parts(f.proposed);
     const [name, ...alt] = parts(now);
     if (want && want === name) {

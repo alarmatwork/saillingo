@@ -77,3 +77,18 @@ test('a fix whose name was applied with the old name kept counts as applied', as
   assert.equal(fixState(f, 'pulpit').state, 'open');
   assert.equal(fixState({ path: 'sv.terms.transom.desc', current: 'a', proposed: 'b' }, 'c').state, 'other');
 });
+
+test('a name proposed with commas counts as applied', async () => {
+  const { fixState } = await import('../src/review.ts');
+  assert.equal(fixState({ path: 'et.terms.bow.name', current: 'vöör', proposed: 'vöör, käil' }, 'vöör · käil').state, 'applied');
+});
+
+test('the fixes report is readable text grouped by what happened', async () => {
+  const { fixesReport } = await import('../src/fixReport.ts');
+  const text = fixesReport([
+    { f: { path: 'et.terms.cockpit.desc', current: 'Vana.', proposed: 'Uus.' }, now: 'Uus.', name: 'sven', comment: 'Parem nii.\nTeine rida', status: 'new', at: Date.UTC(2026, 11, 1) },
+    { f: { path: 'et.terms.mast.desc', current: 'Post.', proposed: 'Post.' }, now: 'Post.', name: 'sven', comment: 'Lihtsalt info', status: 'new', at: Date.UTC(2026, 11, 1) },
+  ], { filter: 'New fixes from sven', langs: { et: 'Estonian' }, now: Date.UTC(2026, 11, 2) });
+  assert.match(text, /## Comments only, no change proposed \(1\)[\s\S]*Estonian · terms · mast · desc[\s\S]*Text:\n> Post\./);
+  assert.match(text, /## Applied \(1\)[\s\S]*Proposed:\n> Uus\.[\s\S]*> Parem nii\.\n> Teine rida/);
+});
