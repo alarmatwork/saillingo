@@ -110,3 +110,17 @@ test('fixes report: what was taken from a comment is shown as its outcome', asyn
   assert.equal(g.title, 'Comments only, no change proposed');
   assert.deepEqual(g.items[0].parts.map((p) => p.label), ['Text', 'Comment', 'Outcome']);
 });
+
+test('fix rows are coloured by what became of them', async () => {
+  const { fixVerdict } = await import('../src/review.ts');
+  const f = { path: 'et.terms.bow.name', current: 'vöör', proposed: 'käil' };
+  assert.equal(fixVerdict(f, 'vöör', 'new'), 'new');
+  assert.equal(fixVerdict(f, 'käil', 'done'), 'accepted');
+  assert.equal(fixVerdict(f, 'nina', 'done'), 'partial');
+  assert.equal(fixVerdict(f, 'vöör', 'done', 'Not taken: no source'), 'rejected');
+  assert.equal(fixVerdict(f, 'vöör', 'done', 'Taken: added as another name'), 'partial');
+  const c = { path: 'et.terms.bow.desc', current: 'x', proposed: 'x' };
+  assert.equal(fixVerdict(c, 'x', 'done', 'Taken: a new topic'), 'accepted');
+  assert.equal(fixVerdict(c, 'x', 'done', 'Not taken: off topic'), 'rejected');
+  assert.equal(fixVerdict(c, 'x', 'new'), 'new');
+});

@@ -634,7 +634,17 @@ textarea.answer { resize: vertical; font-family: inherit; }
 .fixhead, .fixrow { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr 2fr auto; gap: 12px; align-items: start; }
 .fixhead { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 0 10px; }
 .fixrow { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px; }
-.fixrow.done { opacity: 0.7; }
+.fixrow.v-new { background: color-mix(in srgb, var(--card) 86%, #3b82f6); border-color: color-mix(in srgb, var(--line) 50%, #3b82f6); }
+.fixrow.v-accepted { background: color-mix(in srgb, var(--card) 86%, #22a05a); border-color: color-mix(in srgb, var(--line) 50%, #22a05a); }
+.fixrow.v-partial { background: color-mix(in srgb, var(--card) 84%, #e9a23b); border-color: color-mix(in srgb, var(--line) 50%, #e9a23b); }
+.fixrow.v-rejected { background: color-mix(in srgb, var(--card) 88%, #d64545); border-color: color-mix(in srgb, var(--line) 50%, #d64545); }
+.fixrow.v-reviewed { background: var(--card); }
+.fixlegend { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; font-size: 0.85rem; }
+.fixlegend span { padding: 3px 10px; border-radius: 99px; border: 2px solid var(--line); background: var(--card); }
+.fixlegend .v-new { background: color-mix(in srgb, var(--card) 80%, #3b82f6); }
+.fixlegend .v-accepted { background: color-mix(in srgb, var(--card) 80%, #22a05a); }
+.fixlegend .v-partial { background: color-mix(in srgb, var(--card) 78%, #e9a23b); }
+.fixlegend .v-rejected { background: color-mix(in srgb, var(--card) 82%, #d64545); }
 .fixmeta { display: grid; gap: 4px; min-width: 0; }
 .fixmeta code { font-size: 0.8rem; overflow-wrap: anywhere; }
 .fixcomment { margin: 0; font-size: 0.9rem; }

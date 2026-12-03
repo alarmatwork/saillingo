@@ -6,7 +6,7 @@ import { RANKS } from './levels.ts';
 import { Forbidden, VisitsBlocked, VisitsRefused, setMessageStatus, installFunnel, loadGames, loadMessages, type MessageRow, loadUsers, loadVisitToken, loadVisits, saveVisitToken, summarize, visitorsBy, type Bucket, type GameRow, type UserRow, type Visits } from './admin.ts';
 import { h } from './dom.ts';
 import { shown } from './address.ts';
-import { fixState, parseFix, textAt } from './review.ts';
+import { fixState, fixVerdict, parseFix, textAt, VERDICT_LABEL, type FixVerdict } from './review.ts';
 import { FIX_OUTCOMES } from './fixOutcomes.ts';
 import { diffWords } from './diff.ts';
 import { day, groupFixes } from './fixReport.ts';
@@ -400,6 +400,13 @@ export function createAdmin(d: AdminDeps) {
     };
     const diff = (a: string, b: string, show: 'del' | 'ins') => h('span', { class: 'diff' },
       diffWords(a, b).filter((p) => p.op === 'same' || p.op === show).map((p) => p.op === 'same' ? p.text : h(show === 'del' ? 'del' : 'ins', null, p.text)));
+    // the row colours, with how many rows of each there are
+    const legend = () => {
+      const n = new Map<FixVerdict, number>();
+      for (const { m, f, now } of rows) { const v = fixVerdict(f, now, m.status, FIX_OUTCOMES[m.id]); n.set(v, (n.get(v) ?? 0) + 1); }
+      return h('div', { class: 'fixlegend' }, (Object.keys(VERDICT_LABEL) as FixVerdict[]).filter((v) => n.get(v)).map((v) =>
+        h('span', { class: `v-${v}` }, `${VERDICT_LABEL[v]} (${n.get(v)})`)));
+    };
     const counts = { new: all.filter((x) => x.m.status === 'new').length, done: all.filter((x) => x.m.status === 'done').length, all: all.length };
     return [
       h('div', { class: 'fixtools' },
@@ -412,6 +419,7 @@ export function createAdmin(d: AdminDeps) {
         h('button', { type: 'button', class: 'btn primary small', onclick: copy }, `📋 Copy ${rows.length} fixes (JSON)`),
         h('button', { type: 'button', class: 'btn small', onclick: download, disabled: rows.length === 0 }, `⬇️ Download PDF report (${rows.length})`)),
       rows.length === 0 && h('p', { class: 'hint' }, 'No fixes here.'),
+      rows.length > 0 && legend(),
       rows.length > 0 && h('div', { class: 'fixtable' },
         h('div', { class: 'fixhead' }, h('span', null, 'Text'), h('span', null, 'Proposed (vs. was)'), h('span', null, 'Now in the app (vs. was)'), h('span', null, '')),
         rows.map(({ m, f, now }) => {
@@ -420,7 +428,8 @@ export function createAdmin(d: AdminDeps) {
           const onlyComment = f.proposed.trim() === f.current.trim() && now !== null;
           const state = onlyComment ? ['comment', '💬 comment only'] : [fs.state, fs.label];
           const outcome = FIX_OUTCOMES[m.id];
-          return h('div', { class: `fixrow ${m.status}` },
+          const verdict = fixVerdict(f, now, m.status, outcome);
+          return h('div', { class: `fixrow ${m.status} v-${verdict}`, title: VERDICT_LABEL[verdict] },
             h('div', { class: 'fixmeta' }, h('code', null, f.path),
               h('small', null, `${m.name || 'No name'} · ${new Date(m.at).toLocaleDateString()}`),
               m.text && m.text !== 'Suggested fix' && h('p', { class: 'fixcomment' }, `💬 ${m.text}`),

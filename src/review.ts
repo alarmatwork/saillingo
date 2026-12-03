@@ -81,6 +81,34 @@ export function fixState(f: Fix, now: string | null): { state: 'gone' | 'applied
   return { state: 'other', label: 'changed differently' };
 }
 
+export type FixVerdict = 'new' | 'accepted' | 'partial' | 'rejected' | 'reviewed';
+export const VERDICT_LABEL: Record<FixVerdict, string> = {
+  new: 'New', accepted: 'Accepted', partial: 'Partly or differently accepted', rejected: 'Not accepted', reviewed: 'Reviewed (no note)',
+};
+/**
+ * What became of a suggested fix, for colouring the #fixes rows: from the text in the app now and the
+ * outcome note on its comment (src/fixOutcomes.ts, "Taken: …" / "Not taken: …").
+ * - accepted: the text is now as proposed, or a comment's suggestion was taken;
+ * - partial: the text was changed, but not exactly as proposed, or it stayed and the comment's idea
+ *   landed elsewhere, or the place no longer exists (renamed, moved);
+ * - rejected: nothing changed and the note says why, or the fix was marked done without any change;
+ * - new: not handled yet; reviewed: a comment marked done without an outcome note.
+ */
+export function fixVerdict(f: Fix, now: string | null, status: string, outcome?: string): FixVerdict {
+  const taken = outcome?.startsWith('Taken') ?? false;
+  const notTaken = outcome?.startsWith('Not taken') ?? false;
+  const onlyComment = f.proposed.trim() === f.current.trim() && now !== null;
+  if (onlyComment) return taken ? 'accepted' : notTaken ? 'rejected' : status === 'new' ? 'new' : 'reviewed';
+  const { state } = fixState(f, now);
+  if (state === 'applied') return 'accepted';
+  if (state === 'other') return 'partial';
+  if (state === 'gone') return notTaken ? 'rejected' : 'partial';
+  // not changed (yet)
+  if (taken) return 'partial';
+  if (notTaken) return 'rejected';
+  return status === 'new' ? 'new' : 'rejected';
+}
+
 /** One reviewable text: where it is in the language pack, and how to read it from a pack. */
 interface Field { path: string; label: string; get(p: LanguagePack): string }
 
