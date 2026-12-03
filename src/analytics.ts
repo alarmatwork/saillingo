@@ -99,21 +99,34 @@ export function pageView(title: string): void {
   }
 }
 
-let langsSent = '';
+/** what a screen is, for Google Analytics reports; see setContext */
+export interface Context {
+  /** the language the player reads the app in, e.g. "fi" */
+  ui_language: string;
+  /** the language of the terms learned, e.g. "et" */
+  learn_language: string;
+  /** lesson, test, practice, explore, lesson-done, test-passed, test-failed, practice-done, home, search … */
+  screen_type: string;
+  /** the topic's English name, or "(none)" */
+  topic: string;
+  /** the lesson's English name, "(mixed)" for a practice round, or "(none)" */
+  lesson: string;
+}
+let contextSent = '';
 /**
- * The player's languages, for Google Analytics: ui_language (the language they read the app in) and
- * learn_language (the language of the terms they learn), e.g. "fi" and "et". Tag Manager keeps the
- * last values pushed, so every later event can read them (Data Layer Variables ui_language and
- * learn_language). Sent again only when they change. Called before Tag Manager loads too, so that
- * the first page view of a visit already has them.
+ * The player's languages and the screen they are on, for Google Analytics. Tag Manager keeps the
+ * last values pushed, so every later event (and page view) can read them as Data Layer Variables
+ * of the same names. Pushed only when something changed. The first call comes before Tag Manager
+ * loads, so the first page view of a visit already has them.
  */
-export function setLanguages(ui: string, learn: string): void {
-  if (statsOff() || `${ui}/${learn}` === langsSent) return;
-  langsSent = `${ui}/${learn}`;
+export function setContext(c: Context): void {
+  const key = JSON.stringify(c);
+  if (statsOff() || key === contextSent) return;
+  contextSent = key;
   try {
     const w = window as { dataLayer?: DataLayer };
     w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ ui_language: ui, learn_language: learn });
+    w.dataLayer.push({ ...c });
   } catch {
     /* counting must never break the game */
   }
