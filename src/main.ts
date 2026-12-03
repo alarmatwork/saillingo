@@ -1,5 +1,5 @@
 import './style.css';
-import { initAnalytics, track } from './analytics.ts';
+import { initAnalytics, pageView, track } from './analytics.ts';
 import { createAccount } from './cloud/account.ts';
 import { HELPERS, PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
@@ -198,11 +198,16 @@ function languageBar(): HTMLElement {
  */
 const EN = LANGS.en;
 const lessonTitle = (kind: string, lesson: Lesson | null) => lesson ? `${kind}: ${EN.lessons[lesson.id]}` : kind;
+/** the title of the screen shown last, to count each new screen once */
+let lastTitle = '';
 function show(screen: HTMLElement, keys: typeof onKey = null, title = '') {
   if (langBar) { langBar = false; screen.prepend(languageBar()); }
   onKey = keys;
   document.documentElement.lang = st.ui;
   document.title = title ? `${t('appTitle')} - ${title}` : t('appTitle');
+  // a screen with a new title is a page view of its own (the first one of a visit GA counts by itself);
+  // the same screen drawn again (a tapped dot, a switched topic) is not
+  if (document.title !== lastTitle) { if (lastTitle) pageView(document.title); lastTitle = document.title; }
   addReportFlag(screen);
   document.querySelector('.reportlayer')?.remove(); // a report dialog belongs to the screen it was opened on
   app.replaceChildren(screen);
