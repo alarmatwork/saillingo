@@ -191,11 +191,18 @@ function languageBar(): HTMLElement {
   return bar;
 }
 
-function show(screen: HTMLElement, keys: typeof onKey = null) {
+/**
+ * What the screen is, for the browser tab and for analytics (page_title), e.g. "Lesson: Hull 1" or
+ * "Explore: Geography – The globe". In English whatever the player's languages, so that the same
+ * page has one name in the reports.
+ */
+const EN = LANGS.en;
+const lessonTitle = (kind: string, lesson: Lesson | null) => lesson ? `${kind}: ${EN.lessons[lesson.id]}` : kind;
+function show(screen: HTMLElement, keys: typeof onKey = null, title = '') {
   if (langBar) { langBar = false; screen.prepend(languageBar()); }
   onKey = keys;
   document.documentElement.lang = st.ui;
-  document.title = t('appTitle');
+  document.title = title ? `${title} · ${t('appTitle')}` : t('appTitle');
   addReportFlag(screen);
   document.querySelector('.reportlayer')?.remove(); // a report dialog belongs to the screen it was opened on
   app.replaceChildren(screen);
@@ -657,7 +664,8 @@ function explore(topic: TopicId, selected?: TermId, part?: number) {
     selected ? termCard(selected) : h('p', { class: 'hint' }, t('exploreHint')),
     h('div', { class: 'chips' }, cur.terms.map((id) =>
       h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id)))),
-    exploreAction(topic, parts.length > 1 ? lessonsOf(tab) : undefined)));
+    exploreAction(topic, parts.length > 1 ? lessonsOf(tab) : undefined)),
+  null, `Explore: ${EN.topics[topic].name}${parts.length > 1 ? ` – ${EN.lessons[lessonsOf(tab)[0].id]}` : ''}`);
   window.scrollTo(0, y);
 }
 
@@ -763,21 +771,22 @@ function newSession(terms: TermId[]) {
 const startLesson = (lesson: Lesson) => navigate(`lesson=${lesson.id}`);
 const startPractice = () => navigate('practice');
 function openLesson(lesson: Lesson) {
-  track(`lesson-start/${lesson.id}`);
   runSession(newSession([...lesson.terms]), lesson);
+  // after the screen is up: the event then carries the lesson's page title
+  track(`lesson-start/${lesson.id}`);
 }
 /** A lesson's test: pass it and the lesson counts as mastered without doing the drills. */
 function openTest(lesson: Lesson) {
-  track(`test-start/${lesson.id}`);
   const p = progressOf(st);
   const sess = new Session([...lesson.terms], { box: (x) => boxOf(p, x), typing: st.typing, bilingual: bilingual(), nameOf: termName, quizOf, test: true });
   runSession(sess, lesson, true);
+  track(`test-start/${lesson.id}`);
 }
 /** how many wrong answers a test of n questions forgives */
 const allowedMistakes = (questions: number) => Math.floor(questions * 0.15);
 function openPractice(terms: TermId[]) {
-  track('practice-start');
   runSession(newSession(terms), null);
+  track('practice-start');
 }
 
 // ---- links ------------------------------------------------------------------
@@ -1146,7 +1155,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
     } else if (/^[1-9]$/.test(e.key) && !(e.target instanceof HTMLInputElement)) {
       options[Number(e.key) - 1]?.click();
     }
-  });
+  }, lesson ? lessonTitle(test ? 'Test' : 'Lesson', lesson) : 'Practice');
   advance();
 }
 
@@ -1169,7 +1178,7 @@ function testResults(sess: Session, lesson: Lesson) {
       h('li', null, h('span', { class: it.mistakes ? 'miss' : 'hit' }, it.mistakes ? '✗' : '✓'),
         h('b', null, termName(it.term)), bilingual() && h('span', null, termHint(it.term))))),
     h('div', { class: 'foot' }, primary, button(t('backHome'), goHome, 'btn ghost'))),
-  (e) => { if (e.key === 'Enter') primary.click(); });
+  (e) => { if (e.key === 'Enter') primary.click(); }, lessonTitle('Test failed', lesson));
   primary.focus();
 }
 
@@ -1207,7 +1216,7 @@ function results(sess: Session, lesson: Lesson | null, test = false) {
         h('b', null, termName(it.term)), bilingual() && h('span', null, termHint(it.term)),
         stars(Math.min(3, boxOf(p, it.term)))))),
     h('div', { class: 'foot' }, primary, nextUp && button(t('backHome'), goHome, 'btn ghost'))),
-  (e) => { if (e.key === 'Enter') primary.click(); });
+  (e) => { if (e.key === 'Enter') primary.click(); }, lesson ? lessonTitle(test ? 'Test passed' : 'Lesson done', lesson) : 'Practice done');
   primary.focus();
 }
 
