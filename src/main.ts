@@ -192,8 +192,8 @@ function languageBar(): HTMLElement {
 }
 
 /**
- * What the screen is, for the browser tab and for analytics (page_title), e.g. "Lesson: Hull 1" or
- * "Explore: Geography – The globe". In English whatever the player's languages, so that the same
+ * What the screen is, for the browser tab and for analytics (page_title), e.g. "SailLingo - Lesson: Hull 1"
+ * or "SailLingo - The globe - Explore: Directions and the globe". In English whatever the player's languages, so that the same
  * page has one name in the reports.
  */
 const EN = LANGS.en;
@@ -202,7 +202,7 @@ function show(screen: HTMLElement, keys: typeof onKey = null, title = '') {
   if (langBar) { langBar = false; screen.prepend(languageBar()); }
   onKey = keys;
   document.documentElement.lang = st.ui;
-  document.title = title ? `${title} · ${t('appTitle')}` : t('appTitle');
+  document.title = title ? `${t('appTitle')} - ${title}` : t('appTitle');
   addReportFlag(screen);
   document.querySelector('.reportlayer')?.remove(); // a report dialog belongs to the screen it was opened on
   app.replaceChildren(screen);
@@ -665,7 +665,7 @@ function explore(topic: TopicId, selected?: TermId, part?: number) {
     h('div', { class: 'chips' }, cur.terms.map((id) =>
       h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id)))),
     exploreAction(topic, parts.length > 1 ? lessonsOf(tab) : undefined)),
-  null, `Explore: ${EN.topics[topic].name}${parts.length > 1 ? ` – ${EN.lessons[lessonsOf(tab)[0].id]}` : ''}`);
+  null, `${parts.length > 1 ? `${EN.lessons[lessonsOf(tab)[0].id]} - ` : ''}Explore: ${EN.topics[topic].name}`);
   window.scrollTo(0, y);
 }
 
