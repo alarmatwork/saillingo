@@ -87,7 +87,8 @@ export function track(name: string): void {
  * A new screen inside the app (a lesson, an explore tab, the results): Google Analytics only counts the
  * first page of a visit by itself, so each later screen is sent as a page_view of its own. It goes
  * through the same Tag Manager event as track(), which forwards ga_event as the GA event name; GA
- * reads the page title (document.title, e.g. "SailLingo - Lesson: Hull 1") with it.
+ * reads the page title (document.title, in the player's language) with it, and the screen's type,
+ * topic and lesson in English from setContext.
  * GoatCounter is left out: it counts visits, and screens there would only be noise.
  */
 export function pageView(title: string): void {

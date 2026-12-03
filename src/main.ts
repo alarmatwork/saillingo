@@ -192,14 +192,15 @@ function languageBar(): HTMLElement {
 }
 
 /**
- * What the screen is, for the browser tab and for analytics (page_title), e.g. "SailLingo - Lesson: Hull 1"
- * or "SailLingo - The globe - Explore: Directions and the globe". In English whatever the player's languages, so that the same
- * page has one name in the reports.
+ * The browser tab names the screen in the player's language, with the names shown on it: e.g.
+ * "SailLingo - Kere" for a lesson, "SailLingo - Gloobus - Suunad ja gloobus" for a picture of a topic.
+ * Analytics gets the type, topic and lesson in English separately (see setContext below).
  */
 const EN = LANGS.en;
-const lessonTitle = (kind: string, lesson: Lesson | null) => lesson ? `${kind}: ${EN.lessons[lesson.id]}` : kind;
-/** the title of the screen shown last, to count each new screen once */
-let lastTitle = '';
+const lessonTitle = (lesson: Lesson | null, test = false) =>
+  !lesson ? t('practice') : test ? `${UI().lessons[lesson.id]} - ${t('test')}` : UI().lessons[lesson.id];
+/** the title and type of the screen shown last, to count each new screen once */
+let lastScreen = '';
 /** what a screen is about, for analytics: its type (lesson, test, practice, explore …) and its topic and lesson */
 interface About { type: string; topic?: TopicId; lesson?: Lesson | null }
 function show(screen: HTMLElement, keys: typeof onKey = null, title = '', about?: About) {
@@ -207,17 +208,19 @@ function show(screen: HTMLElement, keys: typeof onKey = null, title = '', about?
   onKey = keys;
   document.documentElement.lang = st.ui;
   document.title = title ? `${t('appTitle')} - ${title}` : t('appTitle');
-  // a screen with a new title is a page view of its own (the first one of a visit GA counts by itself);
-  // the same screen drawn again (a tapped dot, a switched topic) is not
   // the screen's type, topic and lesson (English names), and the languages: every later event carries them
   const topic = about?.topic ?? about?.lesson?.topic;
+  const type = about?.type ?? (screen.className.replace(/^screen\s*/, '').split(' ')[0] || 'other');
   setContext({
     ui_language: st.ui, learn_language: st.learn,
-    screen_type: about?.type ?? (screen.className.replace(/^screen\s*/, '').split(' ')[0] || 'other'),
+    screen_type: type,
     topic: topic ? EN.topics[topic].name : '(none)',
-    lesson: about?.lesson ? EN.lessons[about.lesson.id] : about?.type === 'practice' || about?.type === 'practice-done' ? '(mixed)' : '(none)',
+    lesson: about?.lesson ? EN.lessons[about.lesson.id] : type === 'practice' || type === 'practice-done' ? '(mixed)' : '(none)',
   });
-  if (document.title !== lastTitle) { if (lastTitle) pageView(document.title); lastTitle = document.title; }
+  // a new screen (new title or type, e.g. a lesson's results) is a page view of its own (the first one of
+  // a visit GA counts by itself); the same screen drawn again (a tapped dot, a switched topic) is not
+  const screenKey = `${document.title}|${type}`;
+  if (screenKey !== lastScreen) { if (lastScreen) pageView(document.title); lastScreen = screenKey; }
   addReportFlag(screen);
   document.querySelector('.reportlayer')?.remove(); // a report dialog belongs to the screen it was opened on
   app.replaceChildren(screen);
@@ -680,7 +683,7 @@ function explore(topic: TopicId, selected?: TermId, part?: number) {
     h('div', { class: 'chips' }, cur.terms.map((id) =>
       h('button', { type: 'button', class: `chip${id === selected ? ' on' : ''}`, onclick: () => explore(topic, id) }, termName(id)))),
     exploreAction(topic, parts.length > 1 ? lessonsOf(tab) : undefined)),
-  null, `${parts.length > 1 ? `${EN.lessons[lessonsOf(tab)[0].id]} - ` : ''}Explore: ${EN.topics[topic].name}`,
+  null, `${parts.length > 1 ? `${UI().lessons[lessonsOf(tab)[0].id]} - ` : ''}${UI().topics[topic].name}`,
   { type: 'explore', topic, lesson: parts.length > 1 ? lessonsOf(tab)[0] : null });
   window.scrollTo(0, y);
 }
@@ -1171,7 +1174,7 @@ function runSession(sess: Session, lesson: Lesson | null, test = false) {
     } else if (/^[1-9]$/.test(e.key) && !(e.target instanceof HTMLInputElement)) {
       options[Number(e.key) - 1]?.click();
     }
-  }, lesson ? lessonTitle(test ? 'Test' : 'Lesson', lesson) : 'Practice', { type: test ? 'test' : lesson ? 'lesson' : 'practice', lesson });
+  }, lessonTitle(lesson, test), { type: test ? 'test' : lesson ? 'lesson' : 'practice', lesson });
   advance();
 }
 
@@ -1194,7 +1197,7 @@ function testResults(sess: Session, lesson: Lesson) {
       h('li', null, h('span', { class: it.mistakes ? 'miss' : 'hit' }, it.mistakes ? '✗' : '✓'),
         h('b', null, termName(it.term)), bilingual() && h('span', null, termHint(it.term))))),
     h('div', { class: 'foot' }, primary, button(t('backHome'), goHome, 'btn ghost'))),
-  (e) => { if (e.key === 'Enter') primary.click(); }, lessonTitle('Test failed', lesson), { type: 'test-failed', lesson });
+  (e) => { if (e.key === 'Enter') primary.click(); }, lessonTitle(lesson, true), { type: 'test-failed', lesson });
   primary.focus();
 }
 
@@ -1232,7 +1235,7 @@ function results(sess: Session, lesson: Lesson | null, test = false) {
         h('b', null, termName(it.term)), bilingual() && h('span', null, termHint(it.term)),
         stars(Math.min(3, boxOf(p, it.term)))))),
     h('div', { class: 'foot' }, primary, nextUp && button(t('backHome'), goHome, 'btn ghost'))),
-  (e) => { if (e.key === 'Enter') primary.click(); }, lesson ? lessonTitle(test ? 'Test passed' : 'Lesson done', lesson) : 'Practice done',
+  (e) => { if (e.key === 'Enter') primary.click(); }, lessonTitle(lesson, test),
   { type: lesson ? (test ? 'test-passed' : 'lesson-done') : 'practice-done', lesson });
   primary.focus();
 }
