@@ -1,5 +1,5 @@
 import './style.css';
-import { initAnalytics, pageView, track } from './analytics.ts';
+import { initAnalytics, pageView, setLanguages, track } from './analytics.ts';
 import { createAccount } from './cloud/account.ts';
 import { HELPERS, PARTNERS, SUPPORTERS, SUPPORT_LINKS, activeBanner, supportEnabled } from './support.ts';
 import { h } from './dom.ts';
@@ -207,6 +207,7 @@ function show(screen: HTMLElement, keys: typeof onKey = null, title = '') {
   document.title = title ? `${t('appTitle')} - ${title}` : t('appTitle');
   // a screen with a new title is a page view of its own (the first one of a visit GA counts by itself);
   // the same screen drawn again (a tapped dot, a switched topic) is not
+  setLanguages(st.ui, st.learn);
   if (document.title !== lastTitle) { if (lastTitle) pageView(document.title); lastTitle = document.title; }
   addReportFlag(screen);
   document.querySelector('.reportlayer')?.remove(); // a report dialog belongs to the screen it was opened on

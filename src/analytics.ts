@@ -98,3 +98,23 @@ export function pageView(title: string): void {
     /* counting must never break the game */
   }
 }
+
+let langsSent = '';
+/**
+ * The player's languages, for Google Analytics: ui_language (the language they read the app in) and
+ * learn_language (the language of the terms they learn), e.g. "fi" and "et". Tag Manager keeps the
+ * last values pushed, so every later event can read them (Data Layer Variables ui_language and
+ * learn_language). Sent again only when they change. Called before Tag Manager loads too, so that
+ * the first page view of a visit already has them.
+ */
+export function setLanguages(ui: string, learn: string): void {
+  if (statsOff() || `${ui}/${learn}` === langsSent) return;
+  langsSent = `${ui}/${learn}`;
+  try {
+    const w = window as { dataLayer?: DataLayer };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ ui_language: ui, learn_language: learn });
+  } catch {
+    /* counting must never break the game */
+  }
+}
